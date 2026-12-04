@@ -1,7 +1,8 @@
+import { Fragment } from 'react'
 import { LOCAL_ARTICLES } from '@/lib/local-articles'
 import { priceStats } from '@/components/catalog/CategoryPriceGuide'
 import { formatPrice } from '@/lib/utils'
-import { AmazonPicks } from '@/components/catalog/AmazonPicks'
+import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
 import { amazonPicksForArticle } from '@/lib/amazon-picks'
 import { Metadata } from 'next'
 import { cache } from 'react'
@@ -243,7 +244,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   // 本文の前半に商品の帯を入れる位置：3つ目の大見出しの前（大見出しが2つなら2つ目の前）。樹種・特集の商品が3件以上あるときだけ
   const h2Positions = [...bodyHtml.matchAll(/<h2[\s>]/g)].map(m => m.index ?? -1).filter(i => i >= 0)
   const stripAt = productsHeading && products.length >= 3 ? (h2Positions.length >= 3 ? h2Positions[2] : h2Positions.length === 2 ? h2Positions[1] : -1) : -1
-  const bodyParts = stripAt > 0 ? [bodyHtml.slice(0, stripAt), bodyHtml.slice(stripAt)] : [bodyHtml]
+  // 記事の途中（2つ目の大見出しの前）に、この記事で使う道具の小さな案内を入れる。商品の帯と同じ位置になるときは入れない
+  const amazonSet = amazonPicksForArticle(article.slug, Boolean(giftSelection), { category: article.category.slug, speciesLabel, isSupply })
+  const inlineAt = amazonSet && h2Positions.length >= 2 && h2Positions[1] !== stripAt ? h2Positions[1] : -1
+  const cuts = [...(inlineAt > 0 ? [{ at: inlineAt, kind: 'amazon' as const }] : []), ...(stripAt > 0 ? [{ at: stripAt, kind: 'strip' as const }] : [])].sort((a, b) => a.at - b.at)
+  const bodySegments = cuts.reduce<{ html: string; after?: 'amazon' | 'strip' }[]>((segs, cut, i) => {
+    const start = i === 0 ? 0 : cuts[i - 1].at
+    segs.push({ html: bodyHtml.slice(start, cut.at), after: cut.kind })
+    return segs
+  }, [])
+  bodySegments.push({ html: bodyHtml.slice(cuts.length ? cuts[cuts.length - 1].at : 0) })
 
   // 同じ樹種の育て方の記事（育て方・手入れの記事を先に）
   const speciesGuides: ArticleCardItem[] = speciesSlug && linkContext
@@ -395,13 +405,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {/* 記事本文 */}
             {/* 記事本文（前半のあとに、樹種・特集の商品の帯） */}
             <div id="article-body" className="mt-10 lg:mt-12">
-              <div className="article-body" dangerouslySetInnerHTML={{ __html: bodyParts[0] }} />
-              {bodyParts.length > 1 && productsHeading && (
-                <>
-                  <ArticleProductStrip products={products} heading={productsHeading} more={productsMore} />
-                  <div className="article-body" dangerouslySetInnerHTML={{ __html: bodyParts[1] }} />
-                </>
-              )}
+              {bodySegments.map((seg, i) => (
+                <Fragment key={i}>
+                  <div className="article-body" dangerouslySetInnerHTML={{ __html: seg.html }} />
+                  {seg.after === 'strip' && productsHeading && <ArticleProductStrip products={products} heading={productsHeading} more={productsMore} />}
+                  {seg.after === 'amazon' && <AmazonInline set={amazonSet} place="article_amazon_inline" />}
+                </Fragment>
+              ))}
             </div>
 
             {/* 贈り物の記事：予算から選ぶ */}
@@ -418,7 +428,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </Link>
             )}
 
-            <AmazonPicks set={amazonPicksForArticle(article.slug, Boolean(giftSelection), { category: article.category.slug, speciesLabel, isSupply })} place="article_amazon" className="mt-12 lg:mt-16" />
+            <AmazonPicks set={amazonSet} place="article_amazon" className="mt-12 lg:mt-16" />
 
             {/* 次にやること（商品・同じ樹種の記事・特集・診断） */}
             <ArticleNextSteps
