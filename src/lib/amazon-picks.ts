@@ -2,6 +2,8 @@
 // 楽天の掲載だけでは選びにくい消耗品・道具・薬剤など、「すぐ届いてほしい」ものに絞る
 // 薬剤は銘柄を書かず、種類で探す（症状ページの方針と同じく「ラベルの表示どおりに」を添える）
 
+import { activeGiftSeasons } from '@/lib/gift-seasons'
+
 export interface AmazonPick {
   label: string
   keyword: string
@@ -282,3 +284,11 @@ export const SHOJO_INDEX_AMAZON_PICKS: AmazonPickSet = { heading: 'よく使う�
 export const ZUKAN_AMAZON_PICKS: AmazonPickSet = { heading: '樹形づくりに使う道具（Amazon）', note: DELIVERY_NOTE, picks: [P.wire, P.wireCutter, P.scissors, P.toolSet] }
 export const KUMIAWASE_AMAZON_PICKS: AmazonPickSet = { heading: '自分で植え替えるときに（Amazon）', note: DELIVERY_NOTE, picks: [P.pot, P.soil, P.net, P.moss] }
 export const NOTE_AMAZON_PICKS: AmazonPickSet = { heading: '毎日の手入れに使うもの（Amazon）', note: DELIVERY_NOTE, picks: [P.joro, P.scissors, P.okigoe, P.tweezers] }
+
+// 盆栽園・盆栽展のページの上の方に出す、小さな案内（3つまで）。贈り物の時期は、その時期の盆栽を先頭に
+// ビルドした日の時期で決まる（時期が変わる日は switch-rebuild.yml で作り直す）
+export function seasonalInlinePicks(base: AmazonPick[], date = new Date()): AmazonPickSet {
+  const season = activeGiftSeasons(date, 1)[0]
+  const seasonPick: AmazonPick[] = season?.amazon ? [{ label: `${season.label}の盆栽`, keyword: season.amazon }] : []
+  return { heading: season?.amazon ? `${season.label}の盆栽と、手入れの道具` : '持ち帰ったあとの手入れの道具', note: DELIVERY_NOTE, picks: [...seasonPick, ...base].slice(0, 3) }
+}

@@ -28,6 +28,8 @@ interface EventDetailClientProps {
   relatedEvents: Event[]
   popularProducts: Product[]
   recommendedArticles: Article[]
+  // 開催情報のすぐあとに出すもの（持ち帰ったあとの手入れの道具の小さな案内など）
+  afterInfo?: React.ReactNode
 }
 
 // 開催情報の表（PCは右カラム、SPは本文の上）
@@ -74,7 +76,8 @@ export default function EventDetailClient({
   event,
   eventArticles,
   relatedEvents,
-  recommendedArticles
+  recommendedArticles,
+  afterInfo,
 }: EventDetailClientProps) {
   const [activeTab, setActiveTab] = useState<'announcement' | 'report' | 'summary'>('announcement')
 
@@ -214,6 +217,8 @@ export default function EventDetailClient({
             <h2 id="event-info-sp" className="mb-3 font-mincho text-lg font-bold tracking-[0.06em] text-ink">開催情報</h2>
             <InfoRows event={event} />
           </section>
+
+          {afterInfo}
 
           {/* 秋冬（11月〜2月）の盆栽展は、まとめのページへ */}
           {event.end_date.slice(0, 10) >= '2026-11-01' && event.start_date.slice(0, 10) <= '2027-02-28' && (

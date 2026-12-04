@@ -30,12 +30,12 @@ export function AmazonPicks({ set, place, className = '' }: { set: AmazonPickSet
 }
 
 // 記事の途中に入れる、小さな道具の案内（3つまで）。記事の終わりの一覧（AmazonPicks）と同じ組み合わせから、先頭の3つを出す
-export function AmazonInline({ set, place, className = '' }: { set: AmazonPickSet | null; place: string; className?: string }) {
+export function AmazonInline({ set, place, title = 'この記事で使う道具', className = '' }: { set: AmazonPickSet | null; place: string; title?: string; className?: string }) {
   if (!AMAZON_LINKS_ENABLED || !set || set.picks.length === 0) return null
   return (
-    <aside data-place={place} className={`my-8 border border-line bg-paper-deep px-4 py-3.5 lg:my-10 lg:px-5 ${className}`} aria-label="この記事で使う道具">
+    <aside data-place={place} className={`my-8 border border-line bg-paper-deep px-4 py-3.5 lg:my-10 lg:px-5 ${className}`} aria-label={title}>
       <p className="flex flex-wrap items-baseline gap-x-2.5 text-[13px] font-bold text-ink">
-        この記事で使う道具
+        {title}
         <span className="text-[10.5px] font-normal text-ink-muted"><span className="mr-1 text-ink-soft">PR</span>Amazonアソシエイト</span>
       </p>
       <ul className="mt-2 flex flex-wrap gap-2">

@@ -1,8 +1,8 @@
 import { gardenPartner, formatConfirmedAt } from '@/lib/garden-partners'
 import { applyOwnerInfo, formatYen, getOwnerInfoMap, getOwnerProductMap, ownerShop } from '@/lib/garden-owner-content'
 import { prefectureAreaHref, prefectureSlug } from '@/lib/prefectures'
-import { AmazonPicks } from '@/components/catalog/AmazonPicks'
-import { GARDEN_AMAZON_PICKS } from '@/lib/amazon-picks'
+import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
+import { GARDEN_AMAZON_PICKS, seasonalInlinePicks } from '@/lib/amazon-picks'
 import { gardenShop, liveWebsite, shopLabel, verifiedOnlineSales } from '@/lib/garden-shops'
 import { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
@@ -459,6 +459,9 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
           {/* 写真がある園は地図をここに */}
           {photo && coords && <div className="mt-5">{mapBox('h-[240px]')}</div>}
         </Section>
+
+        {/* 持ち帰ったあとの手入れの道具（贈り物の時期は、その時期の盆栽を先頭に。Amazon の検索結果への文字のリンク） */}
+        <AmazonInline set={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks)} title={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks).heading} place="garden_amazon_inline" />
 
         {/* 園の方が載せた写真（2枚目以降） */}
         {extraPhotos.length > 0 && (

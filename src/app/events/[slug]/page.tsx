@@ -1,7 +1,7 @@
 import { jsonLd } from '@/lib/json-ld'
 import { Metadata } from 'next'
-import { AmazonPicks } from '@/components/catalog/AmazonPicks'
-import { EVENT_AMAZON_PICKS } from '@/lib/amazon-picks'
+import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
+import { EVENT_AMAZON_PICKS, seasonalInlinePicks } from '@/lib/amazon-picks'
 import { CONTAINER } from '@/components/ui/design'
 import { notFound } from 'next/navigation'
 import { supabaseServer } from '@/lib/supabase-server'
@@ -190,6 +190,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         relatedEvents={related_events}
         popularProducts={popularProducts}
         recommendedArticles={recommendedArticles}
+        afterInfo={<AmazonInline set={seasonalInlinePicks(EVENT_AMAZON_PICKS.picks)} title={seasonalInlinePicks(EVENT_AMAZON_PICKS.picks).heading} place="event_amazon_inline" />}
       />
       <div className={`${CONTAINER} pb-14 lg:pb-20`}>
         <AmazonPicks set={EVENT_AMAZON_PICKS} place="event_amazon" />
