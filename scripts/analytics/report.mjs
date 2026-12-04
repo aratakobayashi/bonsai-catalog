@@ -107,6 +107,19 @@ try {
   // 広告リンクのクリック：どのページから（click_place などはカスタム定義が登録されていれば取れる）
   const affPages = await run({ dateRanges: [cur], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'eventCount' }], dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } }, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 200 })
   save('ga4-affiliate-pages.json', affPages)
+  // 通販ごと・日ごとの広告リンクのクリック（直近90日）と、Amazon のクリックが多い場所・ページ
+  try {
+    const byDay = await run({ dateRanges: [{ startDate: '90daysAgo', endDate: 'yesterday' }], dimensions: [{ name: 'date' }, { name: 'customEvent:shop' }], metrics: [{ name: 'eventCount' }], dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } }, orderBys: [{ dimension: { dimensionName: 'date' } }], limit: 1000 })
+    save('ga4-affiliate-daily.json', byDay)
+    const amazonFilter = { andGroup: { expressions: [
+      { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } },
+      { filter: { fieldName: 'customEvent:shop', stringFilter: { value: 'amazon' } } },
+    ] } }
+    save('ga4-amazon-place.json', await run({ dateRanges: [cur], dimensions: [{ name: 'customEvent:click_place' }], metrics: [{ name: 'eventCount' }], dimensionFilter: amazonFilter, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 100 }))
+    save('ga4-amazon-pages.json', await run({ dateRanges: [cur], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'eventCount' }], dimensionFilter: amazonFilter, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 100 }))
+  } catch (e) {
+    problems.push(`GA4 の通販ごとのクリック：${e.message}`)
+  }
   for (const dim of ['click_place', 'shop']) {
     try {
       const r = await run({ dateRanges: [cur], dimensions: [{ name: `customEvent:${dim}` }], metrics: [{ name: 'eventCount' }], dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } }, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 100 })
