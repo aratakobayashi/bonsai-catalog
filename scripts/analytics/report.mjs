@@ -120,6 +120,20 @@ try {
   } catch (e) {
     problems.push(`GA4 の通販ごとのクリック：${e.message}`)
   }
+  // 広告リンクのクリックの効果を見るための内訳（直近28日）
+  try {
+    const affFilter = { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } }
+    save('ga4-aff-page-shop.json', await run({ dateRanges: [cur], dimensions: [{ name: 'pagePath' }, { name: 'customEvent:shop' }], metrics: [{ name: 'eventCount' }], dimensionFilter: affFilter, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 1000 }))
+    save('ga4-aff-place-shop.json', await run({ dateRanges: [cur], dimensions: [{ name: 'customEvent:click_place' }, { name: 'customEvent:shop' }], metrics: [{ name: 'eventCount' }], dimensionFilter: affFilter, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 300 }))
+    save('ga4-aff-device.json', await run({ dateRanges: [cur], dimensions: [{ name: 'deviceCategory' }, { name: 'customEvent:shop' }], metrics: [{ name: 'eventCount' }], dimensionFilter: affFilter }))
+    save('ga4-aff-channel.json', await run({ dateRanges: [cur], dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'eventCount' }], dimensionFilter: affFilter }))
+    save('ga4-aff-users.json', await run({ dateRanges: [cur], metrics: [{ name: 'activeUsers' }, { name: 'eventCount' }], dimensionFilter: affFilter }))
+    save('ga4-pages-all.json', await run({ dateRanges: [cur], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }], orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 5000 }))
+    save('ga4-channel-sessions.json', await run({ dateRanges: [cur], dimensions: [{ name: 'sessionDefaultChannelGroup' }, { name: 'deviceCategory' }], metrics: [{ name: 'sessions' }] }))
+    save('ga4-card-click-pages.json', await run({ dateRanges: [cur], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'eventCount' }], dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'product_card_click' } } }, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 300 }))
+  } catch (e) {
+    problems.push(`GA4 の広告リンクの内訳：${e.message}`)
+  }
   for (const dim of ['click_place', 'shop']) {
     try {
       const r = await run({ dateRanges: [cur], dimensions: [{ name: `customEvent:${dim}` }], metrics: [{ name: 'eventCount' }], dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } }, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 100 })
