@@ -3,6 +3,11 @@ import { Metadata } from 'next'
 import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
 import { EVENT_AMAZON_PICKS, seasonalInlinePicks } from '@/lib/amazon-picks'
 import { CONTAINER } from '@/components/ui/design'
+import { GardenShopBridge, pickBridgeProducts, pickSeasonBridgeProducts } from '@/components/gardens/GardenShopBridge'
+import { getCatalogProducts } from '@/lib/catalog-data'
+import type { CatalogProduct } from '@/lib/catalog-model'
+import { activeGiftSeasons } from '@/lib/gift-seasons'
+import { getSelection, pickSelectionProducts } from '@/lib/selections'
 import { notFound } from 'next/navigation'
 import { supabaseServer } from '@/lib/supabase-server'
 import { AMAZON_ENABLED } from '@/lib/affiliate'
@@ -172,6 +177,9 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
     }
   }
 
+  // 開催情報の下に、写真付きの盆栽（楽天市場）を4つ。贈り物の時期は、その時期の特集（正月飾りなど）から
+  const bridge = await eventBridge()
+
   return (
     <>
       {/* 日程が未発表のイベントは、日付が正確でないため構造化データを出さない */}
@@ -190,11 +198,50 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         relatedEvents={related_events}
         popularProducts={popularProducts}
         recommendedArticles={recommendedArticles}
-        afterInfo={<AmazonInline set={seasonalInlinePicks(EVENT_AMAZON_PICKS.picks)} title={seasonalInlinePicks(EVENT_AMAZON_PICKS.picks).heading} place="event_amazon_inline" />}
+        afterInfo={
+          <>
+            <GardenShopBridge
+              products={bridge.products}
+              title={bridge.title}
+              lead={bridge.lead}
+              place="event_bridge"
+              more={bridge.more}
+              className="mt-10"
+            />
+            <AmazonInline set={seasonalInlinePicks(EVENT_AMAZON_PICKS.picks)} title={seasonalInlinePicks(EVENT_AMAZON_PICKS.picks).heading} place="event_amazon_inline" />
+          </>
+        }
       />
       <div className={`${CONTAINER} pb-14 lg:pb-20`}>
         <AmazonPicks set={EVENT_AMAZON_PICKS} place="event_amazon" />
       </div>
     </>
   )
+}
+
+let bridgeMemo: Promise<{ products: CatalogProduct[]; title: string; lead: string; more?: { href: string; label: string } }> | null = null
+// ビルドした日の時期で決まる（時期が変わる日は switch-rebuild.yml で作り直す）。全部の盆栽展のページで同じものを使う
+function eventBridge() {
+  if (!bridgeMemo) {
+    bridgeMemo = (async () => {
+      const products = await getCatalogProducts().catch(() => [] as CatalogProduct[])
+      const season = activeGiftSeasons(new Date(), 1)[0]
+      const selection = season?.selection ? getSelection(season.selection) : undefined
+      const seasonal = selection ? pickSeasonBridgeProducts(pickSelectionProducts(selection, products)) : []
+      if (season && selection && seasonal.length >= 4) {
+        return {
+          products: seasonal,
+          title: `盆栽展に行く前に、${season.label}の盆栽も通販で`,
+          lead: `楽天市場の掲載商品から、${season.label}に向く盆栽を選びました。会場の出品・販売とは関係ありません。`,
+          more: { href: `/selection/${selection.slug}`, label: `「${season.selectionLabel ?? selection.shortTitle}」の特集を見る` },
+        }
+      }
+      return {
+        products: pickBridgeProducts(products),
+        title: '会場で気になった盆栽は、通販でも選べます',
+        lead: '楽天市場の掲載商品から、はじめてでも育てやすい盆栽を選びました。会場の出品・販売とは関係ありません。',
+      }
+    })()
+  }
+  return bridgeMemo
 }
