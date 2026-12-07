@@ -10,7 +10,6 @@ import { FavoritesDock } from '@/components/catalog/CompareBar'
 import { WebSiteStructuredData, OrganizationStructuredData } from '@/components/seo/StructuredData'
 import { Toaster } from 'react-hot-toast'
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
-import { AdSenseLoader } from '@/components/analytics/AdSenseLoader'
 
 // 本文は端末の標準の日本語フォント。見出しのしっぽり明朝（太字）は、表示を止めないよう描画のあとで読み込む
 // （読み込むまでは端末の明朝体で表示）。next/font だと 95KB の @font-face の CSS が描画を止めるため使わない
@@ -81,10 +80,9 @@ export default function RootLayout({
         </noscript>
       </head>
       <body>
-        {/* 管理画面（/owner）では、広告・アクセス解析のスクリプトを読み込まない */}
+        {/* 管理画面（/owner）では、アクセス解析のスクリプトを読み込まない */}
         <NoThirdPartyOnOwner>
           <GoogleAnalytics />
-          <AdSenseLoader />
         </NoThirdPartyOnOwner>
         <WebSiteStructuredData baseUrl="https://www.bonsai-collection.com" />
         <OrganizationStructuredData baseUrl="https://www.bonsai-collection.com" />

@@ -6,7 +6,7 @@ import { CONTAINER, PageHeading } from '@/components/ui/design'
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
   title: 'プライバシーポリシー | 盆栽コレクション',
-  description: `盆栽コレクションのプライバシーポリシーです。個人情報の取り扱い、Cookie・ブラウザへの保存、Google アナリティクス・Google AdSense、楽天アフィリエイト${AMAZON_ASSOCIATE_ACTIVE ? '・Amazonアソシエイト' : ''}について説明しています。`,
+  description: `盆栽コレクションのプライバシーポリシーです。個人情報の取り扱い、Cookie・ブラウザへの保存、Google アナリティクス、楽天アフィリエイト${AMAZON_ASSOCIATE_ACTIVE ? '・Amazonアソシエイト' : ''}について説明しています。`,
 }
 
 export default function PrivacyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <PageHeading
         eyebrow="プライバシーポリシー"
         title="プライバシーポリシー"
-        lead="最終更新日: 2026年10月9日"
+        lead="最終更新日: 2026年12月7日"
         crumbs={[{ label: 'ホーム', href: '/' }, { label: 'プライバシーポリシー' }]}
       />
       {/* 読みやすい幅で、墨の線の下に本文を置く */}
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
               当サイトでは、次の目的で Cookie やブラウザの保存領域（localStorage）を利用しています。
             </p>
             <ul className="list-disc pl-6 space-y-1.5 text-ink marker:text-gold-dark">
-              <li><strong>アクセス解析・広告</strong>：Google アナリティクス、Google AdSense が Cookie を利用します（5・6を参照）</li>
+              <li><strong>アクセス解析</strong>：Google アナリティクスが Cookie を利用します（5を参照）</li>
               <li><strong>「気になる」・最近の検索</strong>：「気になる」に追加した商品や最近の検索語は、お使いのブラウザの localStorage にだけ保存されます。当サイトのサーバーには送信されず、ブラウザのデータを消去すると削除されます</li>
             </ul>
             <p className="text-ink mt-4">
@@ -100,22 +100,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="mb-3 font-mincho text-[17px] font-bold tracking-[0.06em] text-ink lg:text-xl">
-              6. 広告の配信について（Google AdSense）
-            </h2>
-            <p className="text-ink">
-              当サイトは、第三者配信の広告サービス「Google AdSense」を利用しています。
-              Google などの広告配信事業者は、Cookie を使用して、ユーザーが当サイトや他のサイトに過去にアクセスした際の情報に基づいて広告を配信することがあります。
-              パーソナライズ広告は
-              <a href="https://adssettings.google.com/" className="border-b border-ink text-ink hover:border-gold-dark hover:text-gold-dark" target="_blank" rel="noopener noreferrer">
-                Google の広告設定
-              </a>
-              で無効にできます。
-            </p>
-          </section>
-
-          <section>
-            <h2 className="mb-3 font-mincho text-[17px] font-bold tracking-[0.06em] text-ink lg:text-xl">
-              7. アフィリエイトプログラムについて
+              6. アフィリエイトプログラムについて
             </h2>
             <div className="border-y border-line py-5">
               {AMAZON_ASSOCIATE_ACTIVE ? (
@@ -145,7 +130,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="mb-3 font-mincho text-[17px] font-bold tracking-[0.06em] text-ink lg:text-xl">
-              8. 個人情報の第三者への提供
+              7. 個人情報の第三者への提供
             </h2>
             <p className="text-ink mb-4">
               当サイトは、以下の場合を除き、個人情報を第三者に提供することはありません：
@@ -159,7 +144,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="mb-3 font-mincho text-[17px] font-bold tracking-[0.06em] text-ink lg:text-xl">
-              9. 個人情報の安全管理
+              8. 個人情報の安全管理
             </h2>
             <p className="text-ink">
               当サイトは、個人情報の漏洩、滅失又は毀損の防止その他の個人情報の安全管理のために
@@ -169,7 +154,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="mb-3 font-mincho text-[17px] font-bold tracking-[0.06em] text-ink lg:text-xl">
-              10. プライバシーポリシーの変更
+              9. プライバシーポリシーの変更
             </h2>
             <p className="text-ink">
               当サイトは、プライバシーポリシーを適宜見直し、改善に努めます。
@@ -179,7 +164,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="mb-3 font-mincho text-[17px] font-bold tracking-[0.06em] text-ink lg:text-xl">
-              11. お問い合わせ
+              10. お問い合わせ
             </h2>
             <p className="text-ink">
               プライバシーポリシーに関するご質問やご意見については、
