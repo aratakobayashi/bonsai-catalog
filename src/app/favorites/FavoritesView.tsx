@@ -4,6 +4,7 @@ import { PrDisclosure } from '@/components/ui/PrDisclosure'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { AFFILIATE_LINK_REL, BUY_LABEL } from '@/lib/affiliate'
+import { productTrackAttrs } from '@/lib/ga-params'
 import { FAVORITES_MAX, useFavorites } from '@/lib/favorites'
 import { LEVEL_OPTIONS, PLACE_OPTIONS } from '@/lib/species-traits'
 import { isInSeasonNow, peakLabel } from '@/lib/seasons'
@@ -26,6 +27,7 @@ function ShopLink({ product, className = '' }: { product: CompactProduct; classN
       href={product.buyUrl}
       target="_blank"
       rel={AFFILIATE_LINK_REL}
+      {...productTrackAttrs(product)}
       className={`flex h-11 items-center justify-center gap-1 whitespace-nowrap bg-sumi text-xs tracking-[0.04em] text-white hover:bg-sumi-light hover:text-white lg:text-[13px] ${className}`}
     >
       {BUY_LABEL} <span aria-hidden="true">↗</span>

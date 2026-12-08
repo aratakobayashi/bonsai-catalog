@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+import { gardenTrackAttrs } from '@/lib/ga-params'
 import { PROGRAM_TYPE_LABEL, TAIKEN_KINDS, TAIKEN_REGIONS, formatCheckedAt, type TaikenKind, type TaikenPlace, type TaikenProgram } from '@/lib/taiken'
 
 // 体験・教室のある盆栽園を、地域ごとに並べる。
@@ -141,7 +142,7 @@ function PlaceCard({ place }: { place: TaikenPlace }) {
     place.kinds.includes('english') && '英語OK',
   ].filter(Boolean) as string[]
   return (
-    <li className="min-w-0 border border-line bg-white lg:grid lg:grid-cols-[230px_minmax(0,1fr)_190px]">
+    <li className="min-w-0 border border-line bg-white lg:grid lg:grid-cols-[230px_minmax(0,1fr)_190px]" {...gardenTrackAttrs(place)}>
       {/* 園（スマホは料金と横並び） */}
       <div className="flex items-start gap-3 border-b border-line p-4 lg:block lg:border-b-0 lg:border-r lg:p-5">
         <div className="min-w-0 flex-1">

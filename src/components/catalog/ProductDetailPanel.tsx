@@ -1,4 +1,5 @@
 import { AFFILIATE_LINK_REL, BUY_LABEL_DETAIL, amazonKeyword } from '@/lib/affiliate'
+import { productTrackAttrs } from '@/lib/ga-params'
 import { AmazonSearchLink } from './AmazonSearchLink'
 import { formatPrice } from '@/lib/utils'
 import {
@@ -30,6 +31,7 @@ export function ShopButton({ product, className = '', size = 'lg' }: { product: 
       href={product.buyUrl}
       target="_blank"
       rel={AFFILIATE_LINK_REL}
+      {...productTrackAttrs(product)}
       aria-label={`${SHOP_LABELS[product.source]}の販売ページを見る（新しいタブで開きます）`}
       className={`flex items-center justify-center gap-3 bg-sumi tracking-[0.08em] text-white hover:bg-sumi-light hover:text-white ${size === 'lg' ? 'h-[50px] text-sm' : 'h-12 text-sm'} ${className}`}
     >

@@ -19,6 +19,7 @@ import {
 } from '@/components/gardens/GardenParts'
 import type { Garden } from '@/types'
 import { heroPhoto } from '@/lib/hero-photo'
+import { gardenTrackAttrs } from '@/lib/ga-params'
 import { prefectureAreaHref, prefectureSlug } from '@/lib/prefectures'
 
 // 一覧で使う項目だけ（page.tsx で作る）。summary は定型文でない説明だけ
@@ -74,6 +75,7 @@ function GardenRow({
       onMouseEnter={() => onHover(garden.id)}
       onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(garden.id)}
+      {...gardenTrackAttrs(garden)}
       className={`cv-row group relative flex gap-3 border-b border-line py-3.5 lg:items-center lg:gap-5 lg:py-3 ${selected ? 'bg-gold-light/40' : ''}`}
     >
       <div className="min-w-0 flex-1">
@@ -92,15 +94,15 @@ function GardenRow({
       </div>
       <div className="flex w-[92px] flex-shrink-0 flex-col justify-center gap-1.5 lg:w-auto lg:flex-row lg:gap-2">
         {garden.website_url ? (
-          <a href={garden.website_url} target="_blank" rel="noopener noreferrer" className={actionClass} aria-label={`${garden.name}の公式サイト（新しいタブ）`}>
+          <a href={garden.website_url} target="_blank" rel="noopener noreferrer" data-garden-out={garden.id} data-garden-out-type="website" className={actionClass} aria-label={`${garden.name}の公式サイト（新しいタブ）`}>
             公式サイト ↗
           </a>
         ) : garden.phone ? (
-          <a href={telHref(garden.phone)} className={actionClass} aria-label={`${garden.name}に電話する（${garden.phone}）`}>
+          <a href={telHref(garden.phone)} data-garden-out={garden.id} data-garden-out-type="phone" className={actionClass} aria-label={`${garden.name}に電話する（${garden.phone}）`}>
             電話する
           </a>
         ) : null}
-        <a href={mapAppUrl(garden)} target="_blank" rel="noopener noreferrer" className={actionClass} aria-label={`${garden.name}の場所を地図アプリで開く（新しいタブ）`}>
+        <a href={mapAppUrl(garden)} target="_blank" rel="noopener noreferrer" data-garden-out={garden.id} data-garden-out-type="map" className={actionClass} aria-label={`${garden.name}の場所を地図アプリで開く（新しいタブ）`}>
           地図 ↗
         </a>
       </div>
