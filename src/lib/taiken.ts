@@ -138,3 +138,22 @@ export const formatCheckedAt = (date: string) => {
 }
 
 export const regionOf = (prefecture: string) => TAIKEN_REGIONS.find(r => r.prefectures.includes(prefecture))
+
+// 所要時間の文（「約1時間」「90分」「1時間半〜2時間」「10時00分〜11時30分」など）を分にする。読み取れないときは null
+export function durationMinutes(text: string | null): number | null {
+  if (!text) return null
+  const s = text.normalize('NFKC')
+  let m = s.match(/(\d{1,2})[時:](\d{2})分?\s*[~〜-]\s*(\d{1,2})[時:](\d{2})/)
+  if (m) {
+    const diff = (Number(m[3]) * 60 + Number(m[4])) - (Number(m[1]) * 60 + Number(m[2]))
+    return diff > 0 ? diff : null
+  }
+  if ((m = s.match(/(\d+)\s*時間半/))) return Number(m[1]) * 60 + 30
+  if ((m = s.match(/(\d+(?:\.\d+)?)\s*時間/))) return Math.round(Number(m[1]) * 60)
+  if ((m = s.match(/(\d+)\s*分/))) return Number(m[1])
+  if ((m = s.match(/(\d+)\s*(?:~\s*\d+\s*)?hours?/i))) return Number(m[1]) * 60
+  return null
+}
+
+// 体験・教室の調査で、園の情報を公式サイトで確かめた園の数（料金・時間などを記録した園）
+export const TAIKEN_DETAIL_PLACE_COUNT = Object.values(DETAILS.places).filter(p => p.programs.length > 0).length

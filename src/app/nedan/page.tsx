@@ -15,14 +15,31 @@ import { TREE_GROUP_BY_SLUG } from '@/app/products/category/[slug]/CategoryView'
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
 import { RelatedTools } from '@/components/layout/RelatedTools'
 import { CONTAINER, PageHeading, SectionTitle } from '@/components/ui/design'
+import { ResearchDatasetJsonLd, ResearchSummary, formatResearchDate, type ResearchInfo } from '@/components/research/ResearchSummary'
 
 // 盆栽の値段のまとめ（/nedan）。「盆栽 値段」「盆栽 相場」で探す人に、樹種ごとの価格帯と、予算・大きさでの考え方を答える
 // 数字はビルドした時点の掲載商品（楽天市場）から計算する。商品が少ない樹種（8件未満）は図に出さない
 
-export const metadata: Metadata = {
-  title: '盆栽の値段・相場｜樹種ごとの価格帯と、大きさ・予算で選ぶときの目安 - 盆栽コレクション',
-  description: '盆栽の値段はいくらくらい？掲載中の盆栽（楽天市場）から、黒松・真柏・もみじ・桜など樹種ごとの価格の中央値とよくある価格帯、ミニ・小品・中品の大きさ別の価格、3,000円以下・1万円以上など予算ごとに選べる樹種をまとめました。値段が変わる理由と、はじめての一鉢・贈り物の予算の考え方も紹介します。',
-  alternates: { canonical: '/nedan' },
+const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`
+const todayJst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)
+const buildMonth = () => { const [y, m] = todayJst().split('-').map(Number); return `${y}年${m}月` }
+
+let memo: ReturnType<typeof loadOverall> | null = null
+async function loadOverall() {
+  const all = await getCatalogProducts()
+  return { all, overall: priceStats(filterProducts(all, parseFilters({ type: 'tree' }))) }
+}
+const study = () => (memo ??= loadOverall())
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { overall } = await study()
+  const base = { alternates: { canonical: '/nedan' } }
+  if (!overall) return { ...base, title: '盆栽の値段・相場｜樹種ごとの価格帯と、大きさ・予算で選ぶときの目安 - 盆栽コレクション' }
+  return {
+    ...base,
+    title: `盆栽の値段・相場は中央値${yen(overall.median)}【自社調べ・${overall.count.toLocaleString('ja-JP')}件／${buildMonth()}】樹種・大きさ・予算別 - 盆栽コレクション`,
+    description: `【${buildMonth()}現在】当サイト掲載の盆栽${overall.count.toLocaleString('ja-JP')}件（楽天市場）を集計すると、値段の中央値は${yen(overall.median)}、よくある価格帯は${yen(overall.low)}〜${yen(overall.high)}でした。黒松・真柏・もみじ・桜など樹種ごとの価格帯、ミニ・小品・中品の大きさ別の価格、予算ごとに選べる樹種をまとめています。`,
+  }
 }
 
 // 値段が変わる理由（一般的な傾向）
@@ -42,7 +59,7 @@ const FAQ = (overallMedian: string, low: string, high: string, cheapest: string)
 ]
 
 export default async function NedanPage() {
-  const all = await getCatalogProducts()
+  const { all, overall } = await study()
   // 樹種のカテゴリだけ（ミニ盆栽・実もの盆栽は樹種ではなく、ほかの樹種と重なるため除く）
   const speciesCategories = SHOP_CATEGORIES.filter(c => c.group === 'tree' && c.slug !== 'mini' && c.slug !== 'mimono')
   const rows: PriceRangeRow[] = speciesCategories
@@ -62,7 +79,6 @@ export default async function NedanPage() {
     })
     .sort((a, b) => a.median - b.median)
 
-  const overall = priceStats(filterProducts(all, parseFilters({ type: 'tree' })))
   const asOf = overall?.asOf ? `${overall.asOf}時点` : '取得時点'
   const cheapest = rows.slice(0, 3).map(r => r.name)
 
@@ -79,6 +95,19 @@ export default async function NedanPage() {
 
   const faq = overall ? FAQ(formatPrice(overall.median), formatPrice(overall.low), formatPrice(overall.high), cheapest.join('・')) : []
   const pageUrl = `${SITE_URL}/nedan`
+  const expensive = rows[rows.length - 1]
+  const research: ResearchInfo | null = overall ? {
+    date: todayJst(),
+    target: '当サイトに掲載している楽天市場の盆栽（樹木）',
+    count: `${overall.count.toLocaleString('ja-JP')}件（樹種別は${rows.length}樹種）`,
+    method: `掲載中の商品の価格（税込）から、中央値と、中央の半分が入る範囲（第1〜第3四分位）を計算しました。商品データは${asOf}のものです。8件未満の樹種は樹種別の集計に入れていません。`,
+    findings: [
+      `当サイト掲載の盆栽${overall.count.toLocaleString('ja-JP')}件の値段の中央値は${yen(overall.median)}で、半分が${yen(overall.low)}〜${yen(overall.high)}の間に入りました（${formatResearchDate(todayJst())}時点）。`,
+      ...(rows.length >= 2 ? [`樹種別では${rows[0].name}が中央値${yen(rows[0].median)}でいちばん手ごろ、${expensive.name}が中央値${yen(expensive.median)}でいちばん高い樹種でした。`] : []),
+      ...(overall.bySize.length >= 2 ? [`大きさ別の中央値は${overall.bySize.map(b => `${b.label}${yen(b.median)}`).join('、')}でした。`] : []),
+      `送料込みで買える商品は約${overall.freeShippingShare}%でした。`,
+    ],
+  } : null
 
   return (
     <div className={`${CONTAINER} pb-16 lg:pb-24`}>
@@ -88,6 +117,7 @@ export default async function NedanPage() {
           { name: '盆栽の値段・相場', url: pageUrl, position: 2 },
         ]}
       />
+      {research && <ResearchDatasetJsonLd name="盆栽の値段・相場（自社調べ）" description={research.findings.join('')} path="/nedan" info={research} keywords={['盆栽', '値段', '相場', '価格', '中央値']} />}
       {faq.length > 0 && (
         <script
           type="application/ld+json"
@@ -129,6 +159,8 @@ export default async function NedanPage() {
           <p className="mt-2 text-[11px] text-ink-muted">楽天市場の掲載商品から計算した目安です（{asOf}）。価格は変わることがあります。</p>
         </section>
       )}
+
+      {research && <ResearchSummary info={research} className="mt-8 lg:mt-10" />}
 
       {/* 樹種ごとの価格帯 */}
       {rows.length > 0 && (
@@ -226,6 +258,7 @@ export default async function NedanPage() {
             { href: '/shindan', label: 'かんたん盆栽診断', note: '置き場所と予算から、合う盆栽を3つに絞る' },
             { href: '/okurimono', label: '贈り物ナビ', note: '相手・場面・予算から選ぶ' },
             { href: '/selection/bonsai-under-3000', label: '3,000円以下の盆栽', note: '手ごろに始められる一鉢の特集' },
+            { href: '/chosa', label: '盆栽の調査データ', note: '体験料金・盆栽展の開催状況など、当サイトの集計' },
           ].map(l => (
             <li key={l.href} className="border-b border-line">
               <Link href={l.href} className="group flex min-h-[56px] items-center gap-3 py-3">

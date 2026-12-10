@@ -241,6 +241,7 @@ export default async function TaikenPage() {
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13.5px]">
           <Link href="/guides/bonsai-experience-programs-complete-guide" className="border-b border-ink text-ink hover:text-gold-dark">体験教室の選び方と当日の流れ（詳しく）</Link>
           <Link href="/hajimete" className="border-b border-ink text-ink hover:text-gold-dark">持ち帰ったあとの1か月の世話</Link>
+          <Link href="/chosa/taiken-ryokin" className="border-b border-ink text-ink hover:text-gold-dark">盆栽体験の料金相場（自社調べ）</Link>
         </p>
       </section>
 

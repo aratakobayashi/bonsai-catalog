@@ -101,6 +101,12 @@ export default async function EventsPage() {
           <span aria-hidden="true">›</span>
         </Link>
 
+        <Link href="/chosa/bonsai-ten" className="mt-2 flex min-h-[52px] items-center gap-3 border border-line bg-white px-4 py-3 text-ink hover:border-gold-dark hover:text-gold-dark">
+          <span className="text-[11px] tracking-[0.12em] text-gold-dark">調査</span>
+          <span className="min-w-0 flex-1 font-mincho text-[15px] font-bold">盆栽展はいつ・どこで多い？開催状況のまとめ（自社調べ）</span>
+          <span aria-hidden="true">›</span>
+        </Link>
+
         {/* 一覧を組み立てるまでの間も、サーバーで作ったこれからのイベントを表示する（表示を速くするため） */}
         <Suspense fallback={
           <div className="min-h-[100vh]">

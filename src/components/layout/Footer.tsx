@@ -4,6 +4,7 @@ import { SITE_TOOLS } from './site-tools'
 
 const LINKS = [
   { href: '/selection', label: '特集一覧' },
+  { href: '/chosa', label: '調査データ（自社調べ）' },
   { href: '/about', label: 'このサイトについて' },
   { href: '/faq', label: 'よくある質問' },
   { href: '/contact', label: 'お問い合わせ' },
