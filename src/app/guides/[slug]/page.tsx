@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { seasonBridge } from '@/components/gardens/GardenShopBridge'
+import { byBuyLikely, seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { LOCAL_ARTICLES } from '@/lib/local-articles'
 import { priceStats } from '@/components/catalog/CategoryPriceGuide'
 import { formatPrice } from '@/lib/utils'
@@ -72,11 +72,11 @@ async function getRelatedProducts(productIds?: string[], article?: Article): Pro
   return []
 }
 
-// 樹種の商品一覧（/products/category/<slug>）と同じ条件・並びの先頭3件
+// 樹種の商品（/products/category/<slug> と同じ条件）から4件。写真のきれいな上位12件の中で、買われやすい順（レビュー・評価・送料込み）
 async function getSpeciesProducts(slug: string): Promise<CatalogProduct[]> {
   try {
     // 記事の中では、文字やバナーのない写真の商品を先に出す
-    return filterProducts(await getCatalogProducts(), categoryFilters(slug)).sort(byCuratedThenReviews).slice(0, 3)
+    return filterProducts(await getCatalogProducts(), categoryFilters(slug)).sort(byCuratedThenReviews).slice(0, 12).sort(byBuyLikely).slice(0, 4)
   } catch (error) {
     console.error('樹種の商品取得エラー:', error)
     return []
@@ -440,7 +440,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
             {/* 次にやること（商品・同じ樹種の記事・特集・診断） */}
             <ArticleNextSteps
-              products={products}
+              products={speciesSlug && selectionProducts.length < 3 ? products.slice(0, 3) : products}
               productsHeading={productsHeading}
               productsMore={productsMore}
               guides={speciesGuides}
