@@ -1,3 +1,4 @@
+import { withRakutenTracking } from '@/lib/affiliate'
 // 商品データの共通の形（Amazon・楽天）。サーバー・クライアントのどちらからでも使える
 import { productHeading } from '@/lib/product-heading'
 import type { ProductType } from '@/lib/product-classify'
@@ -124,7 +125,7 @@ function normalizeProductBase(row: any): CatalogProduct {
     price: Number(row.price) || 0,
     imageUrl: chosenImage(row.id, row.image_url),
     source,
-    buyUrl: (isAmazon ? row.amazon_url : row.rakuten_url) || null,
+    buyUrl: isAmazon ? row.amazon_url || null : withRakutenTracking(row.rakuten_url),
     shopName: row.shop_name || (isAmazon ? 'Amazon' : '楽天市場'),
     productType,
     // 種類を直した道具などは、分類も「鉢・道具」にそろえる

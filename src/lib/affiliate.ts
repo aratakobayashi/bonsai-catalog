@@ -106,3 +106,15 @@ export function amazonKeyword({ type, species }: { type?: string | null; species
 export function isHiddenProductSource(source: unknown): boolean {
   return !AMAZON_ENABLED && source !== 'rakuten'
 }
+
+// 楽天アフィリエイトの計測ID（このサイト用：bonsai-collection）。楽天のレポートの「注文明細」で、このサイトの成果を分けて見るため
+// リンクの「hgc/（ID）/」または「ichiba/（ID）/」の直後に「_RTLink（番号）」を入れる（楽天のリンク作成画面で計測IDを選んだときと同じ形）
+export const RAKUTEN_TRACKING_LINK = '_RTLink164890'
+
+export function withRakutenTracking(url: string | null | undefined): string | null {
+  if (!url) return null
+  const m = url.match(/^(https:\/\/hb\.afl\.rakuten\.co\.jp\/(?:hgc|ichiba)\/[^/?#]+)\/?(_RTLink\d+)?(\?.*)?$/)
+  if (!m) return url
+  if (m[2]) return url
+  return `${m[1]}/${RAKUTEN_TRACKING_LINK}${m[3] ?? ''}`
+}
