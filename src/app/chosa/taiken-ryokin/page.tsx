@@ -68,7 +68,7 @@ export default async function TaikenRyokinStudy() {
       ...(time ? [`所要時間は中央値で${minutesLabel(time.median)}ほどで、多くが${minutesLabel(time.min)}〜${minutesLabel(Math.min(time.max, 180))}に収まります。`] : []),
       `作った盆栽を持ち帰れると公式サイトに明記している体験は${takeHome}件ありました。`,
       `体験・教室がある盆栽園は全国で${places.length}園あり、${regions.slice(0, 2).map(r => `${r.label}（${r.count}園）`).join('と')}に多く集まっています。`,
-      ...(english > 0 ? [`英語での案内に対応している園は${english}園でした。訪日客向けの体験も増えています。`] : []),
+      ...(english > 0 ? [`英語での案内に対応している園は${english}園でした。`] : []),
     ],
   }
   const faq = stats ? [
