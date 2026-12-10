@@ -14,7 +14,7 @@ import { CONTAINER, PageHeading, SectionTitle } from '@/components/ui/design'
 import { heroPhoto } from '@/lib/hero-photo'
 import { FactChips, gardenFacts, hasCoords } from '@/components/gardens/GardenParts'
 import { GardenAreaLinks } from '@/components/gardens/GardenAreaLinks'
-import { GardenShopBridge, pickBridgeProducts } from '@/components/gardens/GardenShopBridge'
+import { GardenShopBridge, seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
 import { AreaMap } from './AreaMap'
 import { eventHref } from '@/lib/event-url'
@@ -79,6 +79,7 @@ export default async function GardenAreaPage({ params }: PageProps) {
   if (!data) notFound()
   const { prefecture, gardens, all } = data
   const [events, products] = await Promise.all([upcomingEvents(prefecture), getCatalogProducts()])
+  const bridge = seasonBridge(products, { seasonTitle: label => label, fallbackTitle: '', note: '盆栽園の商品ではありません。' })
   const region = getRegionFromPrefecture(prefecture)
   const cities = Array.from(new Set(gardens.map(g => g.city).filter(Boolean)))
   const experience = gardens.filter(g => g.experience_programs).length
@@ -168,6 +169,16 @@ export default async function GardenAreaPage({ params }: PageProps) {
           )}
         </div>
 
+        {/* 通販への案内（盆栽園のページで押されている写真付きの形）。園の一覧と地図のすぐ下に置く */}
+        <GardenShopBridge
+          products={bridge.products}
+          title={bridge.season ? `${prefecture}の園に行けないときは、${bridge.season.label}の盆栽も通販で` : `${prefecture}の園に行けないとき・すぐ欲しいときは、通販でも選べます`}
+          lead={bridge.lead}
+          more={bridge.more}
+          place="area_bridge"
+          className="mt-12 lg:mt-16"
+        />
+
         {events.length > 0 && (
           <section className="mt-12 lg:mt-16">
             <SectionTitle action={<Link href="/events" className="border-b border-ink pb-0.5 text-[13px] text-ink">イベント一覧</Link>}>{prefecture}の盆栽展・イベント</SectionTitle>
@@ -198,7 +209,6 @@ export default async function GardenAreaPage({ params }: PageProps) {
           </section>
         )}
 
-        <GardenShopBridge products={pickBridgeProducts(products)} title={`${prefecture}の園に行けないとき・すぐ欲しいときは、通販でも選べます`} className="mt-12 lg:mt-16" />
 
         <section className="mt-12 lg:mt-16">
           <SectionTitle>盆栽園に出かける前に</SectionTitle>

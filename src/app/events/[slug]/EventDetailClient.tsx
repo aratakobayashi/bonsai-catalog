@@ -30,6 +30,8 @@ interface EventDetailClientProps {
   recommendedArticles: Article[]
   // 開催情報のすぐあとに出すもの（持ち帰ったあとの手入れの道具の小さな案内など）
   afterInfo?: React.ReactNode
+  // 概要・説明のすぐ下に置くもの（通販への小さな1段）
+  afterLead?: React.ReactNode
 }
 
 // 開催情報の表（PCは右カラム、SPは本文の上）
@@ -78,6 +80,7 @@ export default function EventDetailClient({
   relatedEvents,
   recommendedArticles,
   afterInfo,
+  afterLead,
 }: EventDetailClientProps) {
   const [activeTab, setActiveTab] = useState<'announcement' | 'report' | 'summary'>('announcement')
 
@@ -191,6 +194,8 @@ export default function EventDetailClient({
           {event.description && (
             <p className="mt-6 whitespace-pre-line text-[14.5px] leading-[2] text-ink-soft lg:mt-8 lg:text-[15px]">{event.description}</p>
           )}
+
+          {afterLead}
 
           {/* 会場 */}
           <section className="mt-8 lg:mt-12" aria-labelledby="event-venue">

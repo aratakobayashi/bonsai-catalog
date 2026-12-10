@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { LOCAL_ARTICLES } from '@/lib/local-articles'
 import { priceStats } from '@/components/catalog/CategoryPriceGuide'
 import { formatPrice } from '@/lib/utils'
@@ -241,9 +242,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const speciesStats = speciesSlug && !isSupply ? priceStats(filterProducts(await getCatalogProducts(), categoryFilters(speciesSlug))) : null
   const speciesSubject = speciesLabel ? (/盆栽|苔玉|もの$/.test(speciesLabel) ? speciesLabel : `${speciesLabel}の盆栽`) : ''
   const productsMore = selectionProducts.length >= 3 && productSelection ? { href: `/selection/${productSelection.slug}`, label: `「${productSelection.shortTitle}」の特集を見る` } : speciesSlug && speciesLabel ? { href: `/products/category/${speciesSlug}`, label: `${productsNoun}をすべて見る` } : undefined
-  // 本文の前半に商品の帯を入れる位置：3つ目の大見出しの前（大見出しが2つなら2つ目の前）。樹種・特集の商品が3件以上あるときだけ
+  // 樹種・特集の商品がない記事（冬越し・盆栽展の見方など）は、いまの時期の盆栽（正月飾りなど）を本文の途中に出す
+  const fallbackStrip = !(productsHeading && products.length >= 3) && !isSupply
+    ? seasonBridge(await getCatalogProducts().catch(() => [] as CatalogProduct[]), { seasonTitle: label => `${label}の盆栽も通販で`, fallbackTitle: 'はじめてでも育てやすい盆栽', note: '' })
+    : null
+  const strip = productsHeading && products.length >= 3
+    ? { products, heading: productsHeading, more: productsMore, place: 'article_inline' }
+    : fallbackStrip && fallbackStrip.products.length >= 4 ? { products: fallbackStrip.products, heading: fallbackStrip.title, more: fallbackStrip.more, place: 'article_season_inline' } : null
+  // 本文の前半に商品の帯を入れる位置：3つ目の大見出しの前（大見出しが2つなら2つ目の前）
   const h2Positions = [...bodyHtml.matchAll(/<h2[\s>]/g)].map(m => m.index ?? -1).filter(i => i >= 0)
-  const stripAt = productsHeading && products.length >= 3 ? (h2Positions.length >= 3 ? h2Positions[2] : h2Positions.length === 2 ? h2Positions[1] : -1) : -1
+  const stripAt = strip ? (h2Positions.length >= 3 ? h2Positions[2] : h2Positions.length === 2 ? h2Positions[1] : -1) : -1
   // 記事の途中（2つ目の大見出しの前）に、この記事で使う道具の小さな案内を入れる。商品の帯と同じ位置になるときは入れない
   const amazonSet = amazonPicksForArticle(article.slug, Boolean(giftSelection), { category: article.category.slug, speciesLabel, isSupply })
   const inlineAt = amazonSet && h2Positions.length >= 2 && h2Positions[1] !== stripAt ? h2Positions[1] : -1
@@ -408,7 +416,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {bodySegments.map((seg, i) => (
                 <Fragment key={i}>
                   <div className="article-body" dangerouslySetInnerHTML={{ __html: seg.html }} />
-                  {seg.after === 'strip' && productsHeading && <ArticleProductStrip products={products} heading={productsHeading} more={productsMore} />}
+                  {seg.after === 'strip' && strip && <ArticleProductStrip products={strip.products} heading={strip.heading} more={strip.more} place={strip.place} />}
                   {seg.after === 'amazon' && <AmazonInline set={amazonSet} place="article_amazon_inline" />}
                 </Fragment>
               ))}

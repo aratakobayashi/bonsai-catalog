@@ -26,7 +26,7 @@ jobs:
         id: day
         run: |
           today=$(TZ=Asia/Tokyo date +%m-%d)
-          SWITCH_DAYS="01-08 02-15 05-15 06-22 08-15 09-24 10-15 11-10 12-11 12-15 12-21 12-25"
+          SWITCH_DAYS="01-08 02-15 05-15 06-22 08-15 09-24 10-15 11-10 12-11 12-12 12-15 12-21 12-25"
           if [ "${today#*-}" = "01" ] || echo " $SWITCH_DAYS " | grep -q " $today "; then
             echo "run=yes" >> "$GITHUB_OUTPUT"; echo "$today：切り替わる日なので作り直します"
           else

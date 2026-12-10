@@ -52,8 +52,9 @@ export const GIFT_SEASONS: GiftSeason[] = [
   },
   {
     key: 'oseibo', label: 'お歳暮', deadline: '12月上旬に注文し、20日ごろまでに届ける',
+    // 20日ごろまでに届けるには、14日ごろまでの注文が目安。15日からは正月飾りを前に出す
     late: { from: [12, 11], deadline: '20日ごろまでに届くかは、各ショップのお届け日を確かめて注文' },
-    show: [10, 15], end: [12, 20], guide: 'oseibo-bonsai-gift', guideLabel: 'お歳暮の選び方',
+    show: [10, 15], end: [12, 14], guide: 'oseibo-bonsai-gift', guideLabel: 'お歳暮の選び方',
     selection: 'oseibo-bonsai', selectionLabel: 'お歳暮に贈る盆栽', scene: 'oseibo',
     photo: '/images/selections/photos/oseibo-bonsai.jpg',
     amazon: '盆栽 お歳暮 ギフト',
@@ -99,4 +100,12 @@ export function activeGiftSeasons(date = new Date(), limit = 2): GiftSeason[] {
     .slice(0, limit)
     // 締め切りが近い時期は、案内の1行を差し替える（late.from は show〜end のあいだの日付）
     .map(s => (s.late && today >= ord(s.late.from) && today <= ord(s.end) ? { ...s, deadline: s.late.deadline } : s))
+}
+
+// 通販への案内（盆栽展・エリアページの写真付きの案内、本文中の Amazon 枠）に使う時期。
+// 12月12日〜1月7日は、買う人がいちばん多い「正月飾り」を優先する（お歳暮・クリスマスは届く日の締め切りが近いため）
+export function promoSeason(date = new Date()): GiftSeason | undefined {
+  const md = ord(jstMonthDay(date))
+  if (md >= 1212 || md <= 107) return GIFT_SEASONS.find(s => s.key === 'newyear')
+  return activeGiftSeasons(date, 1)[0]
 }

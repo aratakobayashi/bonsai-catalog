@@ -3,11 +3,9 @@ import { Metadata } from 'next'
 import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
 import { EVENT_AMAZON_PICKS, seasonalInlinePicks } from '@/lib/amazon-picks'
 import { CONTAINER } from '@/components/ui/design'
-import { GardenShopBridge, pickBridgeProducts, pickSeasonBridgeProducts } from '@/components/gardens/GardenShopBridge'
+import { BridgeStrip, GardenShopBridge, seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { getCatalogProducts } from '@/lib/catalog-data'
 import type { CatalogProduct } from '@/lib/catalog-model'
-import { activeGiftSeasons } from '@/lib/gift-seasons'
-import { getSelection, pickSelectionProducts } from '@/lib/selections'
 import { notFound } from 'next/navigation'
 import { supabaseServer } from '@/lib/supabase-server'
 import { AMAZON_ENABLED } from '@/lib/affiliate'
@@ -198,10 +196,19 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         relatedEvents={related_events}
         popularProducts={popularProducts}
         recommendedArticles={recommendedArticles}
+        afterLead={bridge.products.length >= 8 ? (
+          <BridgeStrip
+            products={bridge.products.slice(0, 4)}
+            title={bridge.season ? `${bridge.season.label}の盆栽も通販で` : '盆栽は通販でも選べます'}
+            place="event_top_strip"
+            more={bridge.more}
+            className="mt-6 lg:mt-8"
+          />
+        ) : null}
         afterInfo={
           <>
             <GardenShopBridge
-              products={bridge.products}
+              products={bridge.products.length >= 8 ? bridge.products.slice(4, 8) : bridge.products.slice(0, 4)}
               title={bridge.title}
               lead={bridge.lead}
               place="event_bridge"
@@ -219,28 +226,20 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
   )
 }
 
-let bridgeMemo: Promise<{ products: CatalogProduct[]; title: string; lead: string; more?: { href: string; label: string } }> | null = null
+type Bridge = ReturnType<typeof seasonBridge>
+let bridgeMemo: Promise<Bridge> | null = null
 // ビルドした日の時期で決まる（時期が変わる日は switch-rebuild.yml で作り直す）。全部の盆栽展のページで同じものを使う
+// 8件選び、前の4件は開催情報のすぐ下の小さな1段に、後ろの4件は写真付きの案内に出す
 function eventBridge() {
   if (!bridgeMemo) {
     bridgeMemo = (async () => {
       const products = await getCatalogProducts().catch(() => [] as CatalogProduct[])
-      const season = activeGiftSeasons(new Date(), 1)[0]
-      const selection = season?.selection ? getSelection(season.selection) : undefined
-      const seasonal = selection ? pickSeasonBridgeProducts(pickSelectionProducts(selection, products)) : []
-      if (season && selection && seasonal.length >= 4) {
-        return {
-          products: seasonal,
-          title: `盆栽展に行く前に、${season.label}の盆栽も通販で`,
-          lead: `楽天市場の掲載商品から、${season.label}に向く盆栽を選びました。会場の出品・販売とは関係ありません。`,
-          more: { href: `/selection/${selection.slug}`, label: `「${season.selectionLabel ?? selection.shortTitle}」の特集を見る` },
-        }
-      }
-      return {
-        products: pickBridgeProducts(products),
-        title: '会場で気になった盆栽は、通販でも選べます',
-        lead: '楽天市場の掲載商品から、はじめてでも育てやすい盆栽を選びました。会場の出品・販売とは関係ありません。',
-      }
+      return seasonBridge(products, {
+        n: 8,
+        seasonTitle: label => `盆栽展に行く前に、${label}の盆栽も通販で`,
+        fallbackTitle: '会場で気になった盆栽は、通販でも選べます',
+        note: '会場の出品・販売とは関係ありません。',
+      })
     })()
   }
   return bridgeMemo
