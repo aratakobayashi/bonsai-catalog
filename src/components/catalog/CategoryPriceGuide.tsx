@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { CatalogProduct } from '@/lib/catalog-model'
 import { SIZE_OPTIONS } from '@/lib/catalog'
 import { formatPrice } from '@/lib/utils'
+import { INDOOR_GUIDE, indoorEntryOfCategory } from '@/lib/indoor-guide'
 
 // 樹種・種類のページの「価格の目安と選び方」。掲載中の商品（楽天市場）から、価格の中央値・よくある価格帯・大きさ別の価格を出す
 // 「〇〇 盆栽 値段」「〇〇 盆栽 相場」で探す人に、一覧の前提になる数字を答える。数字はビルドした時点の掲載商品から計算する
@@ -76,6 +77,13 @@ export function CategoryPriceGuide({
   const subject = isTree ? `${name}の盆栽` : name
   const asOf = stats.asOf ? `${stats.asOf}時点` : '取得時点'
   const smallest = stats.bySize[0]
+  // 室内に置けるか（/shitsunai の早見表と同じデータ）。カテゴリのURLの最後の部分で引く
+  const slug = basePath.split('/').filter(Boolean).pop() ?? ''
+  const indoor = INDOOR_GUIDE.find(e => e.key === slug) ?? indoorEntryOfCategory(slug)
+  // はじめてでも育てやすい商品の割合（樹種と商品の説明から判断した level）
+  const leveled = products.filter(p => p.level)
+  const easyCount = leveled.filter(p => p.level === 'easy').length
+  const easy = leveled.length >= 10 ? { total: leveled.length, count: easyCount, share: Math.round((easyCount / leveled.length) * 100) } : null
   const faq = [
     {
       q: `${subject}の値段の相場は？`,
@@ -85,6 +93,31 @@ export function CategoryPriceGuide({
       ? [{
           q: `はじめての${subject}は、どれくらいの大きさがよいですか？`,
           a: `置き場所と水やりの手間を考えると、はじめは小さめのものが扱いやすいです。${smallest.label}の${subject}は、中央値${formatPrice(smallest.median)}ほどで選べます。小さいほど土が乾きやすいので、夏は水切れに気をつけます。`,
+        }]
+      : []),
+    // 掲載件数（AIの回答や検索結果で、数字が引用されやすいように文で書く）
+    {
+      q: `通販で買える${subject}はどれくらいありますか？`,
+      a: `当サイトに掲載している楽天市場の${subject}は${stats.count.toLocaleString('ja-JP')}件です（${asOf}）。送料込みの商品は約${stats.freeShippingShare}%で、価格は${formatPrice(stats.min)}から${formatPrice(stats.max)}まであります。`,
+    },
+    ...(isTree && indoor
+      ? [{
+          q: `${subject}は室内で育てられますか？`,
+          a: indoor.kind === 'indoor'
+            ? `${indoor.label}は室内で育てられる樹です。置き場所は${indoor.light}が向いていて、冬は${indoor.winter}で管理します。${indoor.note ? `${indoor.note}。` : ''}`
+            : indoor.kind === 'winter'
+              ? `${indoor.label}は、ふだんは屋外で育てる樹です。冬の置き場所は、${indoor.winter}が目安です。${indoor.note ? `${indoor.note}。` : ''}`
+              : `${indoor.label}は屋外で育てる樹です。部屋に飾るのは${indoor.stay}にとどめ、ふだんは${indoor.light}に置きます。冬は${indoor.winter}で管理します。`,
+        }]
+      : []),
+    ...(isTree && easy
+      ? [{
+          q: `${subject}は初心者でも育てられますか？`,
+          a: easy.share >= 80
+            ? `当サイトでは、${subject}を「はじめてでも育てやすい」樹種に分類しています。水やりと置き場所の基本を守れば、はじめての一鉢にも選びやすい樹種です。`
+            : easy.share <= 20
+              ? `当サイトでは、${subject}を「少し手間がかかる」樹種に分類しています。季節ごとの手入れに少し慣れが要るので、はじめてなら育て方を読んでから迎えると安心です。`
+              : `掲載中の${subject}のうち約${easy.share}%を、当サイトでは「はじめてでも育てやすい」に分類しています。はじめての方は、その印がある商品から選ぶと安心です。`,
         }]
       : []),
     ...(isTree && peak

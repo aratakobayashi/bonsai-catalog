@@ -20,7 +20,10 @@ const QUERY_PATHS = [
 ]
 
 // 学習用の収集ロボット（検索の表示には関係しない）は、サイト全体を巡回させない
-const AI_CRAWLERS = ['GPTBot', 'CCBot', 'ClaudeBot', 'anthropic-ai', 'Bytespider', 'Amazonbot', 'meta-externalagent', 'Google-Extended', 'Applebot-Extended', 'PerplexityBot', 'Diffbot', 'ImagesiftBot', 'omgili']
+const AI_CRAWLERS = ['GPTBot', 'CCBot', 'ClaudeBot', 'anthropic-ai', 'Bytespider', 'Amazonbot', 'meta-externalagent', 'Google-Extended', 'Applebot-Extended', 'Diffbot', 'ImagesiftBot', 'omgili']
+// AI の検索・回答用のロボット（ChatGPT・Perplexity・Claude の検索で、このサイトを出典として示すためのもの）は、一般の検索エンジンと同じ範囲で巡回を許可する
+// Google の AI による概要は Googlebot、Bing の Copilot は Bingbot が使われるため、上の * の設定で許可されている
+const AI_SEARCH_BOTS = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User']
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -31,6 +34,7 @@ export default function robots(): MetadataRoute.Robots {
         // /_next/ は描画に必要な JS・CSS を含むためブロックしない
         disallow: ['/api/', '/admin/', '/owner', ...QUERY_PATHS],
       },
+      { userAgent: AI_SEARCH_BOTS, allow: '/', disallow: ['/api/', '/admin/', '/owner', ...QUERY_PATHS] },
       { userAgent: AI_CRAWLERS, disallow: '/' },
     ],
     sitemap: 'https://www.bonsai-collection.com/sitemap.xml',
