@@ -23,7 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  # 価格の記録（src/data/price-history.json）を書き戻すため
+  contents: write
 
 jobs:
   sync:
@@ -78,3 +79,16 @@ jobs:
         env:
           SITE: https://www.bonsai-collection.com
           BEFORE: ${{ steps.hook.outputs.before }}
+      # 相場の推移を出すために、公開された商品データから樹種ごとの価格を記録して書き戻す
+      # 「[skip ci]」を付けて、記録の書き戻しだけではサイトを作り直さない（次の作り直しで反映される）
+      - name: 価格を記録する
+        if: ${{ github.event_name == 'schedule' || inputs.task == 'sync' }}
+        run: |
+          npx tsx scripts/analytics/price-snapshot.ts
+          if git diff --quiet src/data/price-history.json; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/price-history.json
+          git commit -m "価格の記録を追加 [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1

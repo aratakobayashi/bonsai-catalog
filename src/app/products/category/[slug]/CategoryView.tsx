@@ -1,7 +1,7 @@
 import { jsonLd } from '@/lib/json-ld'
 import Link from 'next/link'
 import { AmazonSearchLink } from '@/components/catalog/AmazonSearchLink'
-import { CategoryPriceGuide } from '@/components/catalog/CategoryPriceGuide'
+import { CategoryPriceGuide, priceStats, type CompareRow } from '@/components/catalog/CategoryPriceGuide'
 import { BAND_MIN_ITEMS, PRICE_BANDS, bandProducts } from '@/lib/price-bands'
 import {
   categoryFilters,
@@ -33,6 +33,20 @@ export const TREE_GROUP_BY_SLUG: Record<string, string> = {
   momiji: '雑木類', keyaki: '雑木類', sansho: '雑木類',
   sakura: '花もの', ume: '花もの', satsuki: '花もの',
   nanten: '実もの', himeringo: '実もの', mimono: '実もの',
+}
+
+// 同じ分類（松柏類・雑木類・花もの・実もの）の樹種の価格を、中央値の安い順に並べる（価格の欄の比較表）
+function compareRows(all: CatalogProduct[], slug: string): CompareRow[] {
+  const group = TREE_GROUP_BY_SLUG[slug]
+  if (!group) return []
+  return Object.entries(TREE_GROUP_BY_SLUG)
+    .filter(([s, g]) => g === group && s !== 'mimono')
+    .flatMap(([s]) => {
+      const stats = priceStats(filterProducts(all, categoryFilters(s)))
+      const name = SHOP_CATEGORIES.find(c => c.slug === s)?.name
+      return stats && name ? [{ slug: s, name, count: stats.count, median: stats.median, low: stats.low, high: stats.high }] : []
+    })
+    .sort((a, b) => a.median - b.median)
 }
 
 // 樹種の性質の表（育てやすさ・置き場所・見頃・水やり）と、12か月の見頃の帯（見頃は seasons.ts の月単位の目安）
@@ -194,6 +208,8 @@ export function CategoryView({ all, category, params }: { all: CatalogProduct[];
               peak={category.group === 'tree' ? peakLabel(category.slug) : null}
               basePath={basePath}
               bands={PRICE_BANDS.filter(b => bandProducts(all, category.slug, b).length >= BAND_MIN_ITEMS && category.group === 'tree')}
+              compare={compareRows(all, category.slug)}
+              compareLabel={TREE_GROUP_BY_SLUG[category.slug] ?? null}
             />
             {related.length > 0 && <div className="mt-10">
             <h2 className="font-mincho text-lg font-bold tracking-[0.06em] text-ink">ほかのカテゴリ</h2>
