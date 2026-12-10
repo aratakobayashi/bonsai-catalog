@@ -103,6 +103,7 @@ export function CategoryPriceGuide({
   bands,
   compare = [],
   compareLabel,
+  giftPage = false,
 }: {
   products: CatalogProduct[]
   name: string
@@ -114,6 +115,8 @@ export function CategoryPriceGuide({
   // 同じ分類（松柏類・雑木類など）の樹種の価格。このページの樹種を含む
   compare?: CompareRow[]
   compareLabel?: string | null
+  // 樹種×贈り物のページ（/products/category/〇〇/gift）があるか
+  giftPage?: boolean
 }) {
   const stats = priceStats(products)
   if (!stats) return null
@@ -282,8 +285,13 @@ export function CategoryPriceGuide({
         </p>
       )}
 
-      {bands.length > 0 && (
+      {(bands.length > 0 || giftPage) && (
         <div className="mt-5 flex flex-wrap gap-2">
+          {giftPage && (
+            <Link href={`${basePath}/gift`} className="inline-flex min-h-11 items-center border border-ink bg-white px-3.5 text-[13px] font-bold text-ink hover:border-gold-dark hover:text-gold-dark">
+              贈り物に向く{subject} ›
+            </Link>
+          )}
           {bands.map(band => (
             <Link key={band.slug} href={`${basePath}/${band.slug}`} className="inline-flex min-h-11 items-center border border-line bg-white px-3.5 text-[13px] text-ink hover:border-ink">
               {band.label}の{subject} ›

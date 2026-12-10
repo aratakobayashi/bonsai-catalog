@@ -2,6 +2,7 @@ import eventData from '@/data/event-updates.json'
 import { SELECTIONS } from '@/lib/selections'
 import { SHOP_CATEGORIES } from '@/lib/shop-categories'
 import { indexableBandPages } from '@/lib/price-bands'
+import { giftPages } from '@/lib/species-gift'
 import { OSUSUME_THEMES } from '@/lib/osusume'
 import { getCatalogProducts } from '@/lib/catalog-data'
 import { ZUKAN_ENTRIES } from '@/lib/zukan'
@@ -43,6 +44,12 @@ export async function GET() {
         lastMod: new Date().toISOString().split('T')[0],
         changeFreq: 'daily',
         priority: 0.8
+      })),
+      ...giftPages(await getCatalogProducts()).map(slug => ({
+        url: `${baseUrl}/products/category/${slug}/gift`,
+        lastMod: new Date().toISOString().split('T')[0],
+        changeFreq: 'weekly',
+        priority: 0.7
       })),
       ...indexableBandPages(await getCatalogProducts()).map(page => ({
         url: `${baseUrl}/products/category/${page.slug}/${page.band}`,

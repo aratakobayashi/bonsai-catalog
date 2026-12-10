@@ -26,6 +26,8 @@ import {
   type Option,
 } from '@/lib/okurimono'
 import { RelatedTools } from '@/components/layout/RelatedTools'
+import { giftPages, giftProducts } from '@/lib/species-gift'
+import { SHOP_CATEGORIES } from '@/lib/shop-categories'
 
 const HERO_PHOTO = '/images/selections/photos/bonsai-gift.jpg'
 const NUMERALS = ['一', '二', '三']
@@ -68,6 +70,7 @@ export function OkurimonoView({ params, products, articleMeta }: { params: Recor
   const who = WHO_OPTIONS.find(o => o.value === state.who)!
   const scene = SCENE_OPTIONS.find(o => o.value === state.scene)!
   const budget = BUDGET_OPTIONS.find(o => o.value === state.budget)!
+  const speciesGift = giftPages(products).map(slug => ({ slug, name: SHOP_CATEGORIES.find(c => c.slug === slug)?.name ?? slug, count: giftProducts(products, slug).length }))
   const guide = SCENE_GUIDES[state.scene]
   const selections = guide.selections.map(slug => getSelection(slug)).filter((s): s is NonNullable<typeof s> => Boolean(s))
   const articleCards = guide.articles.map(slug => ({ href: `/guides/${slug}`, title: (articleMeta[slug]?.title ?? slug), image: articleMeta[slug]?.image ?? null }))
@@ -169,6 +172,20 @@ export function OkurimonoView({ params, products, articleMeta }: { params: Recor
           </section>
 
           <AmazonPicks set={GIFT_AMAZON_PICKS} place="okurimono_amazon" className="mt-12 lg:mt-16" />
+
+          {/* 樹種から選ぶ（樹種×贈り物の一覧ページ） */}
+          {speciesGift.length > 0 && (
+            <nav aria-labelledby="okurimono-species" className="mt-12 lg:mt-16">
+              <h2 id="okurimono-species" className="font-mincho text-[18px] font-bold tracking-[0.05em] text-ink lg:text-[21px]">樹種から贈り物を選ぶ</h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {speciesGift.map(c => (
+                  <Link key={c.slug} href={`/products/category/${c.slug}/gift`} className="inline-flex min-h-11 items-center border border-line bg-white px-3.5 text-[13.5px] text-ink hover:border-ink">
+                    {c.name}<span className="ml-1.5 text-[11px] text-ink-muted">{c.count}件</span>
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          )}
 
           {/* 場面ごとの決まりごと */}
           <section className="mt-12 border border-line bg-white px-5 py-6 lg:mt-20 lg:px-10 lg:py-9" aria-labelledby="okurimono-manners">

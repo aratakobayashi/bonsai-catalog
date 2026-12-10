@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { AmazonSearchLink } from '@/components/catalog/AmazonSearchLink'
 import { CategoryPriceGuide, priceStats, type CompareRow } from '@/components/catalog/CategoryPriceGuide'
 import { BAND_MIN_ITEMS, PRICE_BANDS, bandProducts } from '@/lib/price-bands'
+import { giftPages } from '@/lib/species-gift'
 import {
   categoryFilters,
   filterProducts,
@@ -210,6 +211,7 @@ export function CategoryView({ all, category, params }: { all: CatalogProduct[];
               bands={PRICE_BANDS.filter(b => bandProducts(all, category.slug, b).length >= BAND_MIN_ITEMS && category.group === 'tree')}
               compare={compareRows(all, category.slug)}
               compareLabel={TREE_GROUP_BY_SLUG[category.slug] ?? null}
+              giftPage={giftPages(all).includes(category.slug)}
             />
             {related.length > 0 && <div className="mt-10">
             <h2 className="font-mincho text-lg font-bold tracking-[0.06em] text-ink">ほかのカテゴリ</h2>
