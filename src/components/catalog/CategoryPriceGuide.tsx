@@ -104,9 +104,9 @@ export function CategoryPriceGuide({
       ? [{
           q: `${subject}は室内で育てられますか？`,
           a: indoor.kind === 'indoor'
-            ? `${indoor.label}は室内で育てられる樹です。置き場所は${indoor.light}が向いていて、冬は${indoor.winter}で管理します。${indoor.note ? `${indoor.note}。` : ''}`
+            ? `${indoor.label}は室内で育てられる樹です。置き場所は${indoor.light}が向いていて、冬は${indoor.winter}で管理します。${indoor.note ? `気をつけたいのは、${indoor.note}ことです。` : ''}`
             : indoor.kind === 'winter'
-              ? `${indoor.label}は、ふだんは屋外で育てる樹です。冬の置き場所は、${indoor.winter}が目安です。${indoor.note ? `${indoor.note}。` : ''}`
+              ? `${indoor.label}は、ふだんは屋外で育てる樹です。冬の置き場所は、${indoor.winter}が目安です。${indoor.note ? `気をつけたいのは、${indoor.note}ことです。` : ''}`
               : `${indoor.label}は屋外で育てる樹です。部屋に飾るのは${indoor.stay}にとどめ、ふだんは${indoor.light}に置きます。冬は${indoor.winter}で管理します。`,
         }]
       : []),
