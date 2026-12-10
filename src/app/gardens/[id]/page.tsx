@@ -34,6 +34,7 @@ import {
   telHref,
 } from '@/components/gardens/GardenParts'
 import { LocalBusinessStructuredData, BreadcrumbStructuredData } from '@/components/seo/StructuredData'
+import { gardenTrackAttrs } from '@/lib/ga-params'
 import { GARDEN_ARTICLE_TOPICS, getTopicArticles } from '../related-articles'
 
 // 仮の画像サービス（via.placeholder.com）やダミーURL（example.com）は写真として扱わない
@@ -318,7 +319,7 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
 
       <BreadcrumbStructuredData breadcrumbs={breadcrumbs} />
 
-      <div className={`${CONTAINER} pb-16 pt-4 lg:pt-6`}>
+      <div className={`${CONTAINER} pb-16 pt-4 lg:pt-6`} {...gardenTrackAttrs(garden)}>
         <Breadcrumbs
           className="hidden lg:block"
           items={[

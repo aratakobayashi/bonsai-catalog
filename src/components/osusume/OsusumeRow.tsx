@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { OsusumeItem } from '@/lib/osusume'
 import { AFFILIATE_LINK_REL, BUY_LABEL } from '@/lib/affiliate'
+import { productTrackAttrs } from '@/lib/ga-params'
 import { formatPrice } from '@/lib/utils'
 import { ProductThumb } from '@/components/catalog/ProductThumb'
 import { FavoriteButton } from '@/components/catalog/FavoriteButton'
@@ -13,7 +14,7 @@ export function OsusumeRow({ item, rank, place, priority = false }: { item: Osus
   const { product, reasons } = item
   const title = product.displayName || product.name
   return (
-    <li className="border-b border-line py-5 lg:py-6" data-card={product.id}>
+    <li className="border-b border-line py-5 lg:py-6" data-card={product.id} {...productTrackAttrs(product)}>
       <div className="grid grid-cols-[28px_104px_minmax(0,1fr)] gap-x-3 lg:grid-cols-[52px_168px_minmax(0,1fr)_220px] lg:gap-x-6">
         {/* 順位 */}
         <div className="pt-0.5 text-center">

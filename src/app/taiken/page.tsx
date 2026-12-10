@@ -15,6 +15,7 @@ import type { Event } from '@/types'
 import { TaikenList } from './TaikenList'
 import { HomeStartKits, pickKits } from '@/components/taiken/HomeStartKits'
 import { getCatalogProducts } from '@/lib/catalog-data'
+import { gardenTrackAttrs } from '@/lib/ga-params'
 import type { CatalogProduct } from '@/lib/catalog-model'
 
 // 盆栽体験・盆栽教室を探す（/taiken）。「盆栽 体験 東京」「盆栽教室 京都」などで探す人に、全国の体験・教室のある盆栽園を地域と内容でまとめて返す
@@ -180,8 +181,8 @@ export default async function TaikenPage() {
               </thead>
               <tbody>
                 {rows.map(({ place, program }) => (
-                  <tr key={`${place.id}-${program.title}`} className="border-b border-line align-top">
-                    <td className="py-2.5 pr-3"><a href={program.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-ink hover:text-gold-dark">{program.title}</a><span className="ml-1.5 text-[11px] text-ink-muted">{PROGRAM_TYPE_LABEL[program.type]}</span></td>
+                  <tr key={`${place.id}-${program.title}`} className="border-b border-line align-top" {...gardenTrackAttrs(place)}>
+                    <td className="py-2.5 pr-3"><a href={program.sourceUrl} target="_blank" rel="noopener noreferrer" data-garden-out={place.id} data-garden-out-type="taiken" className="font-bold text-ink hover:text-gold-dark">{program.title}</a><span className="ml-1.5 text-[11px] text-ink-muted">{PROGRAM_TYPE_LABEL[program.type]}</span></td>
                     <td className="py-2.5 pr-3"><Link href={`/gardens/${place.id}`} className="text-ink underline decoration-line underline-offset-4 hover:text-gold-dark">{place.name}</Link><span className="block text-[12px] text-ink-muted">{place.prefecture}{place.city}</span></td>
                     <td className="py-2.5 pr-3 text-ink">{program.price}</td>
                     <td className="py-2.5 pr-3 text-ink-soft">{program.duration ?? '—'}</td>

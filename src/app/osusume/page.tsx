@@ -6,6 +6,7 @@ import { priceStats } from '@/components/catalog/CategoryPriceGuide'
 import { SITE_URL } from '@/lib/site'
 import { formatPrice } from '@/lib/utils'
 import { heroPhoto } from '@/lib/hero-photo'
+import { productTrackAttrs } from '@/lib/ga-params'
 import { ProductThumb } from '@/components/catalog/ProductThumb'
 import { OsusumeMethod } from '@/components/osusume/OsusumeParts'
 import { PrDisclosure } from '@/components/ui/PrDisclosure'
@@ -54,7 +55,7 @@ export default async function OsusumeIndexPage() {
             </div>
             <ol className="grid grid-cols-3 gap-2.5 px-4 lg:gap-3 lg:px-6" data-list={`osusume_hub_${theme.slug}`}>
               {top.map((item, i) => (
-                <li key={item.product.id} data-card={item.product.id}>
+                <li key={item.product.id} data-card={item.product.id} {...productTrackAttrs(item.product)}>
                   <Link href={`/products/${item.product.id}`} prefetch={false} className="group block">
                     <span className="relative block aspect-square overflow-hidden bg-paper-deep">
                       <ProductThumb src={item.product.imageUrl} alt={item.product.displayName || item.product.name} sizes="(max-width: 1023px) 30vw, 170px" size={340} />

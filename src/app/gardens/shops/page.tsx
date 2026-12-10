@@ -13,6 +13,7 @@ import { CatalogProductCard } from '@/components/catalog/CatalogProductCard'
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
 import { CONTAINER, PageHeading, SectionTitle } from '@/components/ui/design'
 import { PrDisclosure } from '@/components/ui/PrDisclosure'
+import { gardenTrackAttrs } from '@/lib/ga-params'
 
 // 盆栽園・盆栽専門店から直接買う（/gardens/shops）。
 // ①楽天市場に店を出している盆栽園 ②楽天市場の盆栽専門店 ③自社の通販サイトがある盆栽園（src/data/garden-shops.json）
@@ -141,7 +142,7 @@ export default async function GardenShopsPage() {
           <p className="mt-3 max-w-[760px] text-[14px] leading-[1.85] text-ink-soft">園の公式の通販サイトや、BASE・Yahoo!ショッピングなどで盆栽を販売している園です。購入は各園のサイトで行います。</p>
           <ul className="mt-5 border-t border-line">
             {ownShops.map(({ garden, shop }) => (
-              <li key={garden.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line py-3.5">
+              <li key={garden.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line py-3.5" {...gardenTrackAttrs(garden)}>
                 <span className="min-w-0 flex-1">
                   <Link href={`/gardens/${garden.id}`} className="font-mincho text-[16px] font-bold text-ink hover:text-gold-dark">{garden.name}</Link>
                   <span className="ml-2 text-[12.5px] text-ink-muted">{garden.prefecture}{garden.city}</span>

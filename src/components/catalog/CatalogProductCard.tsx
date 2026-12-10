@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { AFFILIATE_LINK_REL, BUY_LABEL } from '@/lib/affiliate'
+import { productTrackAttrs } from '@/lib/ga-params'
 import { formatPrice } from '@/lib/utils'
 import type { CatalogProduct } from '@/lib/catalog-model'
 import { cardTags } from '@/lib/card-tags'
@@ -73,7 +74,7 @@ export function CatalogProductCard({ product, priority = false, selected = false
   // 盆栽園・盆栽専門店の商品（楽天の店舗で見分ける）
   const specialist = bonsaiShopOf(product)
   return (
-    <div className={`group relative flex flex-col gap-2.5 lg:gap-3 ${buyPlace ? 'h-full' : ''}`} data-card={product.id}>
+    <div className={`group relative flex flex-col gap-2.5 lg:gap-3 ${buyPlace ? 'h-full' : ''}`} data-card={product.id} {...productTrackAttrs(product)}>
       <Link
         href={href ?? `/products/${product.id}`}
         prefetch={false}
