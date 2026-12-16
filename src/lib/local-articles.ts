@@ -36,6 +36,7 @@ export const LOCAL_ARTICLES: Record<string, LocalArticleMeta> = {
   'bonsai-from-seed': { category: 'beginner', publishedAt: '2026-11-20T12:00:00+09:00' },
   'bonsai-forest-planting': { category: 'enjoyment', publishedAt: '2026-11-20T12:00:00+09:00' },
   'moss-terrarium': { category: 'enjoyment', publishedAt: '2026-11-20T12:00:00+09:00' },
+  'sell-bonsai-online': { category: 'enjoyment', publishedAt: '2026-12-16T12:00:00+09:00' },
 }
 
 export const isLocalArticle = (slug: string) => Object.prototype.hasOwnProperty.call(LOCAL_ARTICLES, slug)
