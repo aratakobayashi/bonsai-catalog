@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { AFFILIATE_LINK_REL } from '@/lib/affiliate'
+import { AFFILIATE_LINK_REL, AMAZON_LINKS_ENABLED, amazonSearchUrl } from '@/lib/affiliate'
 import { productTrackAttrs } from '@/lib/ga-params'
 import { formatPrice } from '@/lib/utils'
 import { ProductThumb } from '@/components/catalog/ProductThumb'
@@ -151,6 +151,14 @@ export function BridgeStrip({ products, title, place, more, className = '' }: { 
           </li>
         ))}
       </ul>
+      {/* 写真が小さい帯なので、Amazon は1つ下にまとめて（Amazon の画像・価格は出さない） */}
+      {AMAZON_LINKS_ENABLED && (
+        <p className="mt-1.5 text-right">
+          <a href={amazonSearchUrl('盆栽')} target="_blank" rel={AFFILIATE_LINK_REL} data-place={`${place}_amazon`} className="inline-flex min-h-9 items-center gap-1 text-[12px] text-ink-soft underline decoration-line underline-offset-4 hover:text-gold-dark" aria-label="Amazonで盆栽を探す（新しいタブで開きます）">
+            Amazonでも盆栽を探す <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      )}
     </section>
   )
 }
