@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { AFFILIATE_LINK_REL, BUY_LABEL } from '@/lib/affiliate'
+import { AFFILIATE_LINK_REL, AMAZON_LINKS_ENABLED, BUY_LABEL, amazonKeyword, amazonSearchUrl } from '@/lib/affiliate'
 import { productTrackAttrs } from '@/lib/ga-params'
 import { formatPrice } from '@/lib/utils'
 import type { CatalogProduct } from '@/lib/catalog-model'
@@ -133,6 +133,21 @@ export function CatalogProductCard({ product, priority = false, selected = false
           className="mt-auto flex h-10 items-center justify-center gap-1.5 border border-ink text-[12.5px] tracking-[0.04em] text-ink hover:bg-ink hover:text-white lg:text-[13px]"
         >
           {BUY_LABEL} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {/* 楽天の商品カードの下に、同じ樹種を Amazon で探すリンク（Amazon の画像・価格は出さない。検索結果へ行くだけ）。
+          楽天で買わない人の受け皿。クリックは affiliate_click（shop=amazon、click_place=〇〇_amazon）として記録される */}
+      {buyPlace && product.buyUrl && product.source === 'rakuten' && AMAZON_LINKS_ENABLED && (
+        <a
+          href={amazonSearchUrl(amazonKeyword({ type: product.productType, species: product.speciesLabel }))}
+          target="_blank"
+          rel={AFFILIATE_LINK_REL}
+          data-place={`${buyPlace}_amazon`}
+          data-product={product.id}
+          aria-label={`Amazonで「${amazonKeyword({ type: product.productType, species: product.speciesLabel })}」を探す（新しいタブで開きます）`}
+          className="-mt-1 flex h-9 items-center justify-center gap-1 text-[12px] text-ink-soft underline decoration-line underline-offset-4 hover:text-gold-dark lg:text-[12.5px]"
+        >
+          Amazonで探す <span aria-hidden="true">↗</span>
         </a>
       )}
       {/* ハートはリンクの外に置く（リンクの中にボタンを入れない） */}
