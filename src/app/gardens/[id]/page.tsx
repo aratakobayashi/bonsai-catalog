@@ -461,7 +461,7 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
           {photo && coords && <div className="mt-5">{mapBox('h-[240px]')}</div>}
         </Section>
 
-        {/* 持ち帰ったあとの手入れの道具（贈り物の時期は、その時期の盆栽を先頭に。Amazon の検索結果への文字のリンク） */}
+        {/* 通販で選べる盆栽（贈り物の時期は、その時期の盆栽を先頭に。Amazon の検索結果への文字のリンク） */}
         <AmazonInline set={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks)} title={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks).heading} place="garden_amazon_inline" />
 
         {/* 園の方が載せた写真（2枚目以降） */}
@@ -554,7 +554,7 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
         {/* 樹種の商品がない園：はじめてでも育てやすい盆栽を通販で（広告を含む） */}
         {!hasProducts && <GardenShopBridge products={bridgeProducts} title={`${garden.name}に行く前に、通販でも選べます`} className="mt-10 lg:mt-14" />}
 
-        {/* 園で選んだ樹の手入れに使うもの（Amazon の検索結果への文字のリンク） */}
+        {/* 通販で選べる盆栽（Amazon の検索結果への文字のリンク） */}
         <AmazonPicks set={GARDEN_AMAZON_PICKS} place="garden_amazon" className="mt-10 lg:mt-14" />
 
         {/* 近くの盆栽園（座標があれば距離の近い順） */}

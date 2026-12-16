@@ -28,7 +28,7 @@ interface EventDetailClientProps {
   relatedEvents: Event[]
   popularProducts: Product[]
   recommendedArticles: Article[]
-  // 開催情報のすぐあとに出すもの（持ち帰ったあとの手入れの道具の小さな案内など）
+  // 開催情報のすぐあとに出すもの（通販で選べる盆栽の小さな案内など）
   afterInfo?: React.ReactNode
   // 概要・説明のすぐ下に置くもの（通販への小さな1段）
   afterLead?: React.ReactNode

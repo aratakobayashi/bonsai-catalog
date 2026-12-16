@@ -189,11 +189,21 @@ export function amazonPicksForArticle(slug: string, isGift: boolean, context: { 
   return byCategory ? { heading: 'あわせて使う道具・用品（Amazon）', note: DELIVERY_NOTE, picks: byCategory } : null
 }
 
-// 盆栽園のページ：園で選んだ樹を持ち帰ったあとの手入れに
+// 盆栽園のページ：園を探している人は盆栽そのものに関心があるため、道具ではなく盆栽を案内する
+// （道具の検索リンクはクリックされても購入につながりにくかった。2026年12月）
+const BONSAI_PICKS = {
+  mini: { label: '初心者向けのミニ盆栽', keyword: 'ミニ盆栽 初心者' },
+  gift: { label: '贈り物の盆栽', keyword: '盆栽 ギフト' },
+  indoor: { label: '室内で育てられる盆栽', keyword: '盆栽 室内' },
+  kokedama: { label: '苔玉', keyword: '苔玉 ギフト' },
+  goyomatsu: { label: '五葉松の盆栽', keyword: '五葉松 盆栽' },
+  shimpaku: { label: '真柏の盆栽', keyword: '真柏 盆栽' },
+} satisfies Record<string, AmazonPick>
+
 export const GARDEN_AMAZON_PICKS: AmazonPickSet = {
-  heading: '園で選んだ樹の手入れに（Amazon）',
-  note: '持ち帰ったあとの水やり・植え替えに使うものです。園の商品ではありません。',
-  picks: [P.joro, P.scissors, P.soil, P.net],
+  heading: '通販でも盆栽を選べます（Amazon）',
+  note: '園の商品ではありません。Amazonで扱っている盆栽の一覧へのリンクです。',
+  picks: [BONSAI_PICKS.mini, BONSAI_PICKS.gift, BONSAI_PICKS.indoor, BONSAI_PICKS.kokedama],
 }
 
 // 今月の手入れ（/teire/[month]）
@@ -272,11 +282,11 @@ export const TAIKEN_KIT_AMAZON: Record<string, AmazonPick> = {
   set: P.toolSet,
 }
 
-// 盆栽展（/events）：即売で選んだ樹の、持ち帰ったあとの手入れに
+// 盆栽展（/events）：盆栽展に関心のある人に、通販で選べる盆栽を（道具ではなく盆栽そのもの）
 export const EVENT_AMAZON_PICKS: AmazonPickSet = {
-  heading: '盆栽展で樹を選んだら（Amazon）',
-  note: '即売などで買った樹の、持ち帰ったあとの水やり・植え替えに使うものです。会場の商品ではありません。',
-  picks: [P.joro, P.scissors, P.soil, P.net, P.stand],
+  heading: '会場に行けない日も、通販で盆栽を（Amazon）',
+  note: '会場の商品ではありません。Amazonで扱っている盆栽の一覧へのリンクです。',
+  picks: [BONSAI_PICKS.goyomatsu, BONSAI_PICKS.shimpaku, BONSAI_PICKS.mini, BONSAI_PICKS.gift],
 }
 
 // 一覧系のページ
@@ -290,5 +300,5 @@ export const NOTE_AMAZON_PICKS: AmazonPickSet = { heading: '毎日の手入れ�
 export function seasonalInlinePicks(base: AmazonPick[], date = new Date()): AmazonPickSet {
   const season = promoSeason(date)
   const seasonPick: AmazonPick[] = season?.amazon ? [{ label: `${season.label}の盆栽`, keyword: season.amazon }] : []
-  return { heading: season?.amazon ? `${season.label}の盆栽と、手入れの道具` : '持ち帰ったあとの手入れの道具', note: DELIVERY_NOTE, picks: [...seasonPick, ...base].slice(0, 3) }
+  return { heading: season?.amazon ? `${season.label}の盆栽と、通販で選べる盆栽` : '通販で選べる盆栽', note: DELIVERY_NOTE, picks: [...seasonPick, ...base].slice(0, 3) }
 }
