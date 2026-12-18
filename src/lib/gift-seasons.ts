@@ -32,7 +32,7 @@ export const GIFT_SEASONS: GiftSeason[] = [
   {
     key: 'mother', label: '母の日', deadline: '5月の第2日曜。花ものは5月に咲く樹を',
     show: [4, 1], end: [5, 14], guide: 'article-26', guideLabel: '母の日の選び方',
-    selection: 'flowering-bonsai', selectionLabel: '花を楽しむ盆栽', scene: 'mother',
+    selection: 'mothers-day-bonsai', selectionLabel: '母の日に贈る盆栽', scene: 'mother',
     photo: '/images/articles/photos/article-26-1.jpg',
     amazon: '母の日 盆栽 ギフト',
   },
