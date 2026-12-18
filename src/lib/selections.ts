@@ -281,7 +281,7 @@ const CATEGORY_SELECTIONS: Record<string, string[]> = {
   shimpaku: ['evergreen-bonsai', 'christmas-bonsai', 'beginner-mini-bonsai'],
   momiji: ['autumn-leaves-bonsai', 'beginner-mini-bonsai'],
   keyaki: ['autumn-leaves-bonsai'],
-  sakura: ['flowering-bonsai', 'bonsai-gift'],
+  sakura: ['sakura-bonsai', 'flowering-bonsai', 'bonsai-gift'],
   ume: ['winter-bonsai', 'flowering-bonsai', 'new-year-bonsai'],
   satsuki: ['flowering-bonsai', 'mothers-day-bonsai'],
   nanten: ['new-year-bonsai', 'oseibo-bonsai', 'winter-bonsai'],
