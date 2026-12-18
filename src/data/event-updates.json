@@ -1487,9 +1487,9 @@
    "end_date": "2027-02-01",
    "prefecture": "東京都",
    "venue_name": "東京都美術館",
-   "address": null,
-   "lat": null,
-   "lng": null,
+   "address": "東京都台東区上野公園8-36",
+   "lat": 35.717754,
+   "lng": 139.772598,
    "types": [
     "exhibition"
    ],
@@ -1507,9 +1507,9 @@
    "end_date": "2027-02-17",
    "prefecture": "東京都",
    "venue_name": "東京都美術館",
-   "address": null,
-   "lat": null,
-   "lng": null,
+   "address": "東京都台東区上野公園8-36",
+   "lat": 35.717754,
+   "lng": 139.772598,
    "types": [
     "exhibition"
    ],
