@@ -189,6 +189,10 @@ try {
   save('gsc-daily.json', daily)
   const devices = flat(await q({ ...cur, dimensions: ['device'] }), ['device'])
   save('gsc-devices.json', devices)
+  // 記事の書き直しの前後を比べるため、記事（/guides/）の日ごとの数字（ページ別・ページ×検索語別、90日）
+  const guidesFilter = [{ filters: [{ dimension: 'page', operator: 'contains', expression: '/guides/' }] }]
+  save('gsc-guides-daily.json', flat(await q({ startDate: daysAgo(93), endDate: daysAgo(3), dimensions: ['date', 'page'], dimensionFilterGroups: guidesFilter, rowLimit: 25000 }), ['date', 'page']))
+  save('gsc-guides-query-daily.json', flat(await q({ startDate: daysAgo(93), endDate: daysAgo(3), dimensions: ['date', 'page', 'query'], dimensionFilterGroups: guidesFilter, rowLimit: 25000 }), ['date', 'page', 'query']))
 
   const sum = list => list.reduce((a, r) => ({ clicks: a.clicks + r.clicks, impressions: a.impressions + r.impressions }), { clicks: 0, impressions: 0 })
   const c = sum(pages), p = sum(pagesPrev)
