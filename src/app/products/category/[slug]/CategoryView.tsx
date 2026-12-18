@@ -25,6 +25,7 @@ import { groupOf } from '@/lib/care-calendar'
 import { MEISHO_ENTRIES } from '@/lib/zukan'
 import { conditionLabels, speciesTraitOf } from '@/lib/catalog-menus'
 import { getCareGuide } from '@/lib/care-guides'
+import { SPECIES_GUIDES } from '@/lib/species-guides'
 import { isInSeasonNow, jstMonth, peakLabel, peakMonths } from '@/lib/seasons'
 import { ENJOY_OPTIONS, LEVEL_OPTIONS, PLACE_OPTIONS, type SpeciesTrait } from '@/lib/species-traits'
 
@@ -132,6 +133,7 @@ export function CategoryView({ all, category, params }: { all: CatalogProduct[];
   }
 
   const trait = category.group === 'tree' ? speciesTraitOf(category.slug) : null
+  const guides = SPECIES_GUIDES[category.slug] ?? []
   const intro = (
     <div className={trait ? 'grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-end lg:gap-8' : ''}>
       <div className="min-w-0">
@@ -147,9 +149,25 @@ export function CategoryView({ all, category, params }: { all: CatalogProduct[];
             {median !== null && `（中央値 ${formatPrice(median)}）`}
           </p>
         )}
-        <Link href={`/guides?search=${encodeURIComponent(category.name)}`} className="mt-2.5 inline-block border-b border-ink pb-0.5 text-[12.5px] text-ink hover:text-ink">
-          {category.group === 'part' ? `${category.name}の選び方を読む` : `${category.name}の育て方を読む`}
-        </Link>
+        {guides.length > 0 ? (
+          <>
+            {/* 樹種の中心の記事へ直接（検索結果のURLは検索エンジンに読ませていないため） */}
+            <Link href={`/guides/${guides[0].slug}`} className="mt-2.5 inline-block border-b border-ink pb-0.5 text-[12.5px] text-ink hover:text-ink">
+              {guides[0].label}を読む
+            </Link>
+            {guides.length > 1 && (
+              <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] text-ink-soft">
+                {guides.slice(1).map(g => (
+                  <Link key={g.slug} href={`/guides/${g.slug}`} className="underline decoration-line underline-offset-4 hover:text-ink">{g.label}</Link>
+                ))}
+              </p>
+            )}
+          </>
+        ) : (
+          <Link href={`/guides?search=${encodeURIComponent(category.name)}`} className="mt-2.5 inline-block border-b border-ink pb-0.5 text-[12.5px] text-ink hover:text-ink">
+            {category.group === 'part' ? `${category.name}の選び方を読む` : `${category.name}の育て方を読む`}
+          </Link>
+        )}
         {careGroup && (
           <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 text-xs">
             <span className="text-[11px] text-ink-muted">育てる</span>
