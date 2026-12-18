@@ -599,9 +599,10 @@ export const EXTRA_SELECTIONS: Selection[] = [
       },
     ],
     listHeading: '母の日に贈りやすい花もの盆栽',
-    // 花ものの樹（樹種の目安より）か商品名に母の日とあるもので、ギフト向け・ラッピング対応・母の日とある、2,000円〜20,000円の樹と苔玉
+    // 花ものの樹（樹種の目安より）で、ギフト向け・ラッピング対応・母の日とある、2,000円〜20,000円の樹と苔玉
+    // 商品名の「母の日」だけでは選ばない（松や真柏などにも検索用に付いていることが多いため）
     filter: p =>
-      (p.enjoy.includes('flower') || /母の日/.test(p.originalName)) &&
+      p.enjoy.includes('flower') &&
       (p.gift || p.wrapping || /母の日|ギフト|プレゼント/.test(p.originalName)) &&
       p.price >= 2000 && p.price <= 20000 &&
       (p.productType === 'kokedama' || isTreeProduct(p)),
