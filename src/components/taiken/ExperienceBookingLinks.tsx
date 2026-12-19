@@ -3,7 +3,7 @@ import { formatPrice } from '@/lib/utils'
 import { EXPERIENCE_CHECKED_AT, PLATFORM_LABELS, experienceBookingUrl, type ExperienceListing } from '@/lib/experience-booking'
 
 // 予約サイト（アソビュー・じゃらん）で予約できる盆栽体験の案内。文字のリンクだけ（画像・外部のスクリプトは読み込まない）
-// クリックは GoogleAnalytics の affiliate_click（shop=asoview／jalan）として、data-place と一緒に記録される
+// クリックは GoogleAnalytics の affiliate_click（shop=asoview／jalan、item_id=プラン、shop_name=体験の主催者）として、data-place と一緒に記録される
 export function ExperienceBookingLinks({ items, place, title = '予約サイトで申し込める盆栽体験', className = '' }: { items: ExperienceListing[]; place: string; title?: string; className?: string }) {
   if (items.length === 0) return null
   return (
@@ -13,7 +13,7 @@ export function ExperienceBookingLinks({ items, place, title = '予約サイト�
       <h2 className="mt-1.5 font-mincho text-[17px] font-bold tracking-[0.04em] text-ink">{title}</h2>
       <ul className="mt-3 divide-y divide-line border-y border-line">
         {items.map(item => (
-          <li key={item.url}>
+          <li key={item.url} data-aff="valuecommerce" data-shop-name={item.provider}>
             <a href={experienceBookingUrl(item)} target="_blank" rel={AFFILIATE_LINK_REL} className="group flex min-h-14 items-center gap-3 py-2.5 text-ink" aria-label={`${item.title}（${PLATFORM_LABELS[item.platform]}で予約。新しいタブで開きます）`}>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13.5px] font-bold leading-snug group-hover:text-gold-dark">{item.title}</span>

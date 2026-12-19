@@ -134,6 +134,23 @@ try {
   } catch (e) {
     problems.push(`GA4 の広告リンクの内訳：${e.message}`)
   }
+  // 盆栽体験の予約リンク（アソビュー・じゃらん／バリューコマース）：どの枠から・どのプランが押されたか
+  let bookingRows = []
+  const bookingFilter = { andGroup: { expressions: [
+    { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } },
+    { filter: { fieldName: 'customEvent:shop', inListFilter: { values: ['asoview', 'jalan', 'valuecommerce'] } } },
+  ] } }
+  try {
+    bookingRows = await run({ dateRanges: [cur], dimensions: [{ name: 'customEvent:click_place' }, { name: 'customEvent:shop' }, { name: 'pagePath' }], metrics: [{ name: 'eventCount' }, { name: 'activeUsers' }], dimensionFilter: bookingFilter, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 300 })
+    save('ga4-booking-place.json', bookingRows)
+  } catch (e) {
+    problems.push(`GA4 の体験予約リンクのクリック：${e.message}`)
+  }
+  try {
+    save('ga4-booking-plan.json', await run({ dateRanges: [cur], dimensions: [{ name: 'customEvent:item_id' }, { name: 'customEvent:shop_name' }], metrics: [{ name: 'eventCount' }], dimensionFilter: bookingFilter, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 100 }))
+  } catch (e) {
+    problems.push('GA4 のカスタム定義「item_id」「shop_name」が未登録のため、体験予約リンクのプラン別のクリックは取れませんでした')
+  }
   for (const dim of ['click_place', 'shop']) {
     try {
       const r = await run({ dateRanges: [cur], dimensions: [{ name: `customEvent:${dim}` }], metrics: [{ name: 'eventCount' }], dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } }, orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 100 })
@@ -158,6 +175,11 @@ try {
   channels.filter(r => (r.dateRange ?? 'date_range_0') === 'date_range_0').forEach(r => summary.push(`- ${r.sessionDefaultChannelGroup}：${r.sessions.toLocaleString()}`))
   summary.push('', '### 広告リンクのクリックが多いページ（上位10）', '')
   affPages.slice(0, 10).forEach(r => summary.push(`- ${r.pagePath}：${r.eventCount}`))
+  summary.push('', '### 盆栽体験の予約リンク（アソビュー・じゃらん）のクリック', '')
+  if (bookingRows.length === 0) summary.push('- まだありません')
+  const byPlace = {}
+  bookingRows.forEach(r => { const k = `${r['customEvent:click_place']}（${r['customEvent:shop']}）`; byPlace[k] = (byPlace[k] ?? 0) + r.eventCount })
+  Object.entries(byPlace).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => summary.push(`- ${k}：${v}`))
   summary.push('')
 } catch (e) {
   problems.push(`GA4：${e.message}`)
