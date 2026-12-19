@@ -28,7 +28,13 @@ export interface ExperienceListing {
 export const EXPERIENCE_CHECKED_AT: string = (listings as { checkedAt: string }).checkedAt
 export const EXPERIENCE_LISTINGS = (listings as { items: ExperienceListing[] }).items
 
+// バリューコマース経由のリンクを使うか。2026-12-19 時点では、サイトの審査中のためか、リンクが予約サイトではなく
+// NAINS AFFILIATE の汎用ページ（valuecommerce.ne.jp/default_banner.html）に飛んでしまう。審査が通り、
+// リンクがプランのページに飛ぶのを確かめてから true にする（それまでは予約サイトのプランへ直接リンクする）
+export const VC_LINKS_ENABLED = false
+
 export function experienceBookingUrl(item: Pick<ExperienceListing, 'platform' | 'url'>): string {
+  if (!VC_LINKS_ENABLED) return item.url
   const params = new URLSearchParams({ sid: VC_SID, pid: VC_PIDS[item.platform], vc_url: item.url })
   return `https://ck.jp.ap.valuecommerce.com/servlet/referral?${params.toString()}`
 }

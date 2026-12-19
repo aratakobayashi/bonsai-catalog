@@ -32,6 +32,9 @@ export function affServiceOf(href: string): string {
   if (/(^|\.)shopping\.yahoo\.co\.jp$/.test(host)) return 'yahoo'
   if (/(^|\.)a8\.net$/.test(host)) return 'a8'
   if (/(^|\.)valuecommerce\.com$/.test(host)) return 'valuecommerce'
+  // 体験の予約サイトへの直接のリンク（バリューコマースのリンクが使えるまで）
+  if (/(^|\.)asoview\.com$/.test(host)) return 'asoview'
+  if (/(^|\.)jalan\.net$/.test(host)) return 'jalan'
   if (/(^|\.)moshimo\.com$/.test(host)) return 'moshimo'
   if (/(^|\.)accesstrade\.net$/.test(host)) return 'accesstrade'
   if (/(^|\.)afi-b\.com$/.test(host)) return 'afb'
@@ -72,10 +75,10 @@ export function affTargetOf(href: string): AffTarget {
     const asin = url.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?:[/?]|$)/i)
     return asin ? { service, itemId: asin[1].toUpperCase() } : { service }
   }
-  if (service === 'valuecommerce') {
-    // 体験の予約サイト（vc_url の先）。item_id は「asoview:pln3000018871」「jalan:l00002C9DF」の形（リンクの URL は100文字で切れて、プランが分からないため）
+  if (service === 'valuecommerce' || service === 'asoview' || service === 'jalan') {
+    // 体験の予約サイト（バリューコマース経由なら vc_url の先）。item_id は「asoview:pln3000018871」「jalan:l00002C9DF」の形（リンクの URL は100文字で切れて、プランが分からないため）
     try {
-      const page = new URL(url.searchParams.get('vc_url') ?? '')
+      const page = service === 'valuecommerce' ? new URL(url.searchParams.get('vc_url') ?? '') : url
       const asoview = page.hostname.endsWith('asoview.com') ? page.pathname.match(/\/(pln\d+)/) : null
       if (asoview) return { service, itemId: `asoview:${asoview[1]}` }
       const jalan = page.hostname.endsWith('jalan.net') ? page.pathname.match(/\/activity\/(l[0-9A-Z]+)/) : null

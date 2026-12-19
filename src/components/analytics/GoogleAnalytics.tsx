@@ -37,6 +37,8 @@ function shopOf(href: string): string {
   if (/amazon\.co\.jp|amzn\.to|amzn\.asia/.test(href)) return 'amazon'
   if (/a8\.net/.test(href)) return 'a8'
   // バリューコマース経由の体験予約（行き先は vc_url に入っている）
+  if (/^https?:\/\/(www\.)?asoview\.com\//.test(href)) return 'asoview'
+  if (/^https?:\/\/(www\.)?jalan\.net\//.test(href)) return 'jalan'
   if (/valuecommerce\.com/.test(href)) {
     if (/asoview\.com/.test(decodeURIComponent(href))) return 'asoview'
     if (/jalan\.net/.test(decodeURIComponent(href))) return 'jalan'
