@@ -278,6 +278,9 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
   const ownerInfo = (await getOwnerInfoMap()).get(garden.id)
   const ownerProducts = (await getOwnerProductMap()).get(garden.id) ?? []
   const shop = ownerShop(ownerInfo) ?? gardenShop(garden.id)
+  // 予約サイト（アソビュー・じゃらん）の体験：この園のプランがあればそれだけ、なければ同じ都道府県のプラン
+  const bookings = experiencesFor({ gardenId: garden.id, prefecture: garden.prefecture })
+  const ownBookings = bookings.some(b => b.gardenId === garden.id)
   // 園の方が管理画面で更新した園は、その日付で「園の方が更新」と出す
   const partner = gardenPartner(garden.id) ?? (ownerInfo ? { id: garden.id, confirmedAt: ownerInfo.updated_at.slice(0, 10) } : null)
   const extraPhotos = ownerInfo?.photos.slice(1) ?? []
@@ -430,7 +433,7 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
             {ownerInfo?.taiken_info?.trim() ? (
               <InfoRow label="体験・教室"><span className="whitespace-pre-wrap">{ownerInfo.taiken_info}</span></InfoRow>
             ) : (
-              garden.experience_programs && <InfoRow label="体験・教室">あり</InfoRow>
+              (garden.experience_programs || ownBookings) && <InfoRow label="体験・教室">{ownBookings ? <a href="#yoyaku" className={linkClass}>あり（予約サイトで申し込めます）↓</a> : 'あり'}</InfoRow>
             )}
             {shop ? (
               <InfoRow label="通販">
@@ -467,11 +470,7 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
         <AmazonInline set={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks)} title={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks).heading} place="garden_amazon_inline" />
 
         {/* 予約サイト（アソビュー・じゃらん）で申し込める体験：この園のプランを先に、次に同じ都道府県のプラン（広告） */}
-        {(() => {
-          const bookings = experiencesFor({ gardenId: garden.id, prefecture: garden.prefecture })
-          const own = bookings.some(b => b.gardenId === garden.id)
-          return <ExperienceBookingLinks items={bookings} place={own ? 'garden_booking_own' : 'garden_booking_near'} title={own ? `${garden.name}の体験を予約サイトで申し込む` : `${garden.prefecture}で予約できる盆栽体験`} className="mt-10 lg:mt-14" />
-        })()}
+        <ExperienceBookingLinks items={bookings} id="yoyaku" place={ownBookings ? 'garden_booking_own' : 'garden_booking_near'} title={ownBookings ? `${garden.name}の体験を予約サイトで申し込む` : `${garden.prefecture}で予約できる盆栽体験（ほかの主催者）`} className="mt-10 lg:mt-14" />
 
         {/* 園の方が載せた写真（2枚目以降） */}
         {extraPhotos.length > 0 && (

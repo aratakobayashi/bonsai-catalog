@@ -33,9 +33,9 @@ export function experienceBookingUrl(item: Pick<ExperienceListing, 'platform' | 
   return `https://ck.jp.ap.valuecommerce.com/servlet/referral?${params.toString()}`
 }
 
-// 同じ園のプランを先に、次に同じ都道府県のプラン
+// その園のプランがあればそれだけ（ほかの主催者のプランを、園の名前の見出しの下に混ぜない）。なければ同じ都道府県のプラン
 export function experiencesFor({ gardenId, prefecture, limit = 3 }: { gardenId?: string; prefecture?: string | null; limit?: number }): ExperienceListing[] {
   const own = gardenId ? EXPERIENCE_LISTINGS.filter(x => x.gardenId === gardenId) : []
-  const near = prefecture ? EXPERIENCE_LISTINGS.filter(x => x.prefecture === prefecture && !own.includes(x)) : []
-  return [...own, ...near].slice(0, limit)
+  if (own.length > 0) return own.slice(0, limit)
+  return prefecture ? EXPERIENCE_LISTINGS.filter(x => x.prefecture === prefecture).slice(0, limit) : []
 }

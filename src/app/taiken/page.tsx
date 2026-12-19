@@ -149,6 +149,16 @@ export default async function TaikenPage() {
           </span>
           <span aria-hidden="true">›</span>
         </Link>
+        {EXPERIENCE_LISTINGS.length > 0 && (
+          <a href="#yoyaku" className="flex min-h-[64px] items-center gap-3 border border-line bg-white px-4 py-3 text-ink hover:border-ink">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11.5px] text-gold-dark">日にちを選んで、ネットで申し込む</span>
+              <span className="block font-mincho text-[16px] font-bold">予約サイトで申し込める体験（{EXPERIENCE_LISTINGS.length}件）</span>
+              <span className="block text-[12.5px] text-ink-muted">アソビュー！・じゃらんで予約できる盆栽・苔玉体験</span>
+            </span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        )}
         {kits.length > 0 && (
           <a href="#ie-de" className="flex min-h-[64px] items-center gap-3 border border-line bg-paper-deep px-4 py-3 text-ink hover:border-ink">
             <span className="min-w-0 flex-1">
@@ -170,6 +180,8 @@ export default async function TaikenPage() {
         items={[...EXPERIENCE_LISTINGS].sort((a, b) => PREF_ORDER.indexOf(a.prefecture) - PREF_ORDER.indexOf(b.prefecture))}
         place="taiken_booking"
         title="予約サイトでそのまま申し込める盆栽・苔玉体験"
+        id="yoyaku"
+        groupOf={item => TAIKEN_REGIONS.find(r => r.prefectures.includes(item.prefecture))?.label ?? 'そのほか'}
         className="mt-10 lg:mt-14"
       />
 

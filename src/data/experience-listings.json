@@ -100,7 +100,7 @@
    "city": "さいたま市北区",
    "priceFrom": 5500,
    "duration": "1時間",
-   "priceNote": "受講料（苗・鉢代は別）",
+   "priceNote": "受講料のみ。苗・鉢代は別",
    "gardenId": "e695fdf3-4e1c-4b6b-b20b-59e17cba279a"
   },
   {
@@ -112,7 +112,8 @@
    "city": "豊島区",
    "priceFrom": 5500,
    "duration": "1時間",
-   "priceNote": "受講料（苗・鉢代は別）"
+   "priceNote": "受講料のみ。苗・鉢代は別",
+   "gardenId": "e695fdf3-4e1c-4b6b-b20b-59e17cba279a"
   },
   {
    "platform": "jalan",
@@ -123,7 +124,8 @@
    "city": "中央区",
    "priceFrom": 5500,
    "duration": "1時間",
-   "priceNote": "受講料（苗・鉢代は別）"
+   "priceNote": "受講料のみ。苗・鉢代は別",
+   "gardenId": "e695fdf3-4e1c-4b6b-b20b-59e17cba279a"
   },
   {
    "platform": "jalan",
