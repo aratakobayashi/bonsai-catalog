@@ -35,6 +35,8 @@ import {
 } from '@/components/gardens/GardenParts'
 import { LocalBusinessStructuredData, BreadcrumbStructuredData } from '@/components/seo/StructuredData'
 import { gardenTrackAttrs } from '@/lib/ga-params'
+import { experiencesFor } from '@/lib/experience-booking'
+import { ExperienceBookingLinks } from '@/components/taiken/ExperienceBookingLinks'
 import { GARDEN_ARTICLE_TOPICS, getTopicArticles } from '../related-articles'
 
 // 仮の画像サービス（via.placeholder.com）やダミーURL（example.com）は写真として扱わない
@@ -463,6 +465,13 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
 
         {/* 通販で選べる盆栽（贈り物の時期は、その時期の盆栽を先頭に。Amazon の検索結果への文字のリンク） */}
         <AmazonInline set={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks)} title={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks).heading} place="garden_amazon_inline" />
+
+        {/* 予約サイト（アソビュー・じゃらん）で申し込める体験：この園のプランを先に、次に同じ都道府県のプラン（広告） */}
+        {(() => {
+          const bookings = experiencesFor({ gardenId: garden.id, prefecture: garden.prefecture })
+          const own = bookings.some(b => b.gardenId === garden.id)
+          return <ExperienceBookingLinks items={bookings} place={own ? 'garden_booking_own' : 'garden_booking_near'} title={own ? `${garden.name}の体験を予約サイトで申し込む` : `${garden.prefecture}で予約できる盆栽体験`} className="mt-10 lg:mt-14" />
+        })()}
 
         {/* 園の方が載せた写真（2枚目以降） */}
         {extraPhotos.length > 0 && (

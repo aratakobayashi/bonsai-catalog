@@ -17,6 +17,8 @@ import { EVENT_ARTICLE_TOPICS, getTopicArticles } from '@/app/gardens/related-ar
 import { SITE_URL } from '@/lib/site'
 import { getEventMeta, isTentativeEvent } from '@/lib/event-display'
 import { eventPeriodText } from '@/components/features/EventShared'
+import { experiencesFor } from '@/lib/experience-booking'
+import { ExperienceBookingLinks } from '@/components/taiken/ExperienceBookingLinks'
 import { eventHref, eventUrlSlug } from '@/lib/event-url'
 
 interface EventDetailPageProps {
@@ -209,6 +211,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         afterInfo={
           <>
             <EventGuide urlSlug={eventUrlSlug(event.slug)} className="mt-10" />
+            <ExperienceBookingLinks items={experiencesFor({ prefecture: event.prefecture, limit: 3 })} place="event_booking" title={`${event.prefecture}で予約できる盆栽体験`} className="mt-10" />
             <GardenShopBridge
               products={bridge.products.length >= 8 ? bridge.products.slice(4, 8) : bridge.products.slice(0, 4)}
               title={bridge.title}

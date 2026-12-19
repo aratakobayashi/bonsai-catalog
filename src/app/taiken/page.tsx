@@ -17,6 +17,8 @@ import { HomeStartKits, pickKits } from '@/components/taiken/HomeStartKits'
 import { getCatalogProducts } from '@/lib/catalog-data'
 import { gardenTrackAttrs } from '@/lib/ga-params'
 import type { CatalogProduct } from '@/lib/catalog-model'
+import { EXPERIENCE_LISTINGS } from '@/lib/experience-booking'
+import { ExperienceBookingLinks } from '@/components/taiken/ExperienceBookingLinks'
 
 // 盆栽体験・盆栽教室を探す（/taiken）。「盆栽 体験 東京」「盆栽教室 京都」などで探す人に、全国の体験・教室のある盆栽園を地域と内容でまとめて返す
 const PATH = '/taiken'
@@ -52,6 +54,9 @@ async function upcomingWorkshops(): Promise<Event[]> {
   const isWorkshop = (e: Event) => Array.isArray(e.types) && e.types.some(t => t === 'workshop' || t === 'lecture')
   return ((data || []) as Event[]).filter(isWorkshop).slice(0, 10)
 }
+
+// 予約サイトの体験を、上の地域ボタンと同じ順（関東から）に並べる
+const PREF_ORDER = TAIKEN_REGIONS.flatMap(r => r.prefectures)
 
 export async function generateMetadata(): Promise<Metadata> {
   const places = buildTaikenPlaces(await getGardenList())
@@ -159,6 +164,14 @@ export default async function TaikenPage() {
       <div className="mt-6 lg:mt-8">
         <TaikenList places={places} checkedAt={TAIKEN_CHECKED_AT} photos={REGION_PHOTOS} />
       </div>
+
+      {/* 予約サイト（アソビュー・じゃらん）でそのまま申し込める体験 */}
+      <ExperienceBookingLinks
+        items={[...EXPERIENCE_LISTINGS].sort((a, b) => PREF_ORDER.indexOf(a.prefecture) - PREF_ORDER.indexOf(b.prefecture))}
+        place="taiken_booking"
+        title="予約サイトでそのまま申し込める盆栽・苔玉体験"
+        className="mt-10 lg:mt-14"
+      />
 
       {/* 家で始める（楽天市場のキット） */}
       <HomeStartKits groups={kits} />

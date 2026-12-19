@@ -17,6 +17,8 @@ import { GardenAreaLinks } from '@/components/gardens/GardenAreaLinks'
 import { GardenShopBridge, seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
 import { AreaMap } from './AreaMap'
+import { experiencesFor } from '@/lib/experience-booking'
+import { ExperienceBookingLinks } from '@/components/taiken/ExperienceBookingLinks'
 import { eventHref } from '@/lib/event-url'
 
 const SITE = 'https://www.bonsai-collection.com'
@@ -178,6 +180,9 @@ export default async function GardenAreaPage({ params }: PageProps) {
           place="area_bridge"
           className="mt-12 lg:mt-16"
         />
+
+        {/* 予約サイト（アソビュー・じゃらん）で申し込める、この都道府県の体験（広告） */}
+        <ExperienceBookingLinks items={experiencesFor({ prefecture, limit: 4 })} place="area_booking" title={`${prefecture}で予約できる盆栽体験`} className="mt-10 lg:mt-14" />
 
         {events.length > 0 && (
           <section className="mt-12 lg:mt-16">
