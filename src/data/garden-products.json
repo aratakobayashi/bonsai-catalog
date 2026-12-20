@@ -1,0 +1,4 @@
+{
+ "_note": "管理画面（データベース）が使えるまで、園の方の了承を得て運営者が代わりに載せる商品。garden_id は盆栽園のID。image は public/images/garden-products/<garden_id>/ に置いた写真（園の方に使ってよいと確かめたもの）。buy_method は url（buy_url の通販ページへ）・phone（園の電話）・visit（店頭）。consentAt は園の方に掲載を了承していただいた日（YYYY-MM-DD）。了承の日がない商品は載せない",
+ "items": []
+}

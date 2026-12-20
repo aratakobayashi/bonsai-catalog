@@ -6,6 +6,15 @@
 - 管理画面：https://www.bonsai-collection.com/owner/login
 - 掲載のご案内（園向けのLP）：https://www.bonsai-collection.com/gardens/owners
 
+## 管理画面を使わずに商品を載せる（データベースの設定の前でも使える）
+
+園の方の了承を得て、運営者が代わりに商品を載せるときは `src/data/garden-products.json` の `items` に足します（Claude に頼めます）。
+
+- 写真は、園の方に使ってよいと確かめてから、`public/images/garden-products/<園のID>/` に置く（よそのサイトの写真を直接表示しない）
+- `consentAt` に、園の方に了承していただいた日を入れる。空の商品は載らない
+- 売り切れたら `in_stock` を `false` に、取り下げるときは行を消す
+- 園のページの「◯◯の商品」に、管理画面で載せた商品と一緒に並ぶ。購入ボタンのクリックは、紹介レポートの数字に入る
+
 ## 最初に1回だけ行うこと（運営者）
 
 ### 1. データベースに接続する情報を GitHub に登録する（運営者・1回だけ）
