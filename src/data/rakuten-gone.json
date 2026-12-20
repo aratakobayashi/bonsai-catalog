@@ -1,0 +1,19 @@
+{
+ "checkedAt": "2026-12-20",
+ "note": "楽天で削除済み（商品ページが404）と確かめた商品。楽天の検索APIが返し続けるため、ここで掲載から外す。店舗コード/商品管理番号",
+ "items": [
+  "bonsai-haniwa/006-24500-05",
+  "bonsai-haniwa/gz26091310",
+  "bonsaisaito/h806447",
+  "bonsaisaito/ha00141",
+  "bonsaisaito/ha00142",
+  "bonsaisaito/ha00144",
+  "bonsaisaito/ha00149",
+  "ichijuen/10000173",
+  "ichijuen/10000440-11",
+  "ichijuen/10000647",
+  "ichijuen/20220826-8",
+  "minibonsai/ff325",
+  "minibonsai/ffg3525"
+ ]
+}

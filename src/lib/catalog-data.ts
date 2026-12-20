@@ -3,6 +3,7 @@
 import { supabaseServer } from '@/lib/supabase-server'
 import { normalizeProduct, type CatalogProduct } from '@/lib/catalog-model'
 import { isHiddenProductSource } from '@/lib/affiliate'
+import rakutenGone from '@/data/rakuten-gone.json'
 
 const LIST_COLUMNS = [
   'id', 'name', 'price', 'image_url', 'source', 'amazon_url', 'rakuten_url', 'shop_name', 'product_type',
@@ -79,7 +80,21 @@ async function getCachedProductRows(): Promise<any[]> {
     if (chunk.length < CHUNK_SIZE) break
   }
   // Amazon の掲載を止めている間は Amazon の商品を除く（src/lib/affiliate.ts の AMAZON_ENABLED）
-  return rows.filter(row => row.is_active !== false && !isHiddenProductSource(row.source))
+  return rows.filter(row => row.is_active !== false && !isHiddenProductSource(row.source) && !isGoneOnRakuten(row.rakuten_url))
+}
+
+// 楽天で削除済みと確かめた商品（src/data/rakuten-gone.json）。検索APIが返し続けて同期で残るため、ここで外す
+const GONE = new Set<string>(rakutenGone.items)
+function isGoneOnRakuten(url: unknown): boolean {
+  if (typeof url !== 'string' || GONE.size === 0) return false
+  try {
+    const u = new URL(url)
+    const page = new URL(u.hostname === 'hb.afl.rakuten.co.jp' ? u.searchParams.get('pc') ?? '' : url)
+    const path = page.pathname.replace(/^\/|\/$/g, '')
+    return page.hostname === 'item.rakuten.co.jp' && GONE.has(path)
+  } catch {
+    return false
+  }
 }
 
 // 整えた商品データを、同じサーバーの中で10分間使い回す（ページを作るたびに約2,000件を整え直すと、サーバーの計算時間がかさむため）
