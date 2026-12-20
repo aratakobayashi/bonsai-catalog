@@ -30,7 +30,7 @@ import { detectArticleSpecies, fallbackSelectionSlug, normalizeForMatch, stripLe
 import { applyArticleOverride, canOptimizeImage, getArticleOverride, thumbnailPath } from '@/lib/article-overrides'
 import { getSelection, pickSelectionProducts, selectionsForCategory } from '@/lib/selections'
 import { ArticleBudgetPicks, budgetBands } from '@/components/article/ArticleBudgetPicks'
-import { categoryFilters, filterProducts, normalizeProduct, type CatalogProduct } from '@/lib/catalog'
+import { categoryFilters, filterProducts, type CatalogProduct } from '@/lib/catalog'
 import { getCatalogProducts } from '@/lib/catalog-data'
 import { getShopCategory } from '@/lib/shop-categories'
 import { SITE_URL, absoluteUrl } from '@/lib/site'
@@ -228,7 +228,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const selectionProducts = productSelection
     ? diversifySpecies(pickSelectionProducts(productSelection, await getCatalogProducts().catch(() => [] as CatalogProduct[])).sort(byCuratedThenReviews), 6)
     : []
-  const products = selectionProducts.length >= 3 ? selectionProducts : speciesSlug ? speciesProducts : relatedProductRows.map(normalizeProduct).slice(0, 3)
+  // 記事ごとの関連商品は DB から直接読むため、同期で外れた（販売終了・掲載対象外の）商品が混ざることがある。
+  // 商品ページがあるのは一覧の商品（getCatalogProducts）だけなので、そこにある商品だけを、一覧の最新のデータで出す
+  const catalogById = new Map((await getCatalogProducts()).map(p => [p.id, p]))
+  const relatedCatalog = relatedProductRows.map(r => catalogById.get(r.id)).filter((p): p is CatalogProduct => !!p)
+  const products = selectionProducts.length >= 3 ? selectionProducts : speciesSlug ? speciesProducts : relatedCatalog.slice(0, 3)
   const hasRakuten = products.some(product => product.source === 'rakuten')
   // 贈り物の記事（特集が贈り物向けで、樹種の育て方の記事でないもの）は、最後に予算の帯ごとの商品を出す
   const giftSelection = !speciesTitle && !isSupply && article.selectionSlug && GIFT_SELECTIONS.has(article.selectionSlug) ? getSelection(article.selectionSlug) ?? null : null

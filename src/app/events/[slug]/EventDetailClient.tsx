@@ -55,15 +55,24 @@ function InfoRows({ event }: { event: Event }) {
   )
 }
 
-function OfficialButton({ url, className = '' }: { url: string; className?: string }) {
+// 盆栽世界（bonsai.co.jp）の催しごとのページは、終わると消える（2026-12 の確認で、終了した11件がすべて404）。
+// 終了した催しは、同じサイトのイベント一覧へ案内する（次回の案内もそこに出る）
+const BONSAI_SEKAI_EVENT = /^https?:\/\/(www\.)?bonsai\.co\.jp\/event\/./
+function officialLink(url: string, past: boolean): { href: string; label: string } {
+  if (past && BONSAI_SEKAI_EVENT.test(url)) return { href: 'https://www.bonsai.co.jp/event/', label: '盆栽世界のイベント一覧を見る' }
+  return { href: url, label: '公式サイトを見る' }
+}
+
+function OfficialButton({ url, past = false, className = '' }: { url: string; past?: boolean; className?: string }) {
+  const link = officialLink(url, past)
   return (
     <a
-      href={url}
+      href={link.href}
       target="_blank"
       rel="noopener noreferrer"
       className={`flex h-12 items-center justify-center bg-sumi px-4 text-sm tracking-[0.04em] text-white hover:bg-sumi-light hover:text-white lg:h-14 ${className}`}
     >
-      公式サイトを見る　↗
+      {link.label}　↗
     </a>
   )
 }
@@ -171,7 +180,7 @@ export default function EventDetailClient({
 
           {/* SP：主な操作（公式サイト・カレンダー・地図アプリ） */}
           <div className="mt-4 grid grid-cols-2 gap-2 lg:hidden">
-            {event.official_url && <OfficialButton url={event.official_url} className="col-span-2" />}
+            {event.official_url && <OfficialButton url={event.official_url} past={status === 'past'} className="col-span-2" />}
             {calendarUrl && (
               <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center border border-ink bg-white text-[13px] text-ink">
                 カレンダーに追加
@@ -286,9 +295,14 @@ export default function EventDetailClient({
                 {meta.sources.map(src => (
                   <li key={src} className="break-all">
                     出典：
-                    <a href={src} target="_blank" rel="noopener noreferrer" className="border-b border-ink-muted hover:text-gold-dark">
-                      {(() => { try { const u = new URL(src); return decodeURI(u.hostname + u.pathname) } catch { return src } })()}
-                    </a>
+                    {status === 'past' && BONSAI_SEKAI_EVENT.test(src) ? (
+                      // 終了した催しの盆栽世界のページは消えているため、リンクにしない
+                      <>{(() => { try { const u = new URL(src); return decodeURI(u.hostname + u.pathname) } catch { return src } })()}（催しの終了後、掲載元のページは削除されています）</>
+                    ) : (
+                      <a href={src} target="_blank" rel="noopener noreferrer" className="border-b border-ink-muted hover:text-gold-dark">
+                        {(() => { try { const u = new URL(src); return decodeURI(u.hostname + u.pathname) } catch { return src } })()}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -335,7 +349,7 @@ export default function EventDetailClient({
               <InfoRows event={event} />
               <div className="mt-6 space-y-2.5">
                 {event.official_url ? (
-                  <OfficialButton url={event.official_url} />
+                  <OfficialButton url={event.official_url} past={status === 'past'} />
                 ) : (
                   <p className="text-xs text-ink-muted">公式サイトの情報は掲載していません。</p>
                 )}

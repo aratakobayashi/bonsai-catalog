@@ -288,11 +288,21 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
   const rakutenShop = bonsaiShopOfGarden(garden.id)
   const shopProducts = rakutenShop ? allProducts.filter(p => rakutenShopCode(p) === rakutenShop.code).sort(byCuratedThenReviews).slice(0, 8) : []
 
+  // SNS は URL ではなくアカウント名（例：akimotoengei、@xxx）で入っていることがあるため、URL に直す
+  // （そのままだと相対リンクになり、当サイトの存在しないページに飛ぶ）
+  const socialUrl = (value: string | null | undefined, base: string): string | null => {
+    const v = value?.trim()
+    if (!v) return null
+    if (/^https?:\/\//i.test(v)) return v
+    if (/^(www\.)?(instagram\.com|x\.com|twitter\.com|facebook\.com)\//i.test(v)) return `https://${v}`
+    const handle = v.replace(/^@/, '')
+    return /^[A-Za-z0-9._-]+$/.test(handle) ? `${base}${handle}` : null
+  }
   const socials = [
-    garden.social_instagram && { label: 'Instagram', href: garden.social_instagram },
-    garden.social_twitter && { label: 'X（Twitter）', href: garden.social_twitter },
-    garden.social_facebook && { label: 'Facebook', href: garden.social_facebook },
-  ].filter(Boolean) as { label: string; href: string }[]
+    { label: 'Instagram', href: socialUrl(garden.social_instagram, 'https://www.instagram.com/') },
+    { label: 'X（Twitter）', href: socialUrl(garden.social_twitter, 'https://x.com/') },
+    { label: 'Facebook', href: socialUrl(garden.social_facebook, 'https://www.facebook.com/') },
+  ].filter((s): s is { label: string; href: string } => !!s.href)
 
   const mapBox = (className: string) => (
     <div className={`isolate overflow-hidden border border-line ${className}`}>
