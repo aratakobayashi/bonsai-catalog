@@ -160,6 +160,44 @@ try {
     }
   }
 
+  // 盆栽園ごとの紹介の数字（前の月の1日〜末日）。園に毎月お送りする「紹介レポート」の元になる
+  // （scripts/analytics/garden-report.mjs がこれを読んで、園ごとのレポートを作る）
+  try {
+    const now = new Date(Date.now() + 9 * 3600e3)
+    const first = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1))
+    const last = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0))
+    const ymd = d => d.toISOString().slice(0, 10)
+    const month = { startDate: ymd(first), endDate: ymd(last) }
+    const idOf = path => (String(path).match(/^\/gardens\/([0-9a-f-]{36})\/?$/) || [])[1]
+    const viewRows = await run({ dateRanges: [month], dimensions: [{ name: 'pagePath' }, { name: 'pageTitle' }], metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }], dimensionFilter: { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: '/gardens/' } } }, limit: 5000 })
+    const gardens = {}
+    const g = id => (gardens[id] ??= { name: '', views: 0, users: 0, clicks: {} })
+    viewRows.forEach(r => {
+      const id = idOf(r.pagePath)
+      if (!id) return
+      const e = g(id)
+      e.views += r.screenPageViews
+      e.users += r.activeUsers
+      if (!e.name && r.pageTitle) e.name = String(r.pageTitle).split(/[｜|]/)[0].trim().replace(/（[^（）]*[都道府県][^（）]*）$/, '')
+    })
+    const clickFilter = { filter: { fieldName: 'eventName', stringFilter: { value: 'garden_click' } } }
+    let by = 'garden_id'
+    let clickRows
+    try {
+      clickRows = await run({ dateRanges: [month], dimensions: [{ name: 'customEvent:garden_id' }, { name: 'customEvent:link_type' }], metrics: [{ name: 'eventCount' }], dimensionFilter: clickFilter, limit: 5000 })
+      clickRows.forEach(r => { const id = r['customEvent:garden_id']; if (/^[0-9a-f-]{36}$/.test(id)) { const c = g(id).clicks; const t = r['customEvent:link_type'] || 'other'; c[t] = (c[t] ?? 0) + r.eventCount } })
+    } catch {
+      // カスタム定義「garden_id」「link_type」が未登録のときは、園のページの上でのクリックだけを数える
+      by = 'pagePath'
+      problems.push('GA4 のカスタム定義「garden_id」「link_type」が未登録のため、紹介レポートのクリックは園のページの上のものだけを数えました')
+      clickRows = await run({ dateRanges: [month], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'eventCount' }], dimensionFilter: clickFilter, limit: 5000 })
+      clickRows.forEach(r => { const id = idOf(r.pagePath); if (id) { const c = g(id).clicks; c.all = (c.all ?? 0) + r.eventCount } })
+    }
+    save('ga4-garden-referral.json', { period: month, clicksBy: by, gardens })
+  } catch (e) {
+    problems.push(`GA4 の盆栽園ごとの紹介の数字：${e.message}`)
+  }
+
   summary.push('## GA4（直近28日）', '')
   if (totals.length) {
     const c = totals.find(r => r.dateRange === 'date_range_0') ?? totals[0]

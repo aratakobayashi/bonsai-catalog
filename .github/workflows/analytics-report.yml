@@ -28,6 +28,9 @@ jobs:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
           GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
           GSC_SITE: ${{ vars.GSC_SITE }}
+      - name: 盆栽園ごとの紹介レポートを作る
+        if: ${{ always() }}
+        run: node scripts/analytics/garden-report.mjs
       - name: 要約を表示する
         if: ${{ always() }}
         run: if [ -f analytics-out/summary.md ]; then cat analytics-out/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
