@@ -64,10 +64,20 @@ async function hideDeletedItems() {
     }
   }
   const queue = data.map(r => ({ id: r.id as string, page: itemPage(r.rakuten_url) })).filter((r): r is { id: string; page: string } => !!r.page)
+  // サイトの作り直し（このあとの手順）を遅らせないよう、確認は全体で8分まで。
+  // 初めの40件がほとんど応答しないとき（楽天側で弾かれているとき）は、そこでやめる
+  const deadline = Date.now() + 8 * 60 * 1000
+  let tried = 0
   const worker = async () => {
-    for (let row = queue.shift(); row; row = queue.shift()) {
+    for (let row = queue.shift(); row && Date.now() < deadline; row = queue.shift()) {
+      tried++
+      if (tried === 40 && (statuses.error ?? 0) >= 30) {
+        console.log('deleted check: Rakuten is not answering; stopped')
+        queue.length = 0
+        return
+      }
       try {
-        const res = await fetch(row.page, { redirect: 'follow', signal: AbortSignal.timeout(20000) })
+        const res = await fetch(row.page, { redirect: 'follow', signal: AbortSignal.timeout(8000) })
         statuses[res.status] = (statuses[res.status] ?? 0) + 1
         if (res.status === 404) gone.push(row.id)
         await res.body?.cancel()
@@ -83,7 +93,7 @@ async function hideDeletedItems() {
     const { error: updateError } = await supabase.from('products').update({ is_active: false }).in('id', gone)
     if (updateError) console.log(`deleted check: update failed (${updateError.message})`)
   }
-  console.log(`deleted check: checked=${data.length} hidden=${gone.length} status=${JSON.stringify(statuses)}`)
+  console.log(`deleted check: active=${data.length} tried=${tried} hidden=${gone.length} status=${JSON.stringify(statuses)}`)
 }
 
 main().catch(error => {
