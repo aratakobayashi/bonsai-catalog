@@ -185,7 +185,10 @@ try {
     let clickRows
     try {
       clickRows = await run({ dateRanges: [month], dimensions: [{ name: 'customEvent:garden_id' }, { name: 'customEvent:link_type' }], metrics: [{ name: 'eventCount' }], dimensionFilter: clickFilter, limit: 5000 })
-      clickRows.forEach(r => { const id = r['customEvent:garden_id']; if (/^[0-9a-f-]{36}$/.test(id)) { const c = g(id).clicks; const t = r['customEvent:link_type'] || 'other'; c[t] = (c[t] ?? 0) + r.eventCount } })
+      const valid = clickRows.filter(r => /^[0-9a-f-]{36}$/.test(r['customEvent:garden_id']))
+      // 定義はあっても値が入っていない（登録前の期間など）ときは、ページの URL で数える方へ回す
+      if (valid.length === 0) throw new Error('garden_id の値がありません')
+      valid.forEach(r => { const c = g(r['customEvent:garden_id']).clicks; const t = r['customEvent:link_type'] || 'other'; c[t] = (c[t] ?? 0) + r.eventCount })
     } catch {
       // カスタム定義「garden_id」「link_type」が未登録のときは、園のページの上でのクリックだけを数える
       by = 'pagePath'
