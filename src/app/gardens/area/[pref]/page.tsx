@@ -85,10 +85,13 @@ export default async function GardenAreaPage({ params }: PageProps) {
   const { prefecture, gardens, all } = data
   const [events, products, ownerProducts] = await Promise.all([upcomingEvents(prefecture), getCatalogProducts(), getOwnerProductMap()])
   // この県で盆栽を買える先：園の通販サイト・園の方が載せた商品・県内の楽天の盆栽専門店
+  // 園の通販サイト（確かめた一覧 → 楽天市場の園の店）。通販ありの印だけで店のURLを確かめていない園は、園のページへ案内する
   const shopGardens = gardens.flatMap(g => {
-    const shop = gardenShop(g.id)
+    const rakuten = BONSAI_SHOPS.find(s => s.gardenId === g.id)
+    const shop = gardenShop(g.id) ?? (rakuten ? { url: `https://www.rakuten.co.jp/${rakuten.code}/`, type: '楽天市場' } : null)
     return shop ? [{ garden: g, shop }] : []
   })
+  const unverifiedOnline = gardens.filter(g => g.online_sales && !shopGardens.some(x => x.garden.id === g.id))
   const areaProducts = gardens.flatMap(g => (ownerProducts.get(g.id) ?? []).filter(p => p.in_stock).map(p => ({ ...p, gardenName: g.name }))).slice(0, 8)
   const gardenIds = new Set(gardens.map(g => g.id))
   const rakutenShops = BONSAI_SHOPS.filter(s => s.area.startsWith(prefecture) && !(s.gardenId && gardenIds.has(s.gardenId)))
@@ -188,7 +191,7 @@ export default async function GardenAreaPage({ params }: PageProps) {
           <h2 id="area-buy" className="font-mincho text-xl font-bold tracking-[0.06em] text-ink lg:text-[26px]">{prefecture}で盆栽を買う</h2>
           <p className="mt-2 text-[13.5px] leading-[1.9] text-ink-soft">
             {prefecture}の盆栽園は、どこも園で盆栽を販売しています（品ぞろえや営業日は園によって違います）。
-            {shopGardens.length > 0 ? `遠くて行けないときは、通販サイトがある${shopGardens.length}件の園から直接買えます。` : '通販サイトを持つ園は、いまのところ確認できていません。'}
+            {shopGardens.length + unverifiedOnline.length > 0 ? `遠くて行けないときは、通販で買える${shopGardens.length + unverifiedOnline.length}件の園から直接買えます。` : '通販サイトを持つ園は、いまのところ確認できていません。'}
           </p>
 
           {areaProducts.length > 0 && (
@@ -222,6 +225,20 @@ export default async function GardenAreaPage({ params }: PageProps) {
                   <a href={shop.url} target="_blank" rel="noopener" data-garden-shop={g.id} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-[13px] text-ink underline hover:text-gold-dark">
                     {shopLabel(shop)}<span aria-hidden="true">›</span>
                   </a>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {unverifiedOnline.length > 0 && (
+            <ul className={shopGardens.length > 0 ? 'border-b border-line' : 'mt-5 border-y border-line'}>
+              {unverifiedOnline.map(g => (
+                <li key={g.id} className="flex flex-col gap-1 border-t border-line py-3 first:border-t-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <span className="min-w-0">
+                    <Link href={`/gardens/${g.id}`} className="font-mincho text-[15.5px] font-bold text-ink hover:text-gold-dark">{g.name}</Link>
+                    <span className="ml-2 text-[12px] text-ink-muted">{g.city ?? ''}・通販あり</span>
+                  </span>
+                  <Link href={`/gardens/${g.id}`} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-[13px] text-ink underline hover:text-gold-dark">園のページで買い方を見る<span aria-hidden="true">›</span></Link>
                 </li>
               ))}
             </ul>
