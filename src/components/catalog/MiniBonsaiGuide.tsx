@@ -21,9 +21,10 @@ const TIPS = [
 export function MiniBonsaiGuide({ all }: { all: CatalogProduct[] }) {
   const minis = filterProducts(all, categoryFilters('mini')).filter(p => p.price > 0)
   if (minis.length < 20) return null
-  const pageSlugs = new Set(SHOP_CATEGORIES.filter(c => c.group === 'tree').map(c => c.slug))
+  // 樹種のページがあるものだけ（「松柏類（すべて）」などのまとめや、ミニ・実もの・苔玉は除く）
+  const pageSlugs = new Set(SHOP_CATEGORIES.filter(c => c.group === 'tree' && !['mini', 'mimono', 'kokedama'].includes(c.slug)).map(c => c.slug))
   const rows = SPECIES_OPTIONS
-    .filter(o => !['mini', 'kokedama'].includes(o.value))
+    .filter(o => pageSlugs.has(o.value))
     .map(o => {
       const list = minis.filter(o.match)
       return { value: o.value, label: o.label, count: list.length, median: list.length ? median(list.map(p => p.price)) : 0 }
@@ -62,7 +63,7 @@ export function MiniBonsaiGuide({ all }: { all: CatalogProduct[] }) {
               )
               return (
                 <li key={r.value} className="border border-line bg-white px-3.5 py-3">
-                  {pageSlugs.has(r.value) ? <Link href={`/products/category/${r.value}`} className="block hover:text-gold-dark">{body}</Link> : body}
+                  <Link href={`/products/category/${r.value}`} className="block hover:text-gold-dark">{body}</Link>
                 </li>
               )
             })}
