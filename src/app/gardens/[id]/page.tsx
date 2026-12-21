@@ -349,7 +349,8 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
           ‹ {garden.prefecture ? `${garden.prefecture}の盆栽園` : '盆栽園一覧'}
         </Link>
 
-        {hasProducts && <PrDisclosure compact className="mt-1 lg:mt-2" />}
+        {/* 体験の予約サイト（じゃらんなど）へのリンクがあるときも、規約に合わせてページの上部に PR を出す */}
+        {(hasProducts || bookings.length > 0) && <PrDisclosure compact className="mt-1 lg:mt-2" />}
 
         {/* ヘッダー：名前・所在地・できること・ボタン／地図（写真がある園は写真） */}
         <div className="mt-1 grid gap-5 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">

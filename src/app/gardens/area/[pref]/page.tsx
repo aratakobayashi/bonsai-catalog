@@ -1,6 +1,7 @@
 import { jsonLd } from '@/lib/json-ld'
 import type { Metadata } from 'next'
 import { AmazonPicks } from '@/components/catalog/AmazonPicks'
+import { PrDisclosure } from '@/components/ui/PrDisclosure'
 import { GARDEN_AMAZON_PICKS } from '@/lib/amazon-picks'
 import Link from 'next/link'
 import { regionOf } from '@/lib/taiken'
@@ -130,6 +131,8 @@ export default async function GardenAreaPage({ params }: PageProps) {
           title={`${prefecture}の盆栽園・盆栽販売店`}
           lead={`${prefecture}で盆栽を販売している盆栽園・盆栽店を${gardens.length}件まとめました。${online > 0 ? `園の通販サイトから直接買える園が${online}件、` : ''}${experience > 0 ? `体験・教室のある園が${experience}件あります。` : ''}`.replace(/、$/, 'あります。')}
         />
+        {/* 体験の予約（じゃらん・アソビュー）や通販への紹介リンクを含むため、ページの冒頭に PR を表示する */}
+        <PrDisclosure compact className="mt-5" />
 
         {/* 体験・教室のある園がある県：全国の体験・教室のページ（その地方）へ */}
         {experience > 0 && (

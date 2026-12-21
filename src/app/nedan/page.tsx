@@ -16,6 +16,7 @@ import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
 import { speciesCategories, speciesPriceRows } from '@/lib/species-price-rows'
 import { RelatedTools } from '@/components/layout/RelatedTools'
 import { CONTAINER, PageHeading, SectionTitle } from '@/components/ui/design'
+import { PrDisclosure } from '@/components/ui/PrDisclosure'
 import { ResearchDatasetJsonLd, ResearchSummary, formatResearchDate, type ResearchInfo } from '@/components/research/ResearchSummary'
 
 // 盆栽の値段のまとめ（/nedan）。「盆栽 値段」「盆栽 相場」で探す人に、樹種ごとの価格帯と、予算・大きさでの考え方を答える
@@ -122,6 +123,7 @@ export default async function NedanPage() {
         lead="盆栽はいくらくらいで買える？掲載中の盆栽から、樹種ごとの価格帯と、大きさ・予算で選ぶときの目安をまとめました。"
         crumbs={[{ label: 'ホーム', href: '/' }, { label: '盆栽の値段・相場' }]}
       />
+      <PrDisclosure compact className="mt-5" />
 
       {/* 全体の数字 */}
       {overall && (

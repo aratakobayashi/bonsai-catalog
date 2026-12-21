@@ -11,6 +11,7 @@ import { PROGRAM_TYPE_LABEL, TAIKEN_CHECKED_AT, TAIKEN_KINDS, TAIKEN_REGIONS, bu
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
 import { RelatedTools } from '@/components/layout/RelatedTools'
 import { CONTAINER, PageHeading, SectionTitle } from '@/components/ui/design'
+import { PrDisclosure } from '@/components/ui/PrDisclosure'
 import type { Event } from '@/types'
 import { TaikenList } from './TaikenList'
 import { HomeStartKits, pickKits } from '@/components/taiken/HomeStartKits'
@@ -110,6 +111,9 @@ export default async function TaikenPage() {
         lead={`ミニ盆栽づくりや苔玉、続けて通う教室まで。体験・教室のある盆栽園を、全国${places.length}か所まとめました。`}
         crumbs={[{ label: 'ホーム', href: '/' }, { label: '盆栽園', href: '/gardens' }, { label: '盆栽体験・盆栽教室' }]}
       />
+      {/* じゃらんの規約で、掲載ページの上部にアフィリエイト広告であることを表示する（予約の欄の上の表示とは別に、ページの冒頭にも出す） */}
+      <PrDisclosure className="mt-5" />
+      <p className="text-[11.5px] text-ink-muted">#アフィリエイト広告</p>
 
       {/* 数字と地域の入口 */}
       <div className="mt-8 grid grid-cols-3 border-y border-line lg:mt-10">
