@@ -12,7 +12,7 @@ function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2.5 text-white hover:text-white" aria-label="盆栽コレクション トップへ">
       <span className="flex h-[22px] w-[22px] items-center justify-center bg-gold font-mincho text-xs font-bold text-sumi" aria-hidden="true">盆</span>
-      <span className="font-mincho text-[15px] font-bold tracking-[0.06em] min-[360px]:text-base min-[360px]:tracking-[0.12em] lg:text-[17px]">盆栽コレクション</span>
+      <span className="font-mincho text-[14px] font-bold tracking-[0.04em] min-[360px]:text-base min-[360px]:tracking-[0.12em] lg:text-[17px]">盆栽コレクション</span>
     </Link>
   )
 }
@@ -110,11 +110,11 @@ export function Header() {
 
         {/* スマホ：気になる・検索（押しやすいよう 44px 四方以上） */}
         <div className="-mr-2 ml-auto flex items-center lg:hidden">
-          <LangSwitch to="en" className="h-8 w-9 min-[360px]:mr-1 min-[360px]:w-10" />
+          <LangSwitch to="en" className="h-8 w-8 min-[360px]:mr-1 min-[360px]:w-10" />
           <Link
             href="/favorites"
             aria-current={favActive ? 'page' : undefined}
-            className={`flex h-11 min-w-11 items-center justify-center gap-1 px-2 text-[13px] ${favActive ? 'font-bold text-white hover:text-white' : 'text-white/90 hover:text-white'}`}
+            className={`flex h-11 min-w-11 items-center justify-center gap-1 whitespace-nowrap px-1 text-[13px] min-[360px]:px-2 ${favActive ? 'font-bold text-white hover:text-white' : 'text-white/90 hover:text-white'}`}
           >
             気になる
             {favorites.length > 0 && (
@@ -129,7 +129,7 @@ export function Header() {
             onClick={() => setSpOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={spOpen}
-            className="flex h-11 min-w-11 items-center justify-center px-2 text-[13px] text-white"
+            className="flex h-11 min-w-11 items-center justify-center whitespace-nowrap px-1 text-[13px] text-white min-[360px]:px-2"
           >
             検索
           </button>
