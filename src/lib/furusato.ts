@@ -1,4 +1,5 @@
 import { getGardenList } from '@/lib/gardens-list'
+import { withRakutenTracking } from '@/lib/affiliate'
 import data from '@/data/furusato-bonsai.json'
 
 // 盆栽のふるさと納税（楽天ふるさと納税の返礼品）の共通部分。/furusato と /furusato/[kind] で使う
@@ -7,7 +8,10 @@ import data from '@/data/furusato-bonsai.json'
 export type FurusatoKind = 'tree' | 'kokedama' | 'tool' | 'kit' | 'pot' | 'ticket'
 export interface FurusatoItem { code: string; muni: string; name: string; price: number; reviewCount: number; reviewAverage: number; url: string; image: string | null; kind: FurusatoKind }
 
-export const FURUSATO_ITEMS = (data.items as FurusatoItem[]).filter(i => i.price > 0 && /^https:\/\/(hb\.afl|item)\.rakuten\.co\.jp\//.test(i.url))
+// リンクには、このサイトの楽天の計測ID（_RTLink…）を付ける。楽天のレポートで、このサイト経由の寄付を分けて見るため
+export const FURUSATO_ITEMS = (data.items as FurusatoItem[])
+  .filter(i => i.price > 0 && /^https:\/\/(hb\.afl|item)\.rakuten\.co\.jp\//.test(i.url))
+  .map(i => ({ ...i, url: withRakutenTracking(i.url) ?? i.url }))
 
 const UPDATED = data.updatedAt ? new Date(new Date(data.updatedAt).getTime() + 9 * 3600e3).toISOString().slice(0, 10) : null
 export const furusatoUpdatedLabel = UPDATED ? `${Number(UPDATED.slice(5, 7))}月${Number(UPDATED.slice(8, 10))}日` : '取得時点'
