@@ -53,6 +53,8 @@ const SELECTION_GUIDES: Record<string, string[]> = {
   'flowering-bonsai': ['sakura-general-guide', 'azalea-guide', 'article-3'],
   'fruit-bonsai': ['article-2', 'nanten-guide', 'umemodoki-bonsai-guide'],
   'evergreen-bonsai': ['article-6', 'article-10', 'article-20'],
+  'choju-bonsai': ['kanreki-gift-bonsai', 'article-32', 'article-37'],
+  'kaiten-bonsai': ['opening-gift-bonsai', 'retirement-gift-bonsai', 'article-29'],
   'celebration-bonsai': ['kanreki-gift-bonsai', 'retirement-gift-bonsai', 'opening-gift-bonsai', 'article-32'],
   'starter-tools': ['bonsai-pot-guide', 'article-16', 'article-7'],
   'winter-bonsai': ['winter-flowering-bonsai', 'bonsai-winter-care-failure-prevention', 'article-47'],

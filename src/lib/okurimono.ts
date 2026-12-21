@@ -130,7 +130,7 @@ export const SCENE_GUIDES: Record<Scene, SceneGuide> = {
       '施設で暮らしている方には、鉢植えを置けるかを先に施設に確かめます',
     ],
     articles: ['kanreki-gift-bonsai', 'article-32', 'article-37'],
-    selections: ['celebration-bonsai', 'bonsai-gift'],
+    selections: ['choju-bonsai', 'celebration-bonsai', 'bonsai-gift'],
   },
   birthday: {
     noshi: '誕生日のプレゼントなので、のしは付けず、リボンやカードで贈るのが一般的です。還暦など節目のお祝いを兼ねるなら、紅白の蝶結びに「祝還暦」などとします。',
@@ -162,7 +162,7 @@ export const SCENE_GUIDES: Record<Scene, SceneGuide> = {
       '店先や受付に置いても邪魔にならない大きさにします',
     ],
     articles: ['opening-gift-bonsai'],
-    selections: ['celebration-bonsai', 'bonsai-gift'],
+    selections: ['kaiten-bonsai', 'celebration-bonsai', 'bonsai-gift'],
   },
   promotion: {
     noshi: '紅白の蝶結びの水引に、昇進なら「御昇進御祝」「祝御昇進」、栄転なら「御栄転御祝」「祝御栄転」。部署の有志で贈るなら、表書きの下に「〇〇部一同」と書きます。',

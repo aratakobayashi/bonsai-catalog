@@ -9,7 +9,7 @@ summary:
   - 注文前に商品ページで確かめること（サイズ・受け皿・配送日・立札）
   - 立札・のしの書き方と、メッセージカードの例文
   - 定休日や連休にも困らない、開店後の世話の工夫とよくある質問
-selection: celebration-bonsai
+selection: kaiten-bonsai
 photo: /images/articles/photos/opening-gift-bonsai-1.jpg
 thumbTitle: 開店祝い・開業祝いに／贈る盆栽の選び方
 thumbLabel: 盆栽ギフト
@@ -146,4 +146,4 @@ thumbLabel: 盆栽ギフト
 贈れます。その場合はお店ではなく住まいに届くことになるので、置き場所や大きさは、ご自宅の暮らしに合わせて選びます。机の上に置ける小さな苔玉や、室内向きの樹が扱いやすいでしょう。
 
 
-お祝いに向く盆栽をまとめて比べたいときは[長寿・お祝いに贈る盆栽](/selection/celebration-bonsai)を、開店祝いの場面と予算から盆栽を絞り込みたいときは[贈り物ナビ](/okurimono)をご覧ください。
+開店祝い向けの盆栽をまとめて比べたいときは[開店祝い・開業祝いに贈る盆栽](/selection/kaiten-bonsai)を、開店祝いの場面と予算から盆栽を絞り込みたいときは[贈り物ナビ](/okurimono)をご覧ください。

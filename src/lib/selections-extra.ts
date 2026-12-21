@@ -333,6 +333,8 @@ export const EXTRA_SELECTIONS: Selection[] = [
     catalog: {
       all: '/products?type=tree&use=celebration',
       chips: [
+        { label: '長寿祝い', href: '/selection/choju-bonsai' },
+        { label: '開店・開業祝い', href: '/selection/kaiten-bonsai' },
         { label: 'ラッピング・のし対応', href: '/products?type=tree&flag=wrapping' },
         { label: '長寿梅', href: '/products?type=tree&q=長寿梅' },
         { label: '松', href: '/products?type=tree&use=gift&species=cat-shohaku' },
@@ -868,6 +870,118 @@ export const EXTRA_SELECTIONS: Selection[] = [
       chips: [
         { label: '室内に置ける盆栽', href: '/selection/indoor-bonsai' },
         { label: '贈り物の盆栽', href: '/selection/bonsai-gift' },
+        { label: '苔玉', href: '/products/category/kokedama' },
+      ],
+    },
+  },
+  {
+    slug: 'choju-bonsai',
+    title: '長寿祝いに贈る盆栽｜還暦・古希・喜寿・米寿の選び方と予算の目安 - 盆栽コレクション',
+    description: '還暦・古希・喜寿・傘寿・米寿など長寿祝いに贈る盆栽の選び方をまとめました。長寿梅や松など縁起のよい樹種、お祝いの年齢と色、予算の目安、のし・お届け日の確かめ方と、長寿祝い向けの盆栽の比較表を掲載しています。',
+    h1: '長寿祝いに贈る盆栽',
+    eyebrow: '特集・お祝い',
+    shortTitle: '長寿祝いの盆栽',
+    tagline: '還暦・古希・喜寿・米寿のお祝いに',
+    thumbnail: '/images/selections/thumbs/choju-bonsai.jpg',
+    lead: '何年も手をかけて育てる盆栽は、「これからも元気で長く」という願いを込めやすい贈り物です。長寿祝いに選ばれている樹種と、お祝いの年齢・色、贈るときに確かめたいことをまとめました。',
+    sections: [
+      {
+        heading: '長寿祝いに選ばれている樹種',
+        paragraphs: [
+          '名前に「長寿」が入る長寿梅（ボケの仲間）や、一年中緑を保つ松は、長寿祝いの定番として選ばれています。春に花が咲く桜・梅や、実がなる姫りんごなども、季節の楽しみがある贈り物として人気です。',
+        ],
+        points: [
+          '長寿梅：名前が縁起よく、小さな花を何度か咲かせる。比較的育てやすい',
+          '五葉松・黒松：常緑で「不老長寿」の象徴とされる。屋外で育てる',
+          '桜・梅・実もの：花や実で季節を感じられる。花の時期に合わせて贈るのも一案',
+        ],
+      },
+      {
+        heading: 'お祝いの年齢と、よく使われる色',
+        paragraphs: [
+          'お祝いの年齢と色は、一般によく言われているものです。地域や家庭で違うこともあるので、迷ったら色にこだわりすぎず、鉢やラッピングで取り入れる程度でも十分です。',
+        ],
+        points: [
+          '還暦（60歳）：赤',
+          '古希（70歳）・喜寿（77歳）：紫',
+          '傘寿（80歳）・米寿（88歳）：金・黄',
+          '卒寿（90歳）：紫　／　白寿（99歳）：白',
+        ],
+      },
+      {
+        heading: '予算の目安と、贈るときに確かめたいこと',
+        paragraphs: [
+          '子や孫から親・祖父母へは5,000〜15,000円ほど、兄弟や親族で出し合うときは2万円前後の立派なものが選ばれることもあります。当サイトの掲載品では、長寿祝い向けの盆栽の多くが5,000〜15,000円台です。',
+          'のし（表書き「祝還暦」「寿」など）・名入れ札・メッセージカードの対応や、お届け日の指定ができるかは販売店によって違います。お祝いの席に間に合うよう、日付の指定ができるかを先に確かめておくと安心です。屋外向きの樹種は、置き場所（庭やベランダ）があるかも考えて選びましょう。',
+        ],
+      },
+    ],
+    listHeading: '長寿祝いの贈り物に選ばれている盆栽',
+    filter: p =>
+      isTreeProduct(p) && p.price >= 3000 &&
+      (/還暦|古希|古稀|喜寿|傘寿|米寿|卒寿|白寿|長寿祝|長寿のお祝|敬老|長寿梅/.test(p.originalName) ||
+        ((p.gift || p.wrapping || p.celebration) && /matsu/.test(p.speciesKey ?? '') && p.price >= 5000)),
+    sort: byReviews,
+    interleaveBy: bySpecies,
+    limit: 24,
+    catalog: {
+      all: '/products?type=bonsai&use=gift',
+      chips: [
+        { label: 'お祝いの盆栽', href: '/selection/celebration-bonsai' },
+        { label: '花の盆栽', href: '/selection/flowering-bonsai' },
+        { label: '五葉松', href: '/products/category/goyomatsu' },
+        { label: '贈り物ナビ', href: '/okurimono' },
+      ],
+    },
+  },
+  {
+    slug: 'kaiten-bonsai',
+    title: '開店祝い・開業祝いに贈る盆栽｜店先・店内に合う選び方と予算の目安 - 盆栽コレクション',
+    description: '開店祝い・開業祝い・移転祝いに贈る盆栽の選び方をまとめました。店先に置くか店内に飾るかで変わる樹種と大きさ、避けたいこと、予算の目安、立札・お届け日の確かめ方と、開店祝い向けの盆栽の比較表を掲載しています。',
+    h1: '開店祝い・開業祝いに贈る盆栽',
+    eyebrow: '特集・お祝い',
+    shortTitle: '開店・開業祝いの盆栽',
+    tagline: 'お店の門出に、長く飾れる緑を',
+    thumbnail: '/images/selections/thumbs/kaiten-bonsai.jpg',
+    lead: '胡蝶蘭や花束にくらべて、盆栽は長く飾れて手入れも少なめなので、開店・開業祝いに選ぶ人が増えています。置き場所に合わせた選び方と、贈るときに確かめたいことをまとめました。',
+    sections: [
+      {
+        heading: '店先に置くか、店内に飾るか',
+        paragraphs: [
+          '盆栽の多くは屋外で育てる植物です。松・桜・梅などは店先や入口に置いて、日光と風に当てるほうが元気に育ちます。店内に飾りたいときは、ガジュマルなどの室内向きの種類や苔玉を選ぶか、屋外の盆栽を数日ずつ飾る（ふだんは外に置く）前提で選びましょう。',
+        ],
+        points: [
+          '店先・入口：五葉松・黒松など常緑の松は一年中見映えがよく、縁起物としても選ばれる',
+          '受付・カウンター：手のひら〜20cmほどの小品盆栽や苔玉なら邪魔になりにくい',
+          '飲食店：香りの強い花や、花びら・葉がよく落ちる樹種は置き場所を相談してから',
+        ],
+      },
+      {
+        heading: '避けたいことと、相手への確かめ方',
+        paragraphs: [
+          '開店祝いでは、火事を連想させる赤い色を避ける考え方があります（鉢やラッピングで赤を使わないなど）。気にしない人も多いですが、迷ったら避けておくと無難です。',
+          '開店直後は花やお祝いの品が集中するので、置き場所が足りなくなることがあります。親しい間柄なら、届ける日や置き場所を先に聞いておくと喜ばれます。',
+        ],
+      },
+      {
+        heading: '予算の目安と、立札・お届け日',
+        paragraphs: [
+          '取引先や知人へは1〜3万円ほどがよく選ばれる価格帯です。当サイトの掲載品では、開店祝い向けとして販売されている盆栽の多くが5,000〜15,000円台で、大きめの松は2万円を超えるものもあります。',
+          '立札（木札）・名入れ・お届け日時の指定に対応しているかは販売店によって違います。開店日の前日〜当日に届くよう、日付指定ができるかを先に確かめておきましょう。',
+        ],
+      },
+    ],
+    listHeading: '開店・開業祝いの贈り物に選ばれている盆栽',
+    filter: p => (isTreeProduct(p) || /苔玉/.test(p.originalName)) && p.price >= 5000 && /開店|開業|開院|移転祝/.test(p.originalName),
+    sort: byReviews,
+    interleaveBy: bySpecies,
+    limit: 24,
+    catalog: {
+      all: '/products?type=bonsai&use=gift',
+      chips: [
+        { label: 'お祝いの盆栽', href: '/selection/celebration-bonsai' },
+        { label: '室内に置ける盆栽', href: '/selection/indoor-bonsai' },
+        { label: '五葉松', href: '/products/category/goyomatsu' },
         { label: '苔玉', href: '/products/category/kokedama' },
       ],
     },

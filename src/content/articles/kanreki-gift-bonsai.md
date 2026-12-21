@@ -10,7 +10,7 @@ summary:
   - 予算の目安と、通販の商品ページで確かめること
   - のしの表書き、贈る日の決め方とカードの例文
   - 受け取ったあとの育て方のメモと、よくある質問
-selection: celebration-bonsai
+selection: choju-bonsai
 photo: /images/articles/photos/kanreki-gift-bonsai-1.jpg
 thumbTitle: 長寿祝いに贈る盆栽の／選び方と色
 thumbLabel: 盆栽ギフト
@@ -153,4 +153,4 @@ thumbLabel: 盆栽ギフト
 
 持っていない樹種や、樹形の整った一鉢を選ぶと喜ばれます。何を持っているか分からないときは、ご家族にそれとなく聞いておきます。樹を増やすより、鉢や卓（飾り台）など、今ある盆栽を引き立てる道具を贈る方法もあります。
 
-長寿祝いに向く盆栽をまとめて比べたいときは[長寿・お祝いに贈る盆栽](/selection/celebration-bonsai)を、敬老の日に贈るときは[敬老の日に盆栽を贈るとき](/guides/article-32)をご覧ください。
+長寿祝いに向く盆栽をまとめて比べたいときは[長寿祝いに贈る盆栽](/selection/choju-bonsai)を、敬老の日に贈るときは[敬老の日に盆栽を贈るとき](/guides/article-32)をご覧ください。

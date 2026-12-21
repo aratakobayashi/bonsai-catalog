@@ -104,7 +104,7 @@ function cardImage(slug: string, dbImage?: string | null): string | undefined {
 // 初回アクセス時に生成してキャッシュし、1日ごとに再生成（ISR）
 // ビルド時に、すべての記事のページを作り置きする
 // 贈り物向けの特集（記事の最後に「予算から選ぶ」を出す）
-const GIFT_SELECTIONS = new Set(['bonsai-gift', 'celebration-bonsai', 'oseibo-bonsai', 'christmas-bonsai', 'new-year-bonsai'])
+const GIFT_SELECTIONS = new Set(['bonsai-gift', 'celebration-bonsai', 'choju-bonsai', 'kaiten-bonsai', 'oseibo-bonsai', 'christmas-bonsai', 'new-year-bonsai'])
 
 export const dynamicParams = false
 

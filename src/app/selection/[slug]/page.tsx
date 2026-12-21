@@ -120,6 +120,8 @@ function priceRangeBySize(products: CatalogProduct[]) {
 const SELECTION_TOOLS: Record<string, string[]> = {
   'bonsai-gift': ['/okurimono', '/osusume', '/nedan'],
   'celebration-bonsai': ['/okurimono', '/kumiawase', '/hajimete'],
+  'choju-bonsai': ['/okurimono', '/kumiawase', '/nedan'],
+  'kaiten-bonsai': ['/okurimono', '/kumiawase', '/nedan'],
   'new-year-bonsai': ['/okurimono', '/teire', '/hajimete'],
   'starter-tools': ['/soroeru', '/hajimete', '/teire'],
   'beginner-mini-bonsai': ['/hajimete', '/osusume', '/soroeru'],

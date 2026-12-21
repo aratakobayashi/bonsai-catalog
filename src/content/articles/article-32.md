@@ -100,4 +100,4 @@ thumbLabel: 盆栽ギフト
 
 [年齢を重ねてから始める盆栽｜体に負担の少ない樹種・置き場所・道具の選び方](/guides/senior-friendly-bonsai-guide)
 
-長寿祝いや還暦など、ほかのお祝いもあわせて考えたいときは[長寿・お祝いに贈る盆栽](/selection/celebration-bonsai)をご覧ください。
+長寿祝いや還暦など、ほかのお祝いもあわせて考えたいときは[長寿祝いに贈る盆栽](/selection/choju-bonsai)をご覧ください。
