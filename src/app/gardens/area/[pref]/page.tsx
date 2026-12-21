@@ -20,6 +20,9 @@ import { AreaMap } from './AreaMap'
 import { experiencesFor } from '@/lib/experience-booking'
 import { ExperienceBookingLinks } from '@/components/taiken/ExperienceBookingLinks'
 import { eventHref } from '@/lib/event-url'
+import { gardenShop, shopLabel } from '@/lib/garden-shops'
+import { BONSAI_SHOPS } from '@/lib/bonsai-shops'
+import { getOwnerProductMap, formatYen } from '@/lib/garden-owner-content'
 
 const SITE = 'https://www.bonsai-collection.com'
 
@@ -51,8 +54,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { prefecture, gardens } = data
   const cities = Array.from(new Set(gardens.map(g => g.city).filter(Boolean))).slice(0, 4).join('・')
   return {
-    title: `${prefecture}の盆栽園・盆栽店（${gardens.length}件）｜所在地・地図・体験教室 - 盆栽コレクション`,
-    description: `${prefecture}で盆栽を見たり買ったりできる盆栽園・盆栽店${gardens.length}件の所在地・地図・公式サイト・電話番号をまとめました。${cities ? `${cities}など。` : ''}体験教室やオンライン購入の有無、近くの県の盆栽園、通販で買える盆栽も紹介します。`,
+    title: `${prefecture}の盆栽園・盆栽販売店（${gardens.length}件）｜直販・通販・地図・体験教室 - 盆栽コレクション`,
+    description: `${prefecture}で盆栽を販売している盆栽園・盆栽店${gardens.length}件の所在地・地図・公式サイト・電話番号をまとめました。${cities ? `${cities}など。` : ''}園の通販サイトから直接買える園、体験教室、近くの県の盆栽園も紹介します。`,
     alternates: { canonical: `/gardens/area/${params.pref}` },
   }
 }
@@ -80,7 +83,15 @@ export default async function GardenAreaPage({ params }: PageProps) {
   const data = await areaData(params.pref)
   if (!data) notFound()
   const { prefecture, gardens, all } = data
-  const [events, products] = await Promise.all([upcomingEvents(prefecture), getCatalogProducts()])
+  const [events, products, ownerProducts] = await Promise.all([upcomingEvents(prefecture), getCatalogProducts(), getOwnerProductMap()])
+  // この県で盆栽を買える先：園の通販サイト・園の方が載せた商品・県内の楽天の盆栽専門店
+  const shopGardens = gardens.flatMap(g => {
+    const shop = gardenShop(g.id)
+    return shop ? [{ garden: g, shop }] : []
+  })
+  const areaProducts = gardens.flatMap(g => (ownerProducts.get(g.id) ?? []).filter(p => p.in_stock).map(p => ({ ...p, gardenName: g.name }))).slice(0, 8)
+  const gardenIds = new Set(gardens.map(g => g.id))
+  const rakutenShops = BONSAI_SHOPS.filter(s => s.area.startsWith(prefecture) && !(s.gardenId && gardenIds.has(s.gardenId)))
   const bridge = seasonBridge(products, { seasonTitle: label => label, fallbackTitle: '', note: '盆栽園の商品ではありません。' })
   const region = getRegionFromPrefecture(prefecture)
   const cities = Array.from(new Set(gardens.map(g => g.city).filter(Boolean)))
@@ -113,8 +124,8 @@ export default async function GardenAreaPage({ params }: PageProps) {
           eyebrow="出かける"
           photo={heroPhoto('/images/articles/photos/article-15-1.jpg', '棚に盆栽が並ぶ盆栽園')}
           crumbs={[{ label: 'ホーム', href: '/' }, { label: '盆栽園', href: '/gardens' }, { label: prefecture }]}
-          title={`${prefecture}の盆栽園・盆栽店`}
-          lead={`${prefecture}で、盆栽を見たり買ったりできる盆栽園・盆栽店を${gardens.length}件まとめました。${experience > 0 ? `体験・教室のある園が${experience}件、` : ''}${online > 0 ? `オンラインで購入できる園が${online}件あります。` : ''}`}
+          title={`${prefecture}の盆栽園・盆栽販売店`}
+          lead={`${prefecture}で盆栽を販売している盆栽園・盆栽店を${gardens.length}件まとめました。${online > 0 ? `園の通販サイトから直接買える園が${online}件、` : ''}${experience > 0 ? `体験・教室のある園が${experience}件あります。` : ''}`.replace(/、$/, 'あります。')}
         />
 
         {/* 体験・教室のある園がある県：全国の体験・教室のページ（その地方）へ */}
@@ -170,6 +181,60 @@ export default async function GardenAreaPage({ params }: PageProps) {
             </div>
           )}
         </div>
+
+
+        {/* この県で盆栽を買う：園の直販（通販サイト）・園の方が載せた商品・県内の楽天の盆栽専門店 */}
+        <section aria-labelledby="area-buy" className="mt-12 lg:mt-16">
+          <h2 id="area-buy" className="font-mincho text-xl font-bold tracking-[0.06em] text-ink lg:text-[26px]">{prefecture}で盆栽を買う</h2>
+          <p className="mt-2 text-[13.5px] leading-[1.9] text-ink-soft">
+            {prefecture}の盆栽園は、どこも園で盆栽を販売しています（品ぞろえや営業日は園によって違います）。
+            {shopGardens.length > 0 ? `遠くて行けないときは、通販サイトがある${shopGardens.length}件の園から直接買えます。` : '通販サイトを持つ園は、いまのところ確認できていません。'}
+          </p>
+
+          {areaProducts.length > 0 && (
+            <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {areaProducts.map(p => (
+                <li key={p.id} className="border border-line bg-white">
+                  {p.image_url && <img src={p.image_url} alt={p.name} loading="lazy" className="aspect-square w-full object-cover" />}
+                  <div className="p-3">
+                    <span className="block text-[11.5px] text-ink-muted">{p.gardenName}</span>
+                    <span className="mt-0.5 block text-[13.5px] font-bold leading-snug text-ink">{p.name}</span>
+                    {p.price != null && <span className="mt-1 block text-[13px] text-ink">{formatYen(p.price)}{p.price_note ? `（${p.price_note}）` : ''}</span>}
+                    {p.buy_method === 'url' && p.buy_url ? (
+                      <a href={p.buy_url} target="_blank" rel="noopener" data-garden-out={p.garden_id} data-garden-out-type="product" className="mt-2 inline-flex min-h-11 items-center text-[13px] text-ink underline hover:text-gold-dark">園の購入ページへ</a>
+                    ) : (
+                      <Link href={`/gardens/${p.garden_id}`} className="mt-2 inline-flex min-h-11 items-center text-[13px] text-ink underline hover:text-gold-dark">買い方を見る</Link>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {shopGardens.length > 0 && (
+            <ul className="mt-5 border-t border-line">
+              {shopGardens.map(({ garden: g, shop }) => (
+                <li key={g.id} className="flex flex-col gap-1 border-b border-line py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <span className="min-w-0">
+                    <Link href={`/gardens/${g.id}`} className="font-mincho text-[15.5px] font-bold text-ink hover:text-gold-dark">{g.name}</Link>
+                    <span className="ml-2 text-[12px] text-ink-muted">{g.city ?? ''}・{shop.type}</span>
+                  </span>
+                  <a href={shop.url} target="_blank" rel="noopener" data-garden-shop={g.id} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-[13px] text-ink underline hover:text-gold-dark">
+                    {shopLabel(shop)}<span aria-hidden="true">›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {rakutenShops.length > 0 && (
+            <p className="mt-4 text-[13px] leading-[1.9] text-ink-soft">
+              {prefecture}にある楽天市場の盆栽専門店：{rakutenShops.map(s => s.name).join('、')}（
+              <Link href="/products" className="underline hover:text-gold-dark">盆栽の通販一覧</Link>で、この店の商品も値段で比べられます）
+            </p>
+          )}
+          <p className="mt-3 text-xs leading-relaxed text-ink-muted">通販サイトの有無は2026年12月に確かめたものです。在庫や送料は各園のサイトでご確認ください。</p>
+        </section>
 
         {/* 通販への案内（盆栽園のページで押されている写真付きの形）。園の一覧と地図のすぐ下に置く */}
         <GardenShopBridge
