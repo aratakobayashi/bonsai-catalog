@@ -329,8 +329,8 @@ export function GardensPageClient({ gardens, shopBridge }: { gardens: GardenList
         eyebrow="出かける"
         photo={heroPhoto('/images/articles/photos/article-15-1.jpg', '棚に盆栽が並ぶ盆栽園')}
         crumbs={[{ label: 'ホーム', href: '/' }, { label: '出かける', href: '/gardens' }, { label: '盆栽園' }]}
-        title="盆栽園を訪ねる"
-        lead={`全国${gardens.length}の盆栽園を、現在地や都道府県から探せます。`}
+        title="盆栽園を訪ねる・盆栽を買う"
+        lead={`盆栽を見たり買ったりできる全国${gardens.length}の盆栽園・盆栽販売店を、現在地や都道府県から探せます。通販サイトから直接買える園は${gardens.filter(g => g.online_sales).length}件です。`}
         aside={toggle}
       />
 
