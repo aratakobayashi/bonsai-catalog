@@ -69,7 +69,7 @@ export default async function FurusatoKindPage({ params }: { params: { kind: str
   const under1 = bands[0].list.length
   const points = [
     `楽天ふるさと納税の${p.label}の返礼品は${items.length}件（${munis.length}自治体）。寄付額は${formatPrice(Math.min(...prices))}〜${formatPrice(Math.max(...prices))}、中央値は${formatPrice(median(prices))}です。`,
-    `いちばん多いのは${biggestGroup.label}（${biggestGroup.list.length}件）。${groups.length > 1 ? `ほかに${groups.filter(g => g !== biggestGroup).slice(0, 3).map(g => `${g.label}（${g.list.length}件）`).join('、')}があります。` : ''}`,
+    `いちばん多いのは${biggestGroup.label}（${biggestGroup.list.length}件）。${groups.length > 1 ? `ほかに${groups.filter(g => g !== biggestGroup).sort((a, b) => b.list.length - a.list.length).slice(0, 3).map(g => `${g.label}（${g.list.length}件）`).join('、')}があります。` : ''}`,
     `返礼品が多い自治体は${munis.slice(0, 3).map(m => `${m.muni}（${m.count}件）`).join('、')}です。`,
     `寄付額1万円までの返礼品は${under1}件${under1 ? `、いちばん多い価格帯は${[...bands].sort((a, b) => b.list.length - a.list.length)[0].label}（${[...bands].sort((a, b) => b.list.length - a.list.length)[0].list.length}件）` : ''}です。`,
   ]
