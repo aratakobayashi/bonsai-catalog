@@ -5,7 +5,8 @@ import { jsonLd } from '@/lib/json-ld'
 import { SITE_URL } from '@/lib/site'
 import { formatPrice } from '@/lib/utils'
 import { heroPhoto } from '@/lib/hero-photo'
-import { FURUSATO_ITEMS, FURUSATO_KIND_PAGES, furusatoUpdatedLabel, furusatoYearMonth, median, countByMuni, furusatoGardenMatcher, type FurusatoItem } from '@/lib/furusato'
+import { FURUSATO_ITEMS, FURUSATO_KIND_PAGES, FURUSATO_BANDS, furusatoUpdatedLabel, furusatoUpdatedISO, furusatoYearMonth, median, countByMuni, furusatoGardenMatcher, furusatoGroupOf, furusatoItemListJsonLd, type FurusatoItem } from '@/lib/furusato'
+import { FurusatoSummary } from '@/components/furusato/FurusatoSummary'
 import { FurusatoCard } from '@/components/furusato/FurusatoCard'
 import { FurusatoDeadline } from '@/components/furusato/FurusatoDeadline'
 import { CONTAINER, PageHeading } from '@/components/ui/design'
@@ -47,8 +48,7 @@ export default async function FurusatoKindPage({ params }: { params: { kind: str
   // 名前で小分けする（上の group から順に当てはめる）
   const buckets = new Map<string, FurusatoItem[]>()
   for (const i of items) {
-    const g = p.groups.find(x => x.re.test(i.name))
-    const id = g ? g.id : p.rest.id
+    const id = furusatoGroupOf(p, i).id
     buckets.set(id, [...(buckets.get(id) ?? []), i])
   }
   const groups = [...p.groups, { ...p.rest, re: /$^/ }]
@@ -59,11 +59,36 @@ export default async function FurusatoKindPage({ params }: { params: { kind: str
   const munis = countByMuni(items)
   const withGarden = items.filter(i => gardenOf(i))
   const cheapest = groups.map(g => ({ label: g.label, min: Math.min(...g.list.map(i => i.price)), n: g.list.length }))
+  const topGroups = (list: FurusatoItem[], n = 2) => {
+    const c = new Map<string, number>()
+    for (const i of list) { const l = furusatoGroupOf(p, i).label; c.set(l, (c.get(l) ?? 0) + 1) }
+    return [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, n)
+  }
+  const bands = FURUSATO_BANDS.map(b => ({ ...b, list: items.filter(i => b.test(i.price)) }))
+  const biggestGroup = [...groups].sort((a, b) => b.list.length - a.list.length)[0]
+  const under1 = bands[0].list.length
+  const points = [
+    `楽天ふるさと納税の${p.label}の返礼品は${items.length}件（${munis.length}自治体）。寄付額は${formatPrice(Math.min(...prices))}〜${formatPrice(Math.max(...prices))}、中央値は${formatPrice(median(prices))}です。`,
+    `いちばん多いのは${biggestGroup.label}（${biggestGroup.list.length}件）。${groups.length > 1 ? `ほかに${groups.filter(g => g !== biggestGroup).slice(0, 3).map(g => `${g.label}（${g.list.length}件）`).join('、')}があります。` : ''}`,
+    `返礼品が多い自治体は${munis.slice(0, 3).map(m => `${m.muni}（${m.count}件）`).join('、')}です。`,
+    `寄付額1万円までの返礼品は${under1}件${under1 ? `、いちばん多い価格帯は${[...bands].sort((a, b) => b.list.length - a.list.length)[0].label}（${[...bands].sort((a, b) => b.list.length - a.list.length)[0].list.length}件）` : ''}です。`,
+  ]
+  // 産地（自治体）ごとの件数・多い種類・作り手（返礼品の名前の［］にある名前）
+  const makersOf = (list: FurusatoItem[]) => {
+    const c = new Map<string, number>()
+    for (const i of list) for (const m of i.name.matchAll(/[\[［]([^\]］\d]{2,8})[\]］]/g)) c.set(m[1], (c.get(m[1]) ?? 0) + 1)
+    return [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4)
+  }
+  const origins = p.origins ? munis.filter(m => p.origins![m.muni]).map(m => {
+    const list = items.filter(i => i.muni === m.muni)
+    return { ...m, note: p.origins![m.muni], kinds: topGroups(list), makers: makersOf(list) }
+  }) : []
 
   const faq = [
     { q: `${p.label}のふるさと納税の返礼品はいくつありますか？`, a: `楽天ふるさと納税では${items.length}件（${munis.length}自治体）ありました（${furusatoUpdatedLabel}時点・当サイト調べ）。寄付額は${formatPrice(Math.min(...prices))}〜${formatPrice(Math.max(...prices))}、中央値は${formatPrice(median(prices))}です。` },
     { q: `${p.label}の返礼品が多い自治体はどこですか？`, a: `件数が多いのは${munis.slice(0, 4).map(m => `${m.muni}（${m.count}件）`).join('、')}です。` },
     { q: '種類ごとの寄付額はいくらからですか？', a: cheapest.map(c => `${c.label}は${formatPrice(c.min)}から（${c.n}件）`).join('、') + `でした（${furusatoUpdatedLabel}時点）。` },
+    { q: `寄付額1万円以下で選べる${p.label}の返礼品はありますか？`, a: under1 ? `${under1}件ありました（${furusatoUpdatedLabel}時点）。寄付額別では、${bands.map(b => `${b.label}が${b.list.length}件`).join('、')}です。` : `寄付額1万円以下の返礼品は見つかりませんでした（${furusatoUpdatedLabel}時点）。寄付額別では、${bands.map(b => `${b.label}が${b.list.length}件`).join('、')}です。` },
     { q: '寄付はいつまでにすればよいですか？', a: 'ふるさと納税の控除は、1月1日〜12月31日に寄付した分がその年の分になります。控除の上限額は、収入や家族構成によって変わります。' },
   ]
   const pageUrl = `${SITE_URL}/furusato/${p.slug}`
@@ -72,6 +97,8 @@ export default async function FurusatoKindPage({ params }: { params: { kind: str
   return (
     <div className={`${CONTAINER} pb-16 lg:pb-24`}>
       <BreadcrumbStructuredData breadcrumbs={[{ name: 'ホーム', url: SITE_URL, position: 1 }, { name: '盆栽のふるさと納税', url: `${SITE_URL}/furusato`, position: 2 }, { name: p.title, url: pageUrl, position: 3 }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(furusatoItemListJsonLd(items, `${p.title}の返礼品`)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@type': 'WebPage', name: p.title, url: pageUrl, ...(furusatoUpdatedISO ? { dateModified: furusatoUpdatedISO } : {}), description: points[0] }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) }} />
       <PageHeading
         eyebrow="ふるさと納税"
@@ -82,6 +109,7 @@ export default async function FurusatoKindPage({ params }: { params: { kind: str
       />
       <PrDisclosure className="mt-5" />
       <FurusatoDeadline className="mt-4" />
+      <FurusatoSummary points={points} className="mt-5" />
 
       <dl className="mt-6 grid grid-cols-2 border-l border-t border-line bg-white lg:grid-cols-4">
         {[
@@ -104,6 +132,51 @@ export default async function FurusatoKindPage({ params }: { params: { kind: str
           <a key={g.id} href={`#${g.id}`} className="inline-flex min-h-10 items-center border border-line bg-white px-3 text-[12.5px] text-ink hover:border-ink">{g.label}<span className="ml-1 text-ink-muted">{g.list.length}</span></a>
         ))}
       </nav>
+
+      <section aria-labelledby="kifugaku" className="pt-10 lg:pt-14">
+        <h2 id="kifugaku" className="font-mincho text-xl font-bold tracking-[0.06em] text-ink lg:text-[24px]">寄付額別の{p.label}の返礼品</h2>
+        <div className="mt-4 max-w-[760px] overflow-x-auto">
+          <table className="w-full border-collapse bg-white text-[13px]">
+            <thead>
+              <tr className="border-b border-line text-left text-[12px] text-ink-muted">
+                <th scope="col" className="px-3 py-2 font-normal">寄付額</th>
+                <th scope="col" className="px-3 py-2 text-right font-normal">件数</th>
+                <th scope="col" className="px-3 py-2 font-normal">多い種類</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bands.map(b => (
+                <tr key={b.id} className="border-b border-line">
+                  <th scope="row" className="whitespace-nowrap px-3 py-2 text-left font-normal text-ink">{b.label}</th>
+                  <td className="px-3 py-2 text-right text-ink">{b.list.length}件</td>
+                  <td className="px-3 py-2 text-ink-soft">{b.list.length ? topGroups(b.list).map(([l, n]) => `${l}（${n}）`).join('、') : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[11.5px] text-ink-muted">下の一覧は、種類ごとに寄付額の安い順に並べています。</p>
+      </section>
+
+      {origins.length > 0 && (
+        <section aria-labelledby="sanchi" className="pt-10 lg:pt-14">
+          <h2 id="sanchi" className="font-mincho text-xl font-bold tracking-[0.06em] text-ink lg:text-[24px]">{p.label}の産地と返礼品</h2>
+          <div className="mt-4 grid gap-3 lg:grid-cols-3">
+            {origins.map(o => (
+              <div key={o.muni} className="border border-line bg-white px-4 py-4">
+                <h3 className="text-[15px] font-bold text-ink">{o.muni}<span className="ml-2 text-[12px] font-normal text-ink-muted">{o.count}件</span></h3>
+                <p className="mt-1.5 text-[13px] leading-[1.85] text-ink-soft">{o.note}</p>
+                <dl className="mt-2 space-y-0.5 text-[12.5px] text-ink-soft">
+                  <div className="flex gap-2"><dt className="shrink-0 text-ink-muted">寄付額</dt><dd>{o.min === o.max ? formatPrice(o.min) : `${formatPrice(o.min)}〜${formatPrice(o.max)}`}</dd></div>
+                  <div className="flex gap-2"><dt className="shrink-0 text-ink-muted">多い種類</dt><dd>{o.kinds.map(([l, n]) => `${l}（${n}）`).join('、')}</dd></div>
+                  {o.makers.length > 0 && <div className="flex gap-2"><dt className="shrink-0 text-ink-muted">作り手</dt><dd>{o.makers.map(([m, n]) => `${m}（${n}）`).join('、')}</dd></div>}
+                </dl>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 text-[11.5px] text-ink-muted">件数・種類・作り手は、楽天ふるさと納税の返礼品の名前から当サイトが数えたものです（{furusatoUpdatedLabel}時点）。</p>
+        </section>
+      )}
 
       <section aria-labelledby="erabikata" className="pt-10 lg:pt-14">
         <h2 id="erabikata" className="font-mincho text-xl font-bold tracking-[0.06em] text-ink lg:text-[24px]">{p.label}の返礼品の選び方</h2>

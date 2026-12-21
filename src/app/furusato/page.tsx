@@ -4,7 +4,8 @@ import { jsonLd } from '@/lib/json-ld'
 import { SITE_URL } from '@/lib/site'
 import { formatPrice } from '@/lib/utils'
 import { heroPhoto } from '@/lib/hero-photo'
-import { FURUSATO_ITEMS, furusatoUpdatedLabel, furusatoYearMonth, median, furusatoGardenMatcher, furusatoKindPageOf, FURUSATO_KIND_PAGES, type FurusatoItem, type FurusatoKind } from '@/lib/furusato'
+import { FURUSATO_ITEMS, FURUSATO_BANDS, furusatoUpdatedLabel, furusatoUpdatedISO, furusatoYearMonth, median, countByMuni, furusatoGardenMatcher, furusatoKindPageOf, furusatoItemListJsonLd, FURUSATO_KIND_PAGES, type FurusatoItem, type FurusatoKind } from '@/lib/furusato'
+import { FurusatoSummary } from '@/components/furusato/FurusatoSummary'
 import { FurusatoCard } from '@/components/furusato/FurusatoCard'
 import { FurusatoDeadline } from '@/components/furusato/FurusatoDeadline'
 import { CONTAINER, PageHeading } from '@/components/ui/design'
@@ -44,10 +45,24 @@ export default async function FurusatoPage() {
     .sort((a, b) => b[1] - a[1]).slice(0, 5)
   const withGarden = ITEMS.map(i => ({ item: i, garden: gardenOf(i) })).filter(x => x.garden)
 
+  const prices = ITEMS.map(i => i.price)
+  const kindCounts = FURUSATO_KIND_PAGES.map(k => ({ label: k.label, n: ITEMS.filter(i => k.kinds.includes(i.kind)).length }))
+  const otherCount = ITEMS.length - kindCounts.reduce((a, k) => a + k.n, 0)
+  const bands = FURUSATO_BANDS.map(b => ({ ...b, list: ITEMS.filter(i => b.test(i.price)).sort((a, c) => c.reviewCount - a.reviewCount || a.price - c.price) }))
+  const muniRank = countByMuni(ITEMS)
+  const points = [
+    `楽天ふるさと納税の盆栽の返礼品は${ITEMS.length}件（${munis}自治体）。内訳は${kindCounts.map(k => `${k.label}${k.n}件`).join('、')}${otherCount ? `、商品券・体験・キット・鉢${otherCount}件` : ''}です。`,
+    `寄付額の中央値は${formatPrice(median(prices))}。寄付額別では${bands.map(b => `${b.label}が${b.list.length}件`).join('、')}です。`,
+    `返礼品が多い自治体は${muniRank.slice(0, 3).map(m => `${m.muni}（${m.count}件）`).join('、')}です。`,
+    ...(trees.length ? [`盆栽そのものが届く返礼品は寄付額${formatPrice(Math.min(...trees.map(t => t.price)))}から。桜や藤など花の盆栽は、花の時期に合わせて届く季節限定のものが多くあります。`] : []),
+  ]
+  const shownItems = SECTIONS.flatMap(sec => ITEMS.filter(i => sec.kind.includes(i.kind)).slice(0, sec.limit))
+
   const faq = [
     { q: '盆栽はふるさと納税でもらえますか？', a: `もらえます。楽天ふるさと納税では、盆栽・苔玉・盆栽道具・盆栽園の商品券などの返礼品が${ITEMS.length}件ほどあります（${updatedLabel}時点・当サイト調べ）。` },
     { q: '盆栽の返礼品が多い自治体はどこですか？', a: `件数が多いのは${topMunis.map(([m, n]) => `${m}（${n}件）`).join('、')}です。盆栽ばさみなど刃物の産地や、盆栽園のある自治体が中心です。` },
     ...(trees.length ? [{ q: '盆栽の返礼品は、寄付額いくらくらいからありますか？', a: `盆栽（樹）の返礼品は寄付額${formatPrice(Math.min(...trees.map(t => t.price)))}から、中央値は${formatPrice(median(trees.map(t => t.price)))}でした（${updatedLabel}時点）。` }] : []),
+    { q: '寄付額1万円以下で選べる盆栽の返礼品はありますか？', a: `${bands[0].list.length}件ありました（${updatedLabel}時点）。寄付額別では、${bands.map(b => `${b.label}が${b.list.length}件`).join('、')}です。` },
     { q: '寄付はいつまでにすればよいですか？', a: 'ふるさと納税の控除は、1月1日〜12月31日に寄付した分がその年の分になります。年末は申し込みが集中するため、早めの寄付がおすすめです。控除の上限額は、収入や家族構成によって変わります。' },
   ]
   const pageUrl = `${SITE_URL}/furusato`
@@ -57,6 +72,8 @@ export default async function FurusatoPage() {
   return (
     <div className={`${CONTAINER} pb-16 lg:pb-24`}>
       <BreadcrumbStructuredData breadcrumbs={[{ name: 'ホーム', url: SITE_URL, position: 1 }, { name: '盆栽のふるさと納税', url: pageUrl, position: 2 }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(furusatoItemListJsonLd(shownItems, '盆栽のふるさと納税の返礼品')) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@type': 'WebPage', name: '盆栽のふるさと納税', url: pageUrl, ...(furusatoUpdatedISO ? { dateModified: furusatoUpdatedISO } : {}), description: points[0] }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) }} />
       <PageHeading
         eyebrow="ふるさと納税"
@@ -67,6 +84,7 @@ export default async function FurusatoPage() {
       />
       <PrDisclosure className="mt-5" />
       <FurusatoDeadline className="mt-4" />
+      <FurusatoSummary points={points} className="mt-5" />
 
       <dl className="mt-6 grid grid-cols-2 border-l border-t border-line bg-white lg:grid-cols-4">
         {[
@@ -114,6 +132,34 @@ export default async function FurusatoPage() {
           </section>
         )
       })}
+
+      <section aria-labelledby="kifugaku" className="pt-12 lg:pt-16">
+        <h2 id="kifugaku" className="font-mincho text-xl font-bold tracking-[0.06em] text-ink lg:text-[24px]">寄付額別に選ぶ</h2>
+        <p className="mt-2 max-w-[760px] text-[13.5px] leading-[1.9] text-ink-soft">寄付額の区切りごとに、レビューの多い返礼品を6件ずつ挙げました。</p>
+        <nav aria-label="寄付額" className="mt-4 flex flex-wrap gap-2">
+          {bands.map(b => (
+            <a key={b.id} href={`#${b.id}`} className="inline-flex min-h-10 items-center border border-line bg-white px-3 text-[12.5px] text-ink hover:border-ink">{b.label}<span className="ml-1 text-ink-muted">{b.list.length}</span></a>
+          ))}
+        </nav>
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          {bands.filter(b => b.list.length).map(b => (
+            <div key={b.id} className="border border-line bg-white px-4 py-4">
+              <h3 id={b.id} className="text-[15px] font-bold text-ink">寄付額{b.label}の盆栽の返礼品<span className="ml-2 text-[12px] font-normal text-ink-muted">{b.list.length}件</span></h3>
+              <ul className="mt-2 divide-y divide-line" data-list={`furusato_band_${b.id}`}>
+                {b.list.slice(0, 6).map(i => (
+                  <li key={i.code} data-aff="rakuten" data-shop-name={i.muni}>
+                    <a href={i.url} target="_blank" rel="sponsored noopener" data-place="furusato_band" className="flex min-h-12 items-center gap-3 py-2 text-[13px] text-ink hover:text-gold-dark">
+                      <span className="min-w-0 flex-1"><span className="line-clamp-1">{i.name}</span><span className="block text-[11.5px] text-ink-muted">{i.muni}{i.reviewCount > 0 ? `・レビュー${i.reviewCount}件` : ''}</span></span>
+                      <span className="shrink-0 font-mincho font-bold">{formatPrice(i.price)}</span>
+                      <span aria-hidden="true" className="shrink-0 text-ink-muted">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section aria-labelledby="faq" className="pt-12 lg:pt-16">
         <h2 id="faq" className="font-mincho text-xl font-bold tracking-[0.06em] text-ink lg:text-[24px]">よくある質問</h2>

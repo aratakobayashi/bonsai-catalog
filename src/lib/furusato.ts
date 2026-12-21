@@ -12,6 +12,39 @@ export const FURUSATO_ITEMS = (data.items as FurusatoItem[]).filter(i => i.price
 const UPDATED = data.updatedAt ? new Date(new Date(data.updatedAt).getTime() + 9 * 3600e3).toISOString().slice(0, 10) : null
 export const furusatoUpdatedLabel = UPDATED ? `${Number(UPDATED.slice(5, 7))}月${Number(UPDATED.slice(8, 10))}日` : '取得時点'
 export const furusatoYearMonth = UPDATED ? `${UPDATED.slice(0, 4)}年${Number(UPDATED.slice(5, 7))}月` : ''
+// 構造化データの dateModified と、画面の「◯年◯月◯日時点」
+export const furusatoUpdatedISO: string | null = data.updatedAt || null
+export const furusatoUpdatedFull = UPDATED ? `${UPDATED.slice(0, 4)}年${furusatoUpdatedLabel}` : '取得時点'
+
+// 寄付額の区切り（「ふるさと納税 盆栽 1万円」などの探し方に合わせる）
+export const FURUSATO_BANDS = [
+  { id: 'kifu-1man', label: '1万円まで', test: (p: number) => p <= 10000 },
+  { id: 'kifu-2man', label: '1万円台', test: (p: number) => p > 10000 && p < 20000 },
+  { id: 'kifu-3man', label: '2万円台', test: (p: number) => p >= 20000 && p < 30000 },
+  { id: 'kifu-over', label: '3万円以上', test: (p: number) => p >= 30000 },
+] as const
+
+// アフィリエイトリンク（hb.afl.rakuten.co.jp/…?pc=<返礼品のURL>）から、返礼品のページそのものの URL を取り出す（構造化データ用）
+export function furusatoItemPageUrl(item: FurusatoItem): string {
+  try {
+    const u = new URL(item.url)
+    if (u.hostname === 'item.rakuten.co.jp') return `${u.origin}${u.pathname}`
+    const pc = u.searchParams.get('pc')
+    if (pc && /^https:\/\/item\.rakuten\.co\.jp\//.test(pc)) return pc.split('?')[0]
+  } catch { /* そのまま */ }
+  return item.url
+}
+
+// 返礼品の一覧の構造化データ（ItemList）。リンク先は返礼品のページ（アフィリエイトの付かない URL）
+export function furusatoItemListJsonLd(items: FurusatoItem[], name: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: `${i.name.slice(0, 80)}（${i.muni}）`, url: furusatoItemPageUrl(i) })),
+  }
+}
 
 export const median = (nums: number[]) => {
   const s = [...nums].sort((a, b) => a - b)
@@ -52,6 +85,14 @@ export interface FurusatoKindPage {
   rest: { id: string; label: string; note: string }
   tips: { h: string; p: string }[]
   links: { href: string; label: string }[]
+  // 産地の解説（自治体ごとの一言。件数・多い種類・作り手は返礼品のデータから数える）
+  origins?: Record<string, string>
+}
+
+// 返礼品を、種類別ページの小分け（groups → rest）に当てはめる
+export function furusatoGroupOf(page: FurusatoKindPage, item: FurusatoItem) {
+  const g = page.groups.find(x => x.re.test(item.name))
+  return g ? { id: g.id, label: g.label } : { id: page.rest.id, label: page.rest.label }
 }
 
 export const FURUSATO_KIND_PAGES: FurusatoKindPage[] = [
@@ -76,6 +117,11 @@ export const FURUSATO_KIND_PAGES: FurusatoKindPage[] = [
       { h: 'ステンレスか、鋼か', p: 'ステンレスはさびにくく手入れが楽です。鋼（青紙など）は切れ味がよい一方、使ったあとに汚れをふき取り、油を引いてさびを防ぎます。' },
       { h: '大きさを選べる返礼品', p: '又枝切・根切・針金切などは、刃の長さ（小 180mm／大 205mm など）を選べる返礼品があります。小さい盆栽が中心なら小が扱いやすいです。' },
     ],
+    origins: {
+      '新潟県三条市': '鍛冶の町として知られ、隣の燕市とあわせて「燕三条」と呼ばれる金物の産地です。盆栽専用の鋏をつくる作り手の返礼品がそろっています。',
+      '兵庫県小野市': 'はさみ・鎌などの「播州刃物」の産地として知られる町です。植木鋏や、桐箱入りの鍛造の鋏が返礼品になっています。',
+      '岐阜県関市': '日本刀の時代から続く「刃物のまち」として知られる町です。',
+    },
     links: [
       { href: '/soroeru', label: '盆栽の鉢・土・道具をそろえる' },
       { href: '/teire', label: '盆栽の手入れ' },
