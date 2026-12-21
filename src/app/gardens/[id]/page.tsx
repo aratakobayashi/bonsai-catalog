@@ -489,8 +489,9 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
           id="furusato"
           items={furusatoItems}
           place={furusato.own.length ? 'garden_own' : 'garden_local'}
+          count={furusato.own.length || furusato.local.length}
           title={furusato.own.length ? `${garden.name}の盆栽は、ふるさと納税でも選べます` : `${furusato.muni}のふるさと納税の盆栽の返礼品`}
-          lead={furusato.own.length ? `${furusato.muni ?? garden.prefecture}への寄付の返礼品として、${garden.name}の盆栽が届きます。寄付は楽天ふるさと納税で申し込めます。` : `${garden.name}のある${furusato.muni}では、ふるさと納税の返礼品に盆栽があります。`}
+          lead={furusato.own.length ? `${furusato.muni ?? garden.prefecture}への寄付の返礼品として、${garden.name}の盆栽が届きます。寄付は楽天ふるさと納税で申し込めます。${furusato.local.length ? `同じ${furusato.muni?.replace(garden.prefecture ?? '', '')}のほかの盆栽の返礼品も並べています。` : ''}` : `${garden.name}のある${furusato.muni}では、ふるさと納税の返礼品に盆栽があります。`}
           className="mt-10 lg:mt-14"
         />
 
