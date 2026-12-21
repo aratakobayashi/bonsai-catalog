@@ -2,6 +2,8 @@ import { jsonLd } from '@/lib/json-ld'
 import type { Metadata } from 'next'
 import { AmazonPicks } from '@/components/catalog/AmazonPicks'
 import { PrDisclosure } from '@/components/ui/PrDisclosure'
+import { FurusatoLocal } from '@/components/furusato/FurusatoLocal'
+import { furusatoItemsForPrefecture, furusatoRanking } from '@/lib/furusato'
 import { GARDEN_AMAZON_PICKS } from '@/lib/amazon-picks'
 import Link from 'next/link'
 import { regionOf } from '@/lib/taiken'
@@ -262,6 +264,15 @@ export default async function GardenAreaPage({ params }: PageProps) {
           lead={bridge.lead}
           more={bridge.more}
           place="area_bridge"
+          className="mt-12 lg:mt-16"
+        />
+
+        <FurusatoLocal
+          id="area-furusato"
+          items={furusatoRanking(furusatoItemsForPrefecture(prefecture), 99).concat(furusatoItemsForPrefecture(prefecture).filter(i => i.reviewCount === 0))}
+          place="area"
+          title={`${prefecture}の盆栽のふるさと納税`}
+          lead={`${prefecture}内の自治体の返礼品から、盆栽・苔玉・盆栽道具などをレビューの多い順に挙げました。`}
           className="mt-12 lg:mt-16"
         />
 

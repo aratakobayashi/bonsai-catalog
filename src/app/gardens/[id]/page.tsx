@@ -37,6 +37,8 @@ import { LocalBusinessStructuredData, BreadcrumbStructuredData } from '@/compone
 import { gardenTrackAttrs } from '@/lib/ga-params'
 import { experiencesFor } from '@/lib/experience-booking'
 import { ExperienceBookingLinks } from '@/components/taiken/ExperienceBookingLinks'
+import { FurusatoLocal } from '@/components/furusato/FurusatoLocal'
+import { furusatoItemsForGarden } from '@/lib/furusato'
 import { GARDEN_ARTICLE_TOPICS, getTopicArticles } from '../related-articles'
 
 // 仮の画像サービス（via.placeholder.com）やダミーURL（example.com）は写真として扱わない
@@ -281,6 +283,9 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
   // 予約サイト（アソビュー・じゃらん）の体験：この園のプランがあればそれだけ、なければ同じ都道府県のプラン
   const bookings = experiencesFor({ gardenId: garden.id, prefecture: garden.prefecture })
   const ownBookings = bookings.some(b => b.gardenId === garden.id)
+  // ふるさと納税：この園の返礼品を先に、次に同じ市区町村の盆栽の返礼品
+  const furusato = furusatoItemsForGarden(garden)
+  const furusatoItems = [...furusato.own, ...furusato.local]
   // 園の方が管理画面で更新した園は、その日付で「園の方が更新」と出す
   const partner = gardenPartner(garden.id) ?? (ownerInfo ? { id: garden.id, confirmedAt: ownerInfo.updated_at.slice(0, 10) } : null)
   const extraPhotos = ownerInfo?.photos.slice(1) ?? []
@@ -350,7 +355,7 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
         </Link>
 
         {/* 体験の予約サイト（じゃらんなど）へのリンクがあるときも、規約に合わせてページの上部に PR を出す */}
-        {(hasProducts || bookings.length > 0) && <PrDisclosure compact className="mt-1 lg:mt-2" />}
+        {(hasProducts || bookings.length > 0 || furusatoItems.length > 0) && <PrDisclosure compact className="mt-1 lg:mt-2" />}
 
         {/* ヘッダー：名前・所在地・できること・ボタン／地図（写真がある園は写真） */}
         <div className="mt-1 grid gap-5 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
@@ -479,6 +484,15 @@ export default async function GardenDetailPage({ params }: GardenPageProps) {
 
         {/* 通販で選べる盆栽（贈り物の時期は、その時期の盆栽を先頭に。Amazon の検索結果への文字のリンク） */}
         <AmazonInline set={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks)} title={seasonalInlinePicks(GARDEN_AMAZON_PICKS.picks).heading} place="garden_amazon_inline" />
+
+        <FurusatoLocal
+          id="furusato"
+          items={furusatoItems}
+          place={furusato.own.length ? 'garden_own' : 'garden_local'}
+          title={furusato.own.length ? `${garden.name}の盆栽は、ふるさと納税でも選べます` : `${furusato.muni}のふるさと納税の盆栽の返礼品`}
+          lead={furusato.own.length ? `${furusato.muni ?? garden.prefecture}への寄付の返礼品として、${garden.name}の盆栽が届きます。寄付は楽天ふるさと納税で申し込めます。` : `${garden.name}のある${furusato.muni}では、ふるさと納税の返礼品に盆栽があります。`}
+          className="mt-10 lg:mt-14"
+        />
 
         {/* 予約サイト（アソビュー・じゃらん）で申し込める体験：この園のプランを先に、次に同じ都道府県のプラン（広告） */}
         <ExperienceBookingLinks items={bookings} id="yoyaku" place={ownBookings ? 'garden_booking_own' : 'garden_booking_near'} title={ownBookings ? `${garden.name}の体験を予約サイトで申し込む` : `${garden.prefecture}で予約できる盆栽体験（ほかの主催者）`} className="mt-10 lg:mt-14" />

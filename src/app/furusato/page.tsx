@@ -4,8 +4,9 @@ import { jsonLd } from '@/lib/json-ld'
 import { SITE_URL } from '@/lib/site'
 import { formatPrice } from '@/lib/utils'
 import { heroPhoto } from '@/lib/hero-photo'
-import { FURUSATO_ITEMS, FURUSATO_BANDS, furusatoUpdatedLabel, furusatoUpdatedISO, furusatoYearMonth, median, countByMuni, furusatoGardenMatcher, furusatoKindPageOf, furusatoItemListJsonLd, FURUSATO_KIND_PAGES, type FurusatoItem, type FurusatoKind } from '@/lib/furusato'
+import { FURUSATO_ITEMS, FURUSATO_BANDS, furusatoUpdatedLabel, furusatoUpdatedISO, furusatoYearMonth, median, countByMuni, furusatoGardenMatcher, furusatoKindPageOf, furusatoItemListJsonLd, furusatoRanking, FURUSATO_KIND_PAGES, type FurusatoItem, type FurusatoKind } from '@/lib/furusato'
 import { FurusatoSummary } from '@/components/furusato/FurusatoSummary'
+import { FurusatoRanking } from '@/components/furusato/FurusatoRanking'
 import { FurusatoCard } from '@/components/furusato/FurusatoCard'
 import { FurusatoDeadline } from '@/components/furusato/FurusatoDeadline'
 import { CONTAINER, PageHeading } from '@/components/ui/design'
@@ -30,7 +31,7 @@ const SECTIONS: { kind: FurusatoKind[]; id: string; title: string; lead: string;
 export function generateMetadata(): Metadata {
   const munis = new Set(ITEMS.map(i => i.muni)).size
   return {
-    title: `盆栽のふるさと納税｜返礼品${ITEMS.length}件を寄付額・自治体で比較${yearMonth ? `【${yearMonth}】` : ''} - 盆栽コレクション`,
+    title: `盆栽のふるさと納税｜返礼品${ITEMS.length}件を寄付額・自治体で比較・人気ランキング${yearMonth ? `【${yearMonth}】` : ''} - 盆栽コレクション`,
     description: `楽天ふるさと納税の盆栽の返礼品${ITEMS.length}件（${munis}自治体）をまとめました。松・桜などの盆栽、苔玉、三条・小野などの盆栽ばさみ、盆栽園の商品券を、寄付額と自治体で比べられます。届く時期や選び方も紹介します。`,
     alternates: { canonical: '/furusato' },
   }
@@ -63,6 +64,7 @@ export default async function FurusatoPage() {
     { q: '盆栽の返礼品が多い自治体はどこですか？', a: `件数が多いのは${topMunis.map(([m, n]) => `${m}（${n}件）`).join('、')}です。盆栽ばさみなど刃物の産地や、盆栽園のある自治体が中心です。` },
     ...(trees.length ? [{ q: '盆栽の返礼品は、寄付額いくらくらいからありますか？', a: `盆栽（樹）の返礼品は寄付額${formatPrice(Math.min(...trees.map(t => t.price)))}から、中央値は${formatPrice(median(trees.map(t => t.price)))}でした（${updatedLabel}時点）。` }] : []),
     { q: '寄付額1万円以下で選べる盆栽の返礼品はありますか？', a: `${bands[0].list.length}件ありました（${updatedLabel}時点）。寄付額別では、${bands.map(b => `${b.label}が${b.list.length}件`).join('、')}です。` },
+    ...(() => { const top = furusatoRanking(ITEMS, 3); return top.length === 3 ? [{ q: '人気の盆栽の返礼品はどれですか？', a: `楽天ふるさと納税のレビュー件数が多いのは、${top.map(t => `${t.muni}の「${t.name.slice(0, 24)}」（レビュー${t.reviewCount}件）`).join('、')}です（${updatedLabel}時点）。` }] : [] })(),
     { q: '寄付はいつまでにすればよいですか？', a: 'ふるさと納税の控除は、1月1日〜12月31日に寄付した分がその年の分になります。年末は申し込みが集中するため、早めの寄付がおすすめです。控除の上限額は、収入や家族構成によって変わります。' },
   ]
   const pageUrl = `${SITE_URL}/furusato`
@@ -116,6 +118,8 @@ export default async function FurusatoPage() {
           ))}
         </ul>
       </div>
+
+      <FurusatoRanking id="ranking" title="レビューの多い盆栽の返礼品ランキング" items={furusatoRanking(ITEMS, 10)} place="ranking" className="pt-12 lg:pt-16" />
 
       {SECTIONS.map(s => {
         const list = ITEMS.filter(i => s.kind.includes(i.kind))

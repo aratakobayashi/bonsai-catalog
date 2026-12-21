@@ -1,6 +1,6 @@
 # 日付で切り替わる表示（今月が見頃・いまの時期の贈り物など）が、その日のうちに変わるようにサイトを作り直す
 # 楽天の同期（daily-sync.yml、5日に1回）は行わず、Cloudflare Pages のデプロイフックを呼ぶだけ
-# 切り替わる日（日本時間）：毎月1日と、src/lib/gift-seasons.ts の show・end の翌日・late.from の日
+# 切り替わる日（日本時間）：毎月1日と、1月11日（ふるさと納税のワンストップ特例の案内を消す）、src/lib/gift-seasons.ts の show・end の翌日・late.from の日
 # あわせて、盆栽園の方が管理画面（/owner）で園の情報や商品を変えた日も作り直す（翌朝までに反映）
 name: switch-rebuild
 
@@ -26,7 +26,7 @@ jobs:
         id: day
         run: |
           today=$(TZ=Asia/Tokyo date +%m-%d)
-          SWITCH_DAYS="01-08 02-15 05-15 06-22 08-15 09-24 10-15 11-10 12-11 12-12 12-15 12-21 12-25"
+          SWITCH_DAYS="01-08 01-11 02-15 05-15 06-22 08-15 09-24 10-15 11-10 12-11 12-12 12-15 12-21 12-25"
           if [ "${today#*-}" = "01" ] || echo " $SWITCH_DAYS " | grep -q " $today "; then
             echo "run=yes" >> "$GITHUB_OUTPUT"; echo "$today：切り替わる日なので作り直します"
           else

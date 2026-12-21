@@ -5,8 +5,9 @@ import { jsonLd } from '@/lib/json-ld'
 import { SITE_URL } from '@/lib/site'
 import { formatPrice } from '@/lib/utils'
 import { heroPhoto } from '@/lib/hero-photo'
-import { FURUSATO_ITEMS, FURUSATO_KIND_PAGES, FURUSATO_BANDS, furusatoUpdatedLabel, furusatoUpdatedISO, furusatoYearMonth, median, countByMuni, furusatoGardenMatcher, furusatoGroupOf, furusatoItemListJsonLd, type FurusatoItem } from '@/lib/furusato'
+import { FURUSATO_ITEMS, FURUSATO_KIND_PAGES, FURUSATO_BANDS, furusatoUpdatedLabel, furusatoUpdatedISO, furusatoYearMonth, median, countByMuni, furusatoGardenMatcher, furusatoGroupOf, furusatoItemListJsonLd, furusatoRanking, type FurusatoItem } from '@/lib/furusato'
 import { FurusatoSummary } from '@/components/furusato/FurusatoSummary'
+import { FurusatoRanking } from '@/components/furusato/FurusatoRanking'
 import { FurusatoCard } from '@/components/furusato/FurusatoCard'
 import { FurusatoDeadline } from '@/components/furusato/FurusatoDeadline'
 import { CONTAINER, PageHeading } from '@/components/ui/design'
@@ -132,6 +133,8 @@ export default async function FurusatoKindPage({ params }: { params: { kind: str
           <a key={g.id} href={`#${g.id}`} className="inline-flex min-h-10 items-center border border-line bg-white px-3 text-[12.5px] text-ink hover:border-ink">{g.label}<span className="ml-1 text-ink-muted">{g.list.length}</span></a>
         ))}
       </nav>
+
+      <FurusatoRanking id="ranking" title={`レビューの多い${p.label}の返礼品`} items={furusatoRanking(items, 5)} place="ranking" className="pt-10 lg:pt-14" />
 
       <section aria-labelledby="kifugaku" className="pt-10 lg:pt-14">
         <h2 id="kifugaku" className="font-mincho text-xl font-bold tracking-[0.06em] text-ink lg:text-[24px]">寄付額別の{p.label}の返礼品</h2>

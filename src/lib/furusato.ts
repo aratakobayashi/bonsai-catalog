@@ -178,3 +178,21 @@ export const FURUSATO_KIND_PAGES: FurusatoKindPage[] = [
 ]
 
 export const furusatoKindPageOf = (kind: FurusatoKind) => FURUSATO_KIND_PAGES.find(p => p.kinds.includes(kind)) ?? null
+
+const nameKey = (name: string) => name.replace(/株式会社|有限会社|\s/g, '')
+
+// 盆栽園のページに出す返礼品：その園の名前が入った返礼品（own）と、同じ市区町村の盆栽の返礼品（local）
+export function furusatoItemsForGarden(garden: { name: string; prefecture?: string | null; city?: string | null }) {
+  const key = nameKey(garden.name)
+  const own = key.length >= 3 && !/^(盆栽園|盆栽店)$/.test(key) ? FURUSATO_ITEMS.filter(i => nameKey(i.name).includes(key)) : []
+  const muni = garden.prefecture && garden.city ? `${garden.prefecture}${garden.city}` : null
+  const local = muni ? FURUSATO_ITEMS.filter(i => i.muni === muni && !own.includes(i)) : []
+  return { own, local, muni }
+}
+
+// 都道府県のページに出す返礼品（その都道府県・県内の市町村の返礼品）
+export const furusatoItemsForPrefecture = (prefecture: string) => FURUSATO_ITEMS.filter(i => i.muni.startsWith(prefecture))
+
+// レビューの多い順（ランキング）。レビューのないものは入れない
+export const furusatoRanking = (items: FurusatoItem[], n: number) =>
+  items.filter(i => i.reviewCount > 0).sort((a, b) => b.reviewCount - a.reviewCount || b.reviewAverage - a.reviewAverage || a.price - b.price).slice(0, n)
