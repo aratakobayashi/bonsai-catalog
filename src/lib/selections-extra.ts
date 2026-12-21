@@ -821,7 +821,8 @@ export const EXTRA_SELECTIONS: Selection[] = [
     catalog: {
       all: '/products/category/ume',
       chips: [
-        { label: '梅・長寿梅の一覧', href: '/products/category/ume' },
+        { label: '3,000〜5,000円', href: '/products/category/ume/3000-5000' },
+        { label: '5,000〜10,000円', href: '/products/category/ume/5000-10000' },
         { label: '花もの盆栽', href: '/selection/flowering-bonsai' },
         { label: '桜の盆栽', href: '/selection/sakura-bonsai' },
       ],
