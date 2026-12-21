@@ -154,6 +154,8 @@ export function linkPlaceOf(pathname: string): string {
       return 'event_page'
     case 'en':
       return 'english'
+    case 'furusato':
+      return 'furusato'
   }
   if (first && TOOL_PAGES.has(first)) return first
   return 'other'

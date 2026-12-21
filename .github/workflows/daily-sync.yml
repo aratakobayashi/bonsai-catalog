@@ -12,18 +12,18 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: '実行する作業（sync：楽天の同期と作り直し／rebuild：作り直しだけ／gardens・events：データの反映と作り直し）'
+        description: '実行する作業（sync：楽天の同期と作り直し／rebuild：作り直しだけ／gardens・events：データの反映と作り直し／furusato：ふるさと納税の返礼品の更新と作り直し）'
         required: true
         default: sync
         type: choice
-        options: [sync, rebuild, gardens, events]
+        options: [sync, rebuild, gardens, events, furusato]
 
 concurrency:
   group: daily-sync
   cancel-in-progress: false
 
 permissions:
-  # 価格の記録（src/data/price-history.json）を書き戻すため
+  # 価格の記録（src/data/price-history.json）と、ふるさと納税の返礼品（src/data/furusato-bonsai.json）を書き戻すため
   contents: write
 
 jobs:
@@ -46,6 +46,22 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+      # ふるさと納税の盆栽の返礼品（/furusato）を取り直し、変わっていれば作り直しの前に書き戻す（「[skip ci]」で、書き戻しだけでは作り直さない）
+      - name: ふるさと納税の返礼品を更新する
+        if: ${{ github.event_name == 'schedule' || inputs.task == 'sync' || inputs.task == 'furusato' }}
+        run: |
+          node scripts/daily/sync-furusato.mjs
+          if git diff --quiet src/data/furusato-bonsai.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/furusato-bonsai.json
+          git commit -m "ふるさと納税の返礼品を更新 [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+        env:
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
