@@ -251,7 +251,7 @@ const SELECTION_PICKS: Record<string, AmazonPick[]> = {
   'flowering-bonsai': [P.okigoe, P.scissors, P.insecticide],
   'fruit-bonsai': [P.okigoe, P.scissors, P.insecticide],
 }
-const GIFT_SELECTION_SLUGS = new Set(['bonsai-gift', 'celebration-bonsai', 'oseibo-bonsai', 'christmas-bonsai', 'new-year-bonsai', 'premium-bonsai'])
+const GIFT_SELECTION_SLUGS = new Set(['bonsai-gift', 'celebration-bonsai', 'oseibo-bonsai', 'christmas-bonsai', 'new-year-bonsai', 'premium-bonsai', 'choju-bonsai', 'kaiten-bonsai'])
 
 export function amazonPicksForSelection(slug: string): AmazonPickSet | null {
   const season = seasonGiftPicks(slug)

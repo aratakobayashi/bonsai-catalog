@@ -80,6 +80,33 @@ function pickInSeason(products: CatalogProduct[], month: number, limit = 8): Cat
   return picked
 }
 
+// その月の作業で使う用品（楽天市場の掲載品）：作業の種類から用品の種類を決め、種類ごとにレビューの多い順で2件ずつ
+const SUPPLY_FOR_TASK: Record<string, { type: string; label: string }[]> = {
+  repot: [{ type: 'soil', label: '用土' }, { type: 'pot', label: '鉢' }],
+  fertilizer: [{ type: 'fertilizer', label: '肥料' }],
+  wire: [{ type: 'wire', label: '針金' }],
+  prune: [{ type: 'tool', label: '剪定ばさみ' }],
+  bud: [{ type: 'tool', label: '剪定ばさみ' }],
+}
+function pickSupplies(products: CatalogProduct[], month: number, limit = 8): { items: CatalogProduct[]; labels: string[] } {
+  const care = getMonthCare(month)
+  const kinds = new Set(Object.values(care.groups).flatMap(g => g.tasks.map(t => t.kind as string)))
+  const order = ['repot', 'fertilizer', 'wire', 'prune', 'bud']
+  const types: { type: string; label: string }[] = []
+  for (const k of order) if (kinds.has(k)) for (const t of SUPPLY_FOR_TASK[k]) if (!types.some(x => x.type === t.type)) types.push(t)
+  const per = Math.max(2, Math.floor(limit / Math.max(types.length, 1)))
+  const items: CatalogProduct[] = []
+  for (const t of types) {
+    items.push(
+      ...products
+        .filter(p => p.productType === t.type && p.source === 'rakuten' && p.reviewCount > 0)
+        .sort((a, b) => b.reviewCount - a.reviewCount || a.price - b.price)
+        .slice(0, per),
+    )
+  }
+  return { items: items.slice(0, limit), labels: types.map(t => t.label) }
+}
+
 export default async function TeireMonthPage({ params }: TeireMonthPageProps) {
   const month = parseMonth(params.month)
   if (!month) notFound()
@@ -88,8 +115,11 @@ export default async function TeireMonthPage({ params }: TeireMonthPageProps) {
   const current = jstMonth()
   const peaks = peakSpecies(month)
   let products: CatalogProduct[] = []
+  let supplies: { items: CatalogProduct[]; labels: string[] } = { items: [], labels: [] }
   try {
-    products = pickInSeason(await getCatalogProducts(), month)
+    const all = await getCatalogProducts()
+    products = pickInSeason(all, month)
+    supplies = pickSupplies(all, month)
   } catch {
     products = []
   }
@@ -119,7 +149,7 @@ export default async function TeireMonthPage({ params }: TeireMonthPageProps) {
         }
         crumbs={[{ label: 'ホーム', href: '/' }, { label: '今月の手入れ', href: '/teire' }, { label: `${month}月` }]}
       />
-      {products.length > 0 && <PrDisclosure compact className="mt-3" />}
+      {(products.length > 0 || supplies.items.length > 0) && <PrDisclosure compact className="mt-3" />}
 
       <MonthStrip active={month} current={current} className="mt-6 lg:mt-8" />
 
@@ -191,6 +221,29 @@ export default async function TeireMonthPage({ params }: TeireMonthPageProps) {
             ))}
           </div>
           <p className="mt-4 text-[12px] leading-relaxed text-ink-muted">価格・在庫は各ショップの商品ページでご確認ください。</p>
+        </section>
+      )}
+
+      {/* その月の作業で使う用品（楽天市場） */}
+      {supplies.items.length >= 2 && (
+        <section aria-labelledby="supplies" className="mt-12 lg:mt-16">
+          <SectionTitle
+            action={
+              <Link href="/soroeru" className="inline-flex min-h-11 items-center text-ink hover:text-gold-dark">
+                道具をそろえる ›
+              </Link>
+            }
+          >
+            <span id="supplies">{month}月の作業で使う用品</span>
+          </SectionTitle>
+          <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">
+            {month}月の作業（{supplies.labels.join('・')}を使うもの）に合わせて、楽天市場の掲載品からレビューの多いものを選んでいます。
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-3 lg:mt-6 lg:grid-cols-4 lg:gap-6">
+            {supplies.items.map(product => (
+              <CatalogProductCard key={product.id} product={product} />
+            ))}
+          </div>
         </section>
       )}
 
