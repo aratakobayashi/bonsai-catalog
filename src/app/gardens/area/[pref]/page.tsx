@@ -229,8 +229,7 @@ export default async function GardenAreaPage({ params }: PageProps) {
 
           {rakutenShops.length > 0 && (
             <p className="mt-4 text-[13px] leading-[1.9] text-ink-soft">
-              {prefecture}にある楽天市場の盆栽専門店：{rakutenShops.map(s => s.name).join('、')}（
-              <Link href="/products" className="underline hover:text-gold-dark">盆栽の通販一覧</Link>で、この店の商品も値段で比べられます）
+              {prefecture}にある楽天市場の盆栽専門店：{rakutenShops.map(s => (s.note ? `${s.name}（${s.note}）` : s.name)).join('、')}
             </p>
           )}
           <p className="mt-3 text-xs leading-relaxed text-ink-muted">通販サイトの有無は2026年12月に確かめたものです。在庫や送料は各園のサイトでご確認ください。</p>
