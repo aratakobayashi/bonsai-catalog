@@ -12,7 +12,7 @@ function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2.5 text-white hover:text-white" aria-label="盆栽コレクション トップへ">
       <span className="flex h-[22px] w-[22px] items-center justify-center bg-gold font-mincho text-xs font-bold text-sumi" aria-hidden="true">盆</span>
-      <span className="font-mincho text-[14px] font-bold tracking-[0.04em] min-[360px]:text-base min-[360px]:tracking-[0.12em] lg:text-[17px]">盆栽コレクション</span>
+      <span className="font-mincho text-[14px] font-bold tracking-[0.04em] min-[390px]:text-base min-[390px]:tracking-[0.12em] lg:text-[17px]">盆栽コレクション</span>
     </Link>
   )
 }
@@ -53,8 +53,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-gold/25 bg-sumi text-white">
-      {/* 幅320pxのスマホでも横にはみ出さないよう、狭い画面では間隔とロゴの字間を詰める */}
-      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-4 min-[360px]:gap-8 lg:px-12">
+      {/* 幅320pxのスマホでも横にはみ出さないよう、狭い画面（390px未満）では間隔とロゴの字間を詰める */}
+      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-4 min-[390px]:gap-8 lg:px-12">
         <Logo />
 
         <Link
@@ -110,11 +110,11 @@ export function Header() {
 
         {/* スマホ：気になる・検索（押しやすいよう 44px 四方以上） */}
         <div className="-mr-2 ml-auto flex items-center lg:hidden">
-          <LangSwitch to="en" className="h-8 w-8 min-[360px]:mr-1 min-[360px]:w-10" />
+          <LangSwitch to="en" className="h-8 w-8 min-[390px]:mr-1 min-[390px]:w-10" />
           <Link
             href="/favorites"
             aria-current={favActive ? 'page' : undefined}
-            className={`flex h-11 min-w-11 items-center justify-center gap-1 whitespace-nowrap px-1 text-[13px] min-[360px]:px-2 ${favActive ? 'font-bold text-white hover:text-white' : 'text-white/90 hover:text-white'}`}
+            className={`flex h-11 min-w-11 items-center justify-center gap-1 whitespace-nowrap px-1 text-[13px] min-[390px]:px-2 ${favActive ? 'font-bold text-white hover:text-white' : 'text-white/90 hover:text-white'}`}
           >
             気になる
             {favorites.length > 0 && (
@@ -129,7 +129,7 @@ export function Header() {
             onClick={() => setSpOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={spOpen}
-            className="flex h-11 min-w-11 items-center justify-center whitespace-nowrap px-1 text-[13px] text-white min-[360px]:px-2"
+            className="flex h-11 min-w-11 items-center justify-center whitespace-nowrap px-1 text-[13px] text-white min-[390px]:px-2"
           >
             検索
           </button>
