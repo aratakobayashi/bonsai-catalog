@@ -6,6 +6,7 @@ import { formatPrice } from '@/lib/utils'
 import { heroPhoto } from '@/lib/hero-photo'
 import { FURUSATO_ITEMS, furusatoUpdatedLabel, furusatoYearMonth, median, furusatoGardenMatcher, furusatoKindPageOf, FURUSATO_KIND_PAGES, type FurusatoItem, type FurusatoKind } from '@/lib/furusato'
 import { FurusatoCard } from '@/components/furusato/FurusatoCard'
+import { FurusatoDeadline } from '@/components/furusato/FurusatoDeadline'
 import { CONTAINER, PageHeading } from '@/components/ui/design'
 import { PrDisclosure } from '@/components/ui/PrDisclosure'
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
@@ -65,6 +66,7 @@ export default async function FurusatoPage() {
         lead={`楽天ふるさと納税の返礼品から、盆栽・苔玉・盆栽道具など${ITEMS.length}件（${munis}自治体）をまとめました。寄付額と自治体で比べられます。`}
       />
       <PrDisclosure className="mt-5" />
+      <FurusatoDeadline className="mt-4" />
 
       <dl className="mt-6 grid grid-cols-2 border-l border-t border-line bg-white lg:grid-cols-4">
         {[

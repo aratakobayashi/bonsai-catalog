@@ -15,6 +15,8 @@ const MAIN = ['/shindan', '/kumiawase', '/teire']
 // 写真のタイルは4列×2段に収める（ノートはフッター・育て方の一覧から）
 // ふるさと納税は季節の入口（商品一覧の案内・フッターから）。ホームのタイルは8枚（2行）にそろえる
 const HIDE_ON_HOME = ['/note', '/taiken', '/furusato']
+// 12月だけは、年末のふるさと納税の時期なので図鑑の代わりにふるさと納税を出す（1月1日の作り直しで戻る）
+const hideOnHome = (month: number) => month === 12 ? ['/note', '/taiken', '/zukan'] : HIDE_ON_HOME
 
 const SHINDAN_PHOTO = '/images/articles/photos/article-10-1.jpg'
 // そのほかの機能の写真
@@ -27,6 +29,7 @@ const TOOL_PHOTO: Record<string, string> = {
   '/shojo': '/images/articles/photos/article-10-2.jpg',
   '/hajimete': '/images/selections/photos/beginner-mini-bonsai.jpg',
   '/zukan': '/images/articles/photos/american-bonsai-west-coast-style-2.jpg',
+  '/furusato': '/images/selections/photos/oseibo-bonsai.jpg',
   '/note': '/images/articles/photos/bonsai-experience-programs-complete-guide-2.jpg',
 }
 
@@ -62,7 +65,7 @@ export interface PotShowcase {
 export function HomeTools({ month, readyCount, showcase }: { month: number; readyCount: number; showcase: PotShowcase | null }) {
   const care = getMonthCare(month)
   const highlights = monthHighlights(month)
-  const others = SITE_TOOLS.filter(t => !MAIN.includes(t.href) && !HIDE_ON_HOME.includes(t.href))
+  const others = SITE_TOOLS.filter(t => !MAIN.includes(t.href) && !hideOnHome(month).includes(t.href))
   const seasonPhoto = seasonPhotoSrc(month)
   const usedPhotos = [SHINDAN_PHOTO, seasonPhoto, ...others.map(t => TOOL_PHOTO[t.href]).filter(Boolean)]
   const creditNames = Array.from(new Set(usedPhotos.map(src => CREDITS[src]).filter((c): c is Credit => Boolean(c?.creator)).map(c => `${c.creator}（${c.license}）`)))

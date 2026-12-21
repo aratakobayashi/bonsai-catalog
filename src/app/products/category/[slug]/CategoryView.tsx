@@ -26,6 +26,7 @@ import { MEISHO_ENTRIES } from '@/lib/zukan'
 import { conditionLabels, speciesTraitOf } from '@/lib/catalog-menus'
 import { getCareGuide } from '@/lib/care-guides'
 import { MiniBonsaiGuide } from '@/components/catalog/MiniBonsaiGuide'
+import { FurusatoPicks } from '@/components/furusato/FurusatoPicks'
 import { SPECIES_GUIDES } from '@/lib/species-guides'
 import { isInSeasonNow, jstMonth, peakLabel, peakMonths } from '@/lib/seasons'
 import { ENJOY_OPTIONS, LEVEL_OPTIONS, PLACE_OPTIONS, type SpeciesTrait } from '@/lib/species-traits'
@@ -222,6 +223,7 @@ export function CategoryView({ all, category, params }: { all: CatalogProduct[];
           <section>
             <AmazonSearchLink keyword={amazonKeyword} label={`Amazonでも「${amazonKeyword}」を探す`} place="category_amazon" className="mb-8" />
             {category.slug === 'mini' && <MiniBonsaiGuide all={all} />}
+            <FurusatoPicks pickKey={category.slug} place="category" className="mb-10" />
             <CategoryPriceGuide
               products={filterProducts(all, categoryFilters(category.slug))}
               name={category.name}

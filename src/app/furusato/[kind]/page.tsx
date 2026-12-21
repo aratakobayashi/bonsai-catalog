@@ -7,6 +7,7 @@ import { formatPrice } from '@/lib/utils'
 import { heroPhoto } from '@/lib/hero-photo'
 import { FURUSATO_ITEMS, FURUSATO_KIND_PAGES, furusatoUpdatedLabel, furusatoYearMonth, median, countByMuni, furusatoGardenMatcher, type FurusatoItem } from '@/lib/furusato'
 import { FurusatoCard } from '@/components/furusato/FurusatoCard'
+import { FurusatoDeadline } from '@/components/furusato/FurusatoDeadline'
 import { CONTAINER, PageHeading } from '@/components/ui/design'
 import { PrDisclosure } from '@/components/ui/PrDisclosure'
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
@@ -80,6 +81,7 @@ export default async function FurusatoKindPage({ params }: { params: { kind: str
         lead={p.lead(items.length, munis.length)}
       />
       <PrDisclosure className="mt-5" />
+      <FurusatoDeadline className="mt-4" />
 
       <dl className="mt-6 grid grid-cols-2 border-l border-t border-line bg-white lg:grid-cols-4">
         {[

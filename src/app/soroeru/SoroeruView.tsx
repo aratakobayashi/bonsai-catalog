@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { FurusatoPicks } from '@/components/furusato/FurusatoPicks'
 import { AmazonSearchLink } from '@/components/catalog/AmazonSearchLink'
 import type { CatalogProduct } from '@/lib/catalog-model'
 import { CatalogProductCard } from '@/components/catalog/CatalogProductCard'
@@ -149,6 +150,8 @@ export function SoroeruView({ params, products }: { params: Record<string, strin
               </div>
             ))}
           </section>
+
+          <FurusatoPicks pickKey="dougu" place="soroeru" className="mt-12 lg:mt-16" />
 
           {/* 手順の記事へ */}
           <section className="mt-12 border-t border-ink pt-8 lg:mt-16">
