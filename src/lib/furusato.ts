@@ -196,3 +196,8 @@ export const furusatoItemsForPrefecture = (prefecture: string) => FURUSATO_ITEMS
 // レビューの多い順（ランキング）。レビューのないものは入れない
 export const furusatoRanking = (items: FurusatoItem[], n: number) =>
   items.filter(i => i.reviewCount > 0).sort((a, b) => b.reviewCount - a.reviewCount || b.reviewAverage - a.reviewAverage || a.price - b.price).slice(0, n)
+
+// 返礼品の種類の呼び方（見出しを、実際にある種類に合わせる）
+const KIND_LABEL: Record<FurusatoKind, string> = { tree: '盆栽', kokedama: '苔玉', tool: '盆栽道具', kit: '盆栽キット', pot: '盆栽鉢', ticket: '盆栽園の商品券・体験' }
+export const furusatoKindsLabel = (items: FurusatoItem[]) =>
+  (Object.keys(KIND_LABEL) as FurusatoKind[]).filter(k => items.some(i => i.kind === k)).map(k => KIND_LABEL[k]).join('・')
