@@ -13,6 +13,7 @@ import { AmazonSearchLink } from '@/components/catalog/AmazonSearchLink'
 import { PriceRangeChart, type PriceRangeRow } from '@/components/nedan/PriceRangeChart'
 import { TREE_GROUP_BY_SLUG } from '@/app/products/category/[slug]/CategoryView'
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData'
+import { speciesCategories, speciesPriceRows } from '@/lib/species-price-rows'
 import { RelatedTools } from '@/components/layout/RelatedTools'
 import { CONTAINER, PageHeading, SectionTitle } from '@/components/ui/design'
 import { ResearchDatasetJsonLd, ResearchSummary, formatResearchDate, type ResearchInfo } from '@/components/research/ResearchSummary'
@@ -60,31 +61,15 @@ const FAQ = (overallMedian: string, low: string, high: string, cheapest: string)
 
 export default async function NedanPage() {
   const { all, overall } = await study()
-  // 樹種のカテゴリだけ（ミニ盆栽・実もの盆栽は樹種ではなく、ほかの樹種と重なるため除く）
-  const speciesCategories = SHOP_CATEGORIES.filter(c => c.group === 'tree' && c.slug !== 'mini' && c.slug !== 'mimono')
-  const rows: PriceRangeRow[] = speciesCategories
-    .flatMap((c): PriceRangeRow[] => {
-      const stats = priceStats(filterProducts(all, categoryFilters(c.slug)))
-      if (!stats) return []
-      return [{
-        slug: c.slug,
-        name: c.name,
-        group: TREE_GROUP_BY_SLUG[c.slug] ?? (c.slug === 'kokedama' ? '苔玉' : null),
-        count: stats.count,
-        median: stats.median,
-        low: stats.low,
-        high: stats.high,
-        href: `/products/category/${c.slug}`,
-      }]
-    })
-    .sort((a, b) => a.median - b.median)
+  const speciesCats = speciesCategories()
+  const rows: PriceRangeRow[] = speciesPriceRows(all)
 
   const asOf = overall?.asOf ? `${overall.asOf}時点` : '取得時点'
   const cheapest = rows.slice(0, 3).map(r => r.name)
 
   // 予算ごとに、商品の多い樹種（固定の一覧ページがあるものだけ）
   const bands = PRICE_BANDS.map(band => {
-    const species = speciesCategories
+    const species = speciesCats
       .map(c => ({ slug: c.slug, name: c.name, count: bandProducts(all, c.slug, band).length }))
       .filter(s => s.count >= BAND_MIN_ITEMS)
       .sort((a, b) => b.count - a.count)
