@@ -100,6 +100,11 @@ export default async function EventsPage() {
           <span className="min-w-0 flex-1 font-mincho text-[15px] font-bold">2026年 秋冬の盆栽展カレンダー（11月〜2月・大観展／雅風展／国風展）</span>
           <span aria-hidden="true">›</span>
         </Link>
+        <Link href="/taiken" className="mt-2 flex min-h-[52px] items-center gap-3 border border-ink bg-white px-4 py-3 text-ink hover:border-gold-dark hover:text-gold-dark">
+          <span className="text-[11px] tracking-[0.12em] text-gold-dark">体験</span>
+          <span className="min-w-0 flex-1 font-mincho text-[15px] font-bold">盆栽体験・盆栽教室を探す（ミニ盆栽・苔玉づくり、予約サイトで申し込めるプランも）</span>
+          <span aria-hidden="true">›</span>
+        </Link>
 
         <Link href="/chosa/bonsai-ten" className="mt-2 flex min-h-[52px] items-center gap-3 border border-line bg-white px-4 py-3 text-ink hover:border-gold-dark hover:text-gold-dark">
           <span className="text-[11px] tracking-[0.12em] text-gold-dark">調査</span>

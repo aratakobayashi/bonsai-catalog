@@ -29,11 +29,11 @@ export function BottomNavigation() {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex h-full items-center justify-center text-[11.5px] ${
+                className={`flex h-full items-center justify-center whitespace-pre-line text-center text-[11.5px] leading-tight ${
                   active ? 'bg-sumi font-bold text-white shadow-[inset_0_2px_0_#b8935a] hover:text-white' : 'text-ink-soft'
                 }`}
               >
-                {item.label}
+                {'bottomLabel' in item ? item.bottomLabel : item.label}
               </Link>
             </li>
           )
