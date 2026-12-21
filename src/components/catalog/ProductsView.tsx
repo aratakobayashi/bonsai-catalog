@@ -57,7 +57,7 @@ export function ProductsView({ all, params }: { all: CatalogProduct[]; params: R
   ) : null
   // 鉢・土・道具の売り場では、楽天の掲載に加えて Amazon の検索結果も案内する
   const amazonQuery = filters.q || amazonKeyword({ type: filters.type, species: SPECIES_OPTIONS.find(o => o.value === filters.species)?.label })
-  const bandTitle = filters.q ? `「${filters.q}」の検索結果` : store === 'parts' ? '鉢・土・道具を探す' : '盆栽を探す'
+  const bandTitle = filters.q ? `「${filters.q}」の検索結果` : store === 'parts' ? '鉢・土・道具を探す' : '盆栽を値段・樹種で探す'
 
   return (
     <>
