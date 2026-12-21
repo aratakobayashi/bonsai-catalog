@@ -12,7 +12,7 @@ function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2.5 text-white hover:text-white" aria-label="盆栽コレクション トップへ">
       <span className="flex h-[22px] w-[22px] items-center justify-center bg-gold font-mincho text-xs font-bold text-sumi" aria-hidden="true">盆</span>
-      <span className="font-mincho text-base font-bold tracking-[0.12em] lg:text-[17px]">盆栽コレクション</span>
+      <span className="font-mincho text-[15px] font-bold tracking-[0.06em] min-[360px]:text-base min-[360px]:tracking-[0.12em] lg:text-[17px]">盆栽コレクション</span>
     </Link>
   )
 }
@@ -53,7 +53,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-gold/25 bg-sumi text-white">
-      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-8 px-4 lg:px-12">
+      {/* 幅320pxのスマホでも横にはみ出さないよう、狭い画面では間隔とロゴの字間を詰める */}
+      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-4 min-[360px]:gap-8 lg:px-12">
         <Logo />
 
         <Link
@@ -109,7 +110,7 @@ export function Header() {
 
         {/* スマホ：気になる・検索（押しやすいよう 44px 四方以上） */}
         <div className="-mr-2 ml-auto flex items-center lg:hidden">
-          <LangSwitch to="en" className="mr-1 h-8 w-10" />
+          <LangSwitch to="en" className="h-8 w-9 min-[360px]:mr-1 min-[360px]:w-10" />
           <Link
             href="/favorites"
             aria-current={favActive ? 'page' : undefined}

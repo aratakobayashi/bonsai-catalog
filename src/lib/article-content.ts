@@ -90,7 +90,7 @@ const GUIDEBOOK_SLUGS: Record<string, string> = {
 const SITE_SECTIONS = new Set([
   'products', 'selection', 'shindan', 'gardens', 'events', 'guides', 'faq', 'about', 'contact', 'privacy', 'terms', 'favorites',
   'okurimono', 'kumiawase', 'osusume', 'nedan', 'furusato', 'chosa', 'data', 'shitsunai', 'soroeru', 'taiken', 'teire', 'shojo',
-  'hajimete', 'zukan', 'note', 'calendar', 'en',
+  'hajimete', 'zukan', 'note', 'en',
 ])
 
 // 表示できなくなった画像（Unsplash 側で削除されたもの）
