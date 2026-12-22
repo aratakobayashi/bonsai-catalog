@@ -5,6 +5,7 @@ import { searchRakutenItems } from '../../src/lib/rakuten'
 
 const KEYWORDS = (process.env.SURVEY_KEYWORDS || '盆栽棚,盆栽 棚,盆栽 飾り台,盆栽 台,盆栽 殺虫剤,盆栽 殺菌剤,盆栽 消毒,石灰硫黄合剤,盆栽 薬剤').split(',')
 
+async function main() {
 const out: Record<string, unknown> = {}
 for (const keyword of KEYWORDS) {
   const rows: unknown[] = []
@@ -26,3 +27,6 @@ for (const keyword of KEYWORDS) {
 }
 mkdirSync('analytics-out', { recursive: true })
 writeFileSync('analytics-out/rakuten-survey.json', JSON.stringify(out, null, 1))
+}
+
+main().catch(e => { console.error(String(e).slice(0, 200)); process.exit(1) })
