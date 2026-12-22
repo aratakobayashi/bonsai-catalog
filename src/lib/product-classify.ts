@@ -4,7 +4,7 @@ import type { ShopCategory } from '@/lib/shop-categories'
 import type { SizeCategory } from '@/types'
 
 export type ProductType =
-  | 'tree' | 'kokedama' | 'kit' | 'pot' | 'soil' | 'tool' | 'wire' | 'fertilizer' | 'seed' | 'other'
+  | 'tree' | 'kokedama' | 'kit' | 'pot' | 'soil' | 'tool' | 'wire' | 'fertilizer' | 'stand' | 'pesticide' | 'seed' | 'other'
 
 export const PRODUCT_TYPE_LABELS: Record<ProductType, string> = {
   tree: '盆栽（樹）',
@@ -15,6 +15,8 @@ export const PRODUCT_TYPE_LABELS: Record<ProductType, string> = {
   tool: '道具',
   wire: '針金',
   fertilizer: '肥料',
+  stand: '棚・飾り台',
+  pesticide: '薬剤',
   seed: '種・苗',
   other: 'その他',
 }
@@ -25,6 +27,8 @@ const PART_TYPES: Record<string, ProductType> = {
   dougu: 'tool',
   harigane: 'wire',
   hiryo: 'fertilizer',
+  tana: 'stand',
+  yakuzai: 'pesticide',
 }
 
 export function detectProductType(name: string, category: ShopCategory): ProductType {
@@ -39,7 +43,7 @@ export function detectProductType(name: string, category: ShopCategory): Product
 }
 
 export function detectBonsaiCategory(text: string, type: ProductType): string {
-  if (['pot', 'soil', 'tool', 'wire', 'fertilizer'].includes(type)) return '鉢・道具'
+  if (['pot', 'soil', 'tool', 'wire', 'fertilizer', 'stand', 'pesticide'].includes(type)) return '鉢・道具'
   if (/黒松|五葉松|赤松|真柏|杜松|檜|ヒノキ|ヒバ|松柏/.test(text)) return '松柏類'
   if (/りんご|リンゴ|柿|姫りんご|実もの|ザクロ|南天|ナンテン|ピラカンサ|梅もどき|ウメモドキ|紫式部/.test(text)) return '実もの'
   if (/桜|さくら|サクラ|梅|うめ|ウメ|長寿梅|藤|皐月|さつき|サツキ|椿|ツバキ|花もの/.test(text)) return '花もの'

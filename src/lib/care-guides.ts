@@ -109,7 +109,7 @@ export function getCareGuide(productType: ProductType, category: string): CareGu
 
 // 購入者の不安（調査結果: 写真と実物の違い・サイズ感・開花時期・育て方サポート・送料）にもとづくチェック項目
 export function getPurchaseChecklist(productType: ProductType): string[] {
-  if (['pot', 'soil', 'tool', 'wire', 'fertilizer'].includes(productType)) {
+  if (['pot', 'soil', 'tool', 'wire', 'fertilizer', 'stand', 'pesticide'].includes(productType)) {
     return [
       'サイズ・容量（鉢の号数、土の量、道具の長さなど）',
       '素材と、水抜き穴などの仕様',

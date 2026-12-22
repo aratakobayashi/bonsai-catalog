@@ -18,7 +18,7 @@ const SIZE_NAMES: Record<string, { name: string; note: string }> = {
   large: { name: '大品', note: '樹高45cm以上' },
 }
 
-export const PART_TYPES = ['pot', 'soil', 'tool', 'wire', 'fertilizer']
+export const PART_TYPES = ['pot', 'soil', 'tool', 'wire', 'fertilizer', 'stand', 'pesticide']
 
 export function isPartProduct(product: CatalogProduct): boolean {
   return PART_TYPES.includes(product.productType)

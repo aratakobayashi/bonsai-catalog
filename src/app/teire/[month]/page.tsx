@@ -87,11 +87,12 @@ const SUPPLY_FOR_TASK: Record<string, { type: string; label: string }[]> = {
   wire: [{ type: 'wire', label: '針金' }],
   prune: [{ type: 'tool', label: '剪定ばさみ' }],
   bud: [{ type: 'tool', label: '剪定ばさみ' }],
+  pest: [{ type: 'pesticide', label: '薬剤' }],
 }
 function pickSupplies(products: CatalogProduct[], month: number, limit = 8): { items: CatalogProduct[]; labels: string[] } {
   const care = getMonthCare(month)
   const kinds = new Set(Object.values(care.groups).flatMap(g => g.tasks.map(t => t.kind as string)))
-  const order = ['repot', 'fertilizer', 'wire', 'prune', 'bud']
+  const order = ['repot', 'fertilizer', 'pest', 'wire', 'prune', 'bud']
   const types: { type: string; label: string }[] = []
   for (const k of order) if (kinds.has(k)) for (const t of SUPPLY_FOR_TASK[k]) if (!types.some(x => x.type === t.type)) types.push(t)
   const per = Math.max(2, Math.floor(limit / Math.max(types.length, 1)))
@@ -99,7 +100,7 @@ function pickSupplies(products: CatalogProduct[], month: number, limit = 8): { i
   for (const t of types) {
     items.push(
       ...products
-        .filter(p => p.productType === t.type && p.source === 'rakuten' && p.reviewCount > 0)
+        .filter(p => p.productType === t.type && p.source === 'rakuten' && (p.reviewCount > 0 || t.type === 'pesticide'))
         .sort((a, b) => b.reviewCount - a.reviewCount || a.price - b.price)
         .slice(0, per),
     )

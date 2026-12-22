@@ -69,7 +69,7 @@ export interface CatalogProduct {
 }
 
 const PLANT_TYPES: ProductType[] = ['tree', 'kokedama', 'kit', 'seed']
-const PART_TYPES: ProductType[] = ['pot', 'soil', 'tool', 'wire', 'fertilizer']
+const PART_TYPES: ProductType[] = ['pot', 'soil', 'tool', 'wire', 'fertilizer', 'stand', 'pesticide']
 
 // 取り込み時に樹種のカテゴリで探したため「盆栽（樹）」になっている道具・針金・肥料を、商品名から正しい種類に直す
 // 「道具セット」「肥料付き」「針金付き」のように、盆栽に付いてくるものは盆栽のまま

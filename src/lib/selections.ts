@@ -233,7 +233,7 @@ export function getSelection(slug: string): Selection | undefined {
   return SELECTIONS.find(selection => selection.slug === slug)
 }
 
-const PART_TYPES: ProductType[] = ['pot', 'soil', 'tool', 'wire', 'fertilizer']
+const PART_TYPES: ProductType[] = ['pot', 'soil', 'tool', 'wire', 'fertilizer', 'stand', 'pesticide']
 
 function selectionTypes(selection: Selection): ProductType[] {
   return selection.productTypes ?? (selection.includeParts ? PART_TYPES : ['tree', 'kokedama'])
@@ -292,7 +292,7 @@ const CATEGORY_SELECTIONS: Record<string, string[]> = {
   olive: [],
   mini: ['beginner-mini-bonsai', 'bonsai-under-3000'],
   kokedama: ['bonsai-under-3000', 'indoor-bonsai', 'housewarming-bonsai'],
-  hachi: ['starter-tools'], tsuchi: ['starter-tools'], dougu: ['starter-tools'], harigane: ['starter-tools'], hiryo: ['starter-tools'],
+  hachi: ['starter-tools'], tsuchi: ['starter-tools'], dougu: ['starter-tools'], harigane: ['starter-tools'], hiryo: ['starter-tools'], tana: [], yakuzai: [],
 }
 
 export function selectionsForCategory(slug: string): Selection[] {

@@ -39,10 +39,12 @@ export const TYPE_OPTIONS: { value: string; label: string }[] = [
   { value: 'tool', label: PRODUCT_TYPE_LABELS.tool },
   { value: 'wire', label: PRODUCT_TYPE_LABELS.wire },
   { value: 'fertilizer', label: PRODUCT_TYPE_LABELS.fertilizer },
+  { value: 'stand', label: PRODUCT_TYPE_LABELS.stand },
+  { value: 'pesticide', label: PRODUCT_TYPE_LABELS.pesticide },
   { value: 'seed', label: PRODUCT_TYPE_LABELS.seed },
 ]
 
-const PART_TYPES: ProductType[] = ['pot', 'soil', 'tool', 'wire', 'fertilizer']
+const PART_TYPES: ProductType[] = ['pot', 'soil', 'tool', 'wire', 'fertilizer', 'stand', 'pesticide']
 
 interface SpeciesOption {
   value: string
@@ -357,7 +359,7 @@ export function relaxSuggestions(products: CatalogProduct[], filters: CatalogFil
 
 // 鉢・土・道具のカテゴリ（SHOP_CATEGORIES の slug）と商品の種類
 export const CATEGORY_PART_TYPES: Record<string, ProductType> = {
-  hachi: 'pot', tsuchi: 'soil', dougu: 'tool', harigane: 'wire', hiryo: 'fertilizer',
+  hachi: 'pot', tsuchi: 'soil', dougu: 'tool', harigane: 'wire', hiryo: 'fertilizer', tana: 'stand', yakuzai: 'pesticide',
 }
 
 // カテゴリページ（/products/category/[slug]）で使う条件（並び順などは既定）

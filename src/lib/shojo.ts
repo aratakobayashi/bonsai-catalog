@@ -82,6 +82,25 @@ const FERTILIZER: ShojoProductNeed = {
   pattern: /玉肥|置き肥|固形|油かす|油粕/,
 }
 
+const INSECTICIDE: ShojoProductNeed = {
+  label: '殺虫剤',
+  note: '数が多いときだけ。盆栽や庭木に使えるとラベルに書かれたものを、表示どおりに使う',
+  type: 'pesticide',
+  pattern: /殺虫|ベニカ|オルトラン|スミチオン|カダン/,
+}
+const FUNGICIDE: ShojoProductNeed = {
+  label: '殺菌剤',
+  note: '広がっていくときだけ。使える植物と病気をラベルで確かめてから使う',
+  type: 'pesticide',
+  pattern: /殺菌|ダコニール|トップジン(?!.*ペースト)|ベニカ|カダン/,
+}
+const HEALING: ShojoProductNeed = {
+  label: '癒合剤（切り口の保護）',
+  note: '枯れた枝を太いところで切ったときに、切り口に塗っておく',
+  type: 'pesticide',
+  pattern: /癒合|キヨナール|カルスメイト|ペースト/,
+}
+
 export const SHOJO: Shojo[] = [
   {
     slug: 'yellow-leaves',
@@ -480,7 +499,7 @@ export const SHOJO: Shojo[] = [
       '土のカビとともに、土が乾かず葉が黄色くなってきた',
     ],
     articles: ['bonsai-pest-control-natural-methods', 'article-14', 'article-8', 'article-12'],
-    products: [SCISSORS],
+    products: [SCISSORS, FUNGICIDE],
   },
   {
     slug: 'pests',
@@ -544,7 +563,7 @@ export const SHOJO: Shojo[] = [
       'そのときは盆栽や庭木に使えると書かれた園芸用の薬剤を、ラベルの表示どおりに使う（風のない朝か夕方、人やペットがいないことを確かめて）',
     ],
     articles: ['bonsai-pest-control-natural-methods', 'article-14', 'article-12', 'ai-bonsai-image-recognition-diagnosis-guide'],
-    products: [TWEEZERS],
+    products: [TWEEZERS, INSECTICIDE],
   },
   {
     slug: 'dead-branches',
@@ -607,7 +626,7 @@ export const SHOJO: Shojo[] = [
       '根元から木くずが出ている',
     ],
     articles: ['bonsai-revival-dying-rescue-methods', 'article-14', 'bonsai-winter-care-failure-prevention', 'bonsai-pruning-master-guide-2025'],
-    products: [SCISSORS],
+    products: [SCISSORS, HEALING],
   },
   {
     slug: 'soil-stays-wet',

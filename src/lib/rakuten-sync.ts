@@ -158,6 +158,8 @@ export async function syncRakutenProducts(options: { skip?: Set<string> } = {}):
       const exhausted = isMain && sort === 'standard' && items.length < 30
       items.forEach(item => {
         if (anyGenre && !keepAnyGenreItem(item.name)) return
+        if (category.keep && !category.keep.test(item.name)) return
+        if (category.drop?.test(item.name)) return
         // 同じ商品が複数カテゴリに出た場合は、先に処理したカテゴリを優先
         if (!seen.has(item.code)) {
           seen.add(item.code)
