@@ -37,6 +37,7 @@ function shopOf(href: string): string {
   if (/rakuten\.co\.jp/.test(href)) return 'rakuten'
   if (/amazon\.co\.jp|amzn\.to|amzn\.asia/.test(href)) return 'amazon'
   if (/a8\.net/.test(href)) return 'a8'
+  if (/^https?:\/\/(www\.)?viator\.com\//.test(href)) return 'viator'
   // バリューコマース経由の体験予約（行き先は vc_url に入っている）
   if (/^https?:\/\/(www\.)?asoview\.com\//.test(href)) return 'asoview'
   if (/^https?:\/\/(www\.)?jalan\.net\//.test(href)) return 'jalan'

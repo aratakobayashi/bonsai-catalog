@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { heroPhoto } from '@/lib/hero-photo'
 import { CONTAINER, PageHeading } from '@/components/ui/design'
+import { ViatorTours } from '@/components/en/ViatorTours'
+import { OMIYA_TOURS, VIATOR_ENABLED } from '@/lib/viator'
 import { EN_CHECKED, EnExternal, EnFacts, EnNextLinks, EnNote, EnSection } from '@/components/en/EnParts'
 
 export const metadata: Metadata = {
@@ -69,6 +71,12 @@ export default function OmiyaPage() {
       <EnSection id="festival" title="The Great Bonsai Festival (May 3–5)" lead="Every year during Golden Week, the whole village becomes a bonsai market, with trees, pots and tools for sale and a citizens’ exhibition. Entry is free, 9:00–17:00. About 80,000 people visited over the three days in 2025.">
         <p className="mt-3 text-[13px] text-ink-muted">The 2027 dates have not been announced yet; the festival is traditionally held on May 3–5.</p>
       </EnSection>
+
+      {VIATOR_ENABLED && (
+        <EnSection id="tours" title="Guided tours" lead="Prefer to go with a guide? These tours are listed on Viator, the tour booking site of Tripadvisor.">
+          <ViatorTours tours={OMIYA_TOURS} />
+        </EnSection>
+      )}
 
       <EnSection id="etiquette" title="Etiquette">
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.8] text-ink-soft">
