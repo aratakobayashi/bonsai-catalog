@@ -5,6 +5,11 @@
 // ・GET（読み取り）だけ。書き込みや、環境変数がないとき（開発中・ブラウザ・同期の処理）はふつうの fetch
 // ・成功した応答だけ保存する（失敗は保存せず、次の読み取りでやり直す）
 // ・ブラウザ用のバンドルに fs などが入らないよう、Node の require はサーバーで実行するときだけ読み込む
+// ・SUPABASE_SOURCE=snapshot で表の写し（src/data/db/*.json）があれば、データベースには読みに行かず写しから答える
+//   （src/lib/supabase-snapshot.ts）。写しで答えられない読み取りだけ、上のしくみでデータベースに読みに行く
+// ・SUPABASE_REQUEST_LOG にファイルを指定すると、ビルド中の読み取りを1行ずつ書き残す（写しの答えの確かめ用）
+
+import { UnsupportedQuery, answerFromSnapshot, hasSnapshot } from './supabase-snapshot'
 
 type NodeModules = {
   fs: typeof import('fs')
@@ -83,12 +88,52 @@ async function fetchAndStore(dir: string, file: string, input: RequestInfo | URL
   }
 }
 
+let snapshotReady: boolean | null = null
+const warned = new Set<string>()
+
+function logRequest(method: string, url: string, headers: Headers, source: string) {
+  const file = process.env.SUPABASE_REQUEST_LOG
+  if (!file) return
+  const picked: Record<string, string> = {}
+  for (const name of ['range', 'prefer', 'accept']) {
+    const value = headers.get(name)
+    if (value !== null) picked[name] = value
+  }
+  try {
+    node().fs.appendFileSync(file, `${JSON.stringify({ method, url, headers: picked, source })}\n`)
+  } catch {
+    // 書き残せなくてもビルドは続ける
+  }
+}
+
 export const supabaseFetch: typeof fetch = async (input, init) => {
-  const dir = typeof window === 'undefined' ? process.env.SUPABASE_BUILD_CACHE : undefined
+  const server = typeof window === 'undefined'
   const method = (init?.method || (typeof input === 'object' && 'method' in input ? input.method : 'GET') || 'GET').toUpperCase()
+  const headers = new Headers(init?.headers)
+
+  if (server && process.env.SUPABASE_SOURCE === 'snapshot' && (method === 'GET' || method === 'HEAD')) {
+    if (snapshotReady === null) snapshotReady = hasSnapshot()
+    if (snapshotReady) {
+      const url = requestUrl(input)
+      try {
+        const answer = answerFromSnapshot(method, url, headers)
+        logRequest(method, url, headers, 'snapshot')
+        return new Response(method === 'HEAD' ? null : answer.body, { status: answer.status, headers: answer.headers })
+      } catch (error) {
+        if (!(error instanceof UnsupportedQuery)) throw error
+        const path = new URL(url).pathname
+        if (!warned.has(error.message)) {
+          warned.add(error.message)
+          console.warn(`[supabase-snapshot] 写しで答えられないためデータベースに読みに行きます（${path}）: ${error.message}`)
+        }
+        logRequest(method, url, headers, 'network')
+      }
+    }
+  }
+
+  const dir = server ? process.env.SUPABASE_BUILD_CACHE : undefined
   if (!dir || method !== 'GET') return fetch(input, init)
 
-  const headers = new Headers(init?.headers)
   const key = [requestUrl(input), headers.get('range'), headers.get('prefer'), headers.get('accept'), headers.get('accept-profile')].join('\n')
   const { path, crypto } = node()
   const file = path.join(dir, `${crypto.createHash('sha1').update(key).digest('hex')}.json`)

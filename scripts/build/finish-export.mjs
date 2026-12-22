@@ -73,5 +73,8 @@ for (const file of htmlFiles('out')) {
 console.log(`OGP: タイトルを直したページ ${fixedTitle} 件、共通の画像を入れたページ ${addedImage} 件`)
 
 // いつ作ったサイトかを書き出す（GitHub Actions の作り直しのあと、公開されたかをこのファイルで確かめる）
-writeFileSync('out/build-info.json', JSON.stringify({ builtAt: new Date().toISOString(), commit: process.env.CF_PAGES_COMMIT_SHA || null }))
+// dataExportedAt：ビルドが読んだデータベースの写し（src/data/db）を書き出した日時。写しがなければ null（データベースを直接読んだ）
+let dataExportedAt = null
+try { dataExportedAt = JSON.parse(readFileSync('src/data/db/_meta.json', 'utf8')).exportedAt ?? null } catch { /* 写しなし */ }
+writeFileSync('out/build-info.json', JSON.stringify({ builtAt: new Date().toISOString(), commit: process.env.CF_PAGES_COMMIT_SHA || null, dataExportedAt }))
 console.log('build-info.json を書き出しました')

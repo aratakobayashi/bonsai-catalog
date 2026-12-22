@@ -71,6 +71,21 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      # サイトが読むデータベースの表をファイル（src/data/db）に書き出して書き戻す。作り直しはこの写しを読み、データベースには読みに行かない
+      # （作り直しのたびに読むと Supabase の無料枠の通信量を使い切るため。src/lib/supabase-snapshot.ts）。「[skip ci]」で、書き戻しだけでは作り直さない
+      - name: データベースの写しを書き出す
+        run: |
+          node scripts/daily/export-db.mjs
+          if [ -z "$(git status --porcelain src/data/db)" ]; then echo "写しに変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/db
+          git commit -q -m "データベースの写しを更新 [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       - name: サイトを作り直す（Cloudflare Pages のデプロイフック）
         id: hook
         run: |

@@ -10,7 +10,8 @@ on:
     - cron: '5 15 * * *'
 
 permissions:
-  contents: read
+  # 盆栽園の方の変更があった日は、データベースの写し（src/data/db）を書き出して書き戻すため
+  contents: write
   issues: write
 
 concurrency:
@@ -46,6 +47,23 @@ jobs:
           SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SITE: https://www.bonsai-collection.com
+      # 作り直しはデータベースの写し（src/data/db）を読むため、園の方の変更があった日は先に写しを書き出す
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: ${{ steps.owner.outputs.run == 'yes' }}
+      - name: データベースの写しを書き出す
+        if: ${{ steps.owner.outputs.run == 'yes' }}
+        run: |
+          node scripts/daily/export-db.mjs
+          if [ -z "$(git status --porcelain src/data/db)" ]; then echo "写しに変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/db
+          git commit -q -m "データベースの写しを更新（盆栽園の方の変更） [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       - name: サイトを作り直す（Cloudflare Pages のデプロイフック）
         id: hook
         if: ${{ steps.day.outputs.run == 'yes' || steps.owner.outputs.run == 'yes' }}
