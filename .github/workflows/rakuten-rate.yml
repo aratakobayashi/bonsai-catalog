@@ -1,8 +1,18 @@
-# 楽天の商品の料率の分布を読み取って表示する（手動で実行する。データベースは変えない。キーはログに出さない）
+# 楽天の商品の料率の分布、または検索語ごとに取れる商品を読み取って表示する（手動で実行する。データベースは変えない。キーはログに出さない）
 name: rakuten-rate
 
 on:
   workflow_dispatch:
+    inputs:
+      task:
+        description: '集計の種類（rate：料率の分布／survey：検索語ごとに取れる商品）'
+        required: true
+        default: rate
+        type: choice
+        options: [rate, survey]
+      keywords:
+        description: 'survey：調べる検索語（カンマ区切り。空なら既定）'
+        required: false
 
 permissions:
   contents: read
@@ -16,7 +26,18 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
+      - run: npm ci
+        if: ${{ inputs.task == 'survey' }}
+      - name: 検索語ごとに取れる商品を調べる
+        if: ${{ inputs.task == 'survey' }}
+        run: npx tsx scripts/reports/rakuten-survey.ts
+        env:
+          SURVEY_KEYWORDS: ${{ inputs.keywords }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
       - name: 料率の分布を読む
+        if: ${{ inputs.task == 'rate' }}
         run: node scripts/reports/rakuten-rate.mjs
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
@@ -25,5 +46,5 @@ jobs:
         if: ${{ always() }}
         with:
           name: rakuten-rate
-          path: analytics-out/rakuten-rate.json
+          path: analytics-out/rakuten-*.json
           if-no-files-found: ignore
