@@ -48,6 +48,11 @@ export function eventStayFor(urlSlug: string): EventStay | null {
   return STAYS[urlSlug] ?? null
 }
 
+// 楽天のページ（楽天トラベル・楽天市場の検索結果）を、楽天アフィリエイトのリンク（計測ID付き）で開く
+export function rakutenAffiliateLink(url: string): string {
+  return `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFFILIATE_ID}/${RAKUTEN_TRACKING_LINK}?pc=${encodeURIComponent(url)}`
+}
+
 export function eventStayUrl(stay: EventStay): string {
-  return `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFFILIATE_ID}/${RAKUTEN_TRACKING_LINK}?pc=${encodeURIComponent(stay.url)}`
+  return rakutenAffiliateLink(stay.url)
 }
