@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { ArticleStayLinks } from '@/components/article/ArticleStayLinks'
 import { byBuyLikely, seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { LOCAL_ARTICLES } from '@/lib/local-articles'
 import { priceStats } from '@/components/catalog/CategoryPriceGuide'
@@ -425,6 +426,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 </Fragment>
               ))}
             </div>
+
+            <ArticleStayLinks slug={article.slug} className="mt-12" />
 
             {/* 贈り物の記事：予算から選ぶ */}
             {giftSelection && <ArticleBudgetPicks bands={budgetPicks} more={{ href: `/selection/${giftSelection.slug}`, label: `「${giftSelection.shortTitle}」の特集を見る` }} />}
