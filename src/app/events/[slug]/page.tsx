@@ -12,6 +12,7 @@ import { AMAZON_ENABLED } from '@/lib/affiliate'
 import { Event, EventArticle, Product, Article } from '@/types'
 import EventDetailClient from './EventDetailClient'
 import { EventGuide } from '@/components/events/EventGuide'
+import { EventStayLink } from '@/components/events/EventStayLink'
 import { getEventBySlug } from '@/lib/events'
 import { EVENT_ARTICLE_TOPICS, getTopicArticles } from '@/app/gardens/related-articles'
 import { SITE_URL } from '@/lib/site'
@@ -211,6 +212,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         afterInfo={
           <>
             <EventGuide urlSlug={eventUrlSlug(event.slug)} className="mt-10" />
+            <EventStayLink urlSlug={eventUrlSlug(event.slug)} title={event.title} className="mt-10" />
             <ExperienceBookingLinks items={experiencesFor({ prefecture: event.prefecture, limit: 3 })} place="event_booking" title={`${event.prefecture}で予約できる盆栽体験`} className="mt-10" />
             <GardenShopBridge
               products={bridge.products.length >= 8 ? bridge.products.slice(4, 8) : bridge.products.slice(0, 4)}
