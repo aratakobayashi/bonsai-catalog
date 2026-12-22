@@ -1,5 +1,5 @@
-// 盆栽展の近くの宿（楽天トラベル）への案内。遠くから泊まりがけで見に行く人が多い、大きな盆栽展だけに小さく試す
-// 宿の一覧は楽天トラベルのエリアのページ（2026-12-22 に開けることを確かめたもの）。楽天アフィリエイトのリンク（計測ID付き）で開く
+// 盆栽展の近くの宿（楽天トラベル）への案内。遠くから泊まりがけで見に行く人が多い、大きな盆栽展だけに出す
+// 宿の一覧は楽天トラベルのエリアのページ。楽天アフィリエイトのリンク（計測ID付き）で開く
 import { RAKUTEN_TRACKING_LINK } from '@/lib/affiliate'
 
 // 楽天アフィリエイトID（リンクの URL に出る公開の値。商品のリンクと同じ）
@@ -11,18 +11,37 @@ export interface EventStay {
   note: string // 会場との位置関係（一般的な案内だけ。所要時間は書かない）
 }
 
-// 盆栽展の URL の slug（年を外したもの）→ 宿のエリア
+// 楽天トラベルのエリアのページ（2026-12-22 にページ名を確かめたもの）
+const AREAS = {
+  ueno: { area: '上野・浅草', url: 'https://travel.rakuten.co.jp/yado/tokyo/I.html' },
+  nagahama: { area: '長浜・米原', url: 'https://travel.rakuten.co.jp/yado/shiga/kohoku.html' },
+  chikusa: { area: '金山・熱田・千種', url: 'https://travel.rakuten.co.jp/yado/aichi/C.html' },
+  higashiyama: { area: '祇園・東山・北白川', url: 'https://travel.rakuten.co.jp/yado/kyoto/C.html' },
+  kyobashi: { area: '京橋・淀屋橋・本町', url: 'https://travel.rakuten.co.jp/yado/osaka/C.html' },
+  omiya: { area: '大宮・浦和', url: 'https://travel.rakuten.co.jp/yado/saitama/saitama.html' },
+  utsunomiya: { area: '宇都宮', url: 'https://travel.rakuten.co.jp/yado/tochigi/utsunomiya.html' },
+  kurume: { area: '久留米・原鶴温泉', url: 'https://travel.rakuten.co.jp/yado/fukuoka/kurume.html' },
+} as const
+
+const UENO_GREEN_CLUB = { ...AREAS.ueno, note: '会場の上野グリーンクラブは上野公園の中にあります。上野駅の周辺に宿が集まっています。' }
+const MIYAKOMESSE = { ...AREAS.higashiyama, note: '会場のみやこめっせは京都・岡崎（平安神宮の近く）にあります。祇園・東山のあたりが近くです。' }
+const KURUME = { ...AREAS.kurume, note: '会場は久留米市の百年公園の中です。久留米駅の周辺のほか、原鶴温泉などの宿もあります。' }
+
+// 盆栽展の URL の slug（年を外したもの）→ 宿のエリア。遠くから泊まりがけで来る人が多い、全国規模・大きな盆栽展だけ
 const STAYS: Record<string, EventStay> = {
-  'kokufu-bonsai-ten': {
-    area: '上野・浅草',
-    url: 'https://travel.rakuten.co.jp/yado/tokyo/I.html',
-    note: '会場の東京都美術館は上野公園の中にあります。上野駅の周辺に宿が集まっています。',
-  },
-  'nagahama-bonbai-ten': {
-    area: '長浜・米原',
-    url: 'https://travel.rakuten.co.jp/yado/shiga/kohoku.html',
-    note: '会場の慶雲館は長浜駅のすぐ近くです。長浜駅・米原駅の周辺のほか、湖北の温泉宿もあります。',
-  },
+  'kokufu-bonsai-ten': { ...AREAS.ueno, note: '会場の東京都美術館は上野公園の中にあります。上野駅の周辺に宿が集まっています。' },
+  'zenkoku-shohin-bonsai-meihin-ten': UENO_GREEN_CLUB,
+  'nihon-suiseki-meihin-ten': UENO_GREEN_CLUB,
+  'risshun-bonsai-oichi-ueno': UENO_GREEN_CLUB,
+  'nagahama-bonbai-ten': { ...AREAS.nagahama, note: '会場の慶雲館は長浜駅のすぐ近くです。長浜駅・米原駅の周辺のほか、湖北の温泉宿もあります。' },
+  'meifu-bonsai-ten': { ...AREAS.chikusa, note: '会場の吹上ホールは名古屋市千種区にあります。千種・金山のあたりのほか、名古屋駅や栄の周辺にも宿が多くあります。' },
+  'gafu-ten': MIYAKOMESSE,
+  'taikan-ten': MIYAKOMESSE,
+  'shunga-ten': { ...AREAS.kyobashi, note: '会場は大阪市鶴見区の鶴見緑地の中です。京橋のあたりのほか、大阪市内の各地に宿があります。' },
+  'omiya-dai-bonsai-matsuri': { ...AREAS.omiya, note: '会場の大宮盆栽村は、さいたま市北区の盆栽町にあります。大宮駅の周辺に宿が集まっています。' },
+  'kanuma-satsuki-matsuri': { ...AREAS.utsunomiya, note: '会場の鹿沼市花木センターは栃木県鹿沼市にあります。となりの宇都宮の駅の周辺に宿が多くあります。' },
+  'seiju-ten': KURUME,
+  'kyushu-miyabi-ten': KURUME,
 }
 
 export function eventStayFor(urlSlug: string): EventStay | null {
