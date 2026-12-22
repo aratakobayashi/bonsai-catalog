@@ -10,6 +10,7 @@ import { FavoritesDock } from '@/components/catalog/CompareBar'
 import { WebSiteStructuredData, OrganizationStructuredData } from '@/components/seo/StructuredData'
 import { Toaster } from 'react-hot-toast'
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
+import { RakutenSaleBar } from '@/components/sale/RakutenSaleBar'
 
 // 本文は端末の標準の日本語フォント。見出しのしっぽり明朝（太字）は、表示を止めないよう描画のあとで読み込む
 // （読み込むまでは端末の明朝体で表示）。next/font だと 95KB の @font-face の CSS が描画を止めるため使わない
@@ -92,7 +93,7 @@ export default function RootLayout({
           </a>
           <HtmlLang />
           {/* 英語のページ（/en）では、英語のヘッダー・フッターに切り替える */}
-          <ForLocale ja={<SiteChrome><Header /></SiteChrome>} en={<EnglishHeader />} />
+          <ForLocale ja={<SiteChrome><Header /><RakutenSaleBar /></SiteChrome>} en={<EnglishHeader />} />
           {/* 下部タブは画面に固定して表示する。読み込みの途中で表示がずれないよう、本文より先に置く */}
           <ForLocale ja={<SiteChrome><BottomNavigation /></SiteChrome>} />
           <main id="main" className="flex-1 overflow-x-clip pb-16 lg:pb-0">
