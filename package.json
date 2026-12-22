@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/build/finish-export.mjs && node scripts/build/make-image-variants.mjs",
+    "build": "SUPABASE_BUILD_CACHE=$(mktemp -d) next build && node scripts/build/finish-export.mjs && node scripts/build/make-image-variants.mjs",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",

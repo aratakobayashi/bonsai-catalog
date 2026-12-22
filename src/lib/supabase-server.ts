@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from './supabase'
+import { supabaseFetch } from './supabase-build-fetch'
 
 // Server Component用のSupabaseクライアント
 // 環境変数のフォールバック値を設定
@@ -18,6 +19,8 @@ export const supabaseServer = createClient<Database>(
   {
     auth: {
       persistSession: false
-    }
+    },
+    // ビルド中は同じ読み取りを使い回す（src/lib/supabase-build-fetch.ts）
+    global: { fetch: supabaseFetch },
   }
 )

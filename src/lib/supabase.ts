@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import type { Product, Garden, Article, ArticleCategory, ArticleTag } from '@/types'
+import { supabaseFetch } from './supabase-build-fetch'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -13,6 +14,8 @@ export const supabase = (() => {
       auth: {
         persistSession: false, // 認証セッションの永続化を無効にして重複を防ぐ
       },
+      // ビルド中は同じ読み取りを使い回す（src/lib/supabase-build-fetch.ts）。ブラウザではふつうの fetch
+      global: { fetch: supabaseFetch },
     })
   }
   return supabaseInstance
