@@ -234,9 +234,32 @@ export function amazonPicksForHome(month: number): AmazonPickSet | null {
   return { heading: `${month}月の手入れと贈り物に（Amazon）`, note: DELIVERY_NOTE, picks }
 }
 
-export function amazonPicksForMonth(month: number): AmazonPickSet | null {
-  const picks = MONTH_PICKS[month]
-  return picks ? { heading: `${month}月の作業で使うもの（Amazon）`, note: DELIVERY_NOTE, picks } : null
+// 手入れの作業の種類（care の task.kind）ごとに使う道具。月の手入れのページで、その月にある作業から道具を足す
+const KIND_PICKS: Record<string, AmazonPick[]> = {
+  repot: [P.soil, P.akadama, P.net, P.tsuchiire, P.pot],
+  wire: [P.wire, P.wireCutter],
+  prune: [P.scissors, P.sealant],
+  bud: [P.tweezers, P.scissors],
+  fertilizer: [P.okigoe, P.liquid],
+  pest: [P.insecticide, P.fungicide],
+  water: [P.joro],
+}
+const PROTECT_PICKS = (month: number): AmazonPick[] => (month >= 6 && month <= 9 ? [P.shade, P.autoWater] : [P.frost])
+
+// 月の案内：その月の定番（MONTH_PICKS）を先に、その月の作業（kinds）で使う道具を後ろに足す。初めての人向けに道具セットも添える
+// Amazon の成約を増やす（Creators API の条件を満たす）ため、3つから6つに広げた
+export function amazonPicksForMonth(month: number, kinds: Iterable<string> = []): AmazonPickSet | null {
+  const base = MONTH_PICKS[month]
+  if (!base) return null
+  const list: AmazonPick[] = [...base]
+  const kindSet = new Set(kinds)
+  for (const kind of ['repot', 'wire', 'prune', 'bud', 'fertilizer', 'pest', 'protect', 'water']) {
+    if (!kindSet.has(kind)) continue
+    list.push(...(kind === 'protect' ? PROTECT_PICKS(month) : KIND_PICKS[kind] ?? []))
+  }
+  const seen = new Set<string>()
+  const picks = [...list.filter(p => (seen.has(p.keyword) ? false : (seen.add(p.keyword), true))).slice(0, 5), P.toolSet]
+  return { heading: `${month}月の作業で使う道具（Amazon）`, note: DELIVERY_NOTE, picks }
 }
 
 // 特集（/selection/[slug]）：特集の盆栽と一緒に使う用品。贈り物の特集は、急ぎのときの道具・キット

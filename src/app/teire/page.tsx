@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { AmazonPicks } from '@/components/catalog/AmazonPicks'
+import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
 import { amazonPicksForMonth } from '@/lib/amazon-picks'
 import Link from 'next/link'
 import { CARE_GROUPS, CARE_CALENDAR, getMonthCare, speciesInGroup, speciesLabel } from '@/lib/care-calendar'
@@ -76,6 +76,8 @@ export default function TeireIndexPage() {
         </div>
       </section>
 
+      <AmazonInline set={amazonPicksForMonth(month, Object.values(care.groups).flatMap(g => g.tasks.map(t => t.kind as string)))} place="teire_index_amazon_inline" title={`${jstMonth()}月の作業で使う道具`} className="!mb-0 !mt-6 lg:!mt-8" />
+
       {/* 12か月 */}
       <section aria-labelledby="months" className="mt-12 lg:mt-16">
         <SectionTitle>
@@ -133,7 +135,7 @@ export default function TeireIndexPage() {
       />
       <CareCalendarSubscribe className="mt-12 lg:mt-16" />
 
-      <AmazonPicks set={amazonPicksForMonth(jstMonth())} place="teire_index_amazon" className="mt-12 lg:mt-16" />
+      <AmazonPicks set={amazonPicksForMonth(month, Object.values(care.groups).flatMap(g => g.tasks.map(t => t.kind as string)))} place="teire_index_amazon" className="mt-12 lg:mt-16" />
       <RelatedTools hrefs={['/shojo', '/shitsunai', '/hajimete']} />
     </div>
   )

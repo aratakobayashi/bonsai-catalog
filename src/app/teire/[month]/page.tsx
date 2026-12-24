@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { AmazonPicks } from '@/components/catalog/AmazonPicks'
+import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
 import { amazonPicksForMonth } from '@/lib/amazon-picks'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -125,6 +125,7 @@ export default async function TeireMonthPage({ params }: TeireMonthPageProps) {
     products = []
   }
   const articles = articleCards(care.articles)
+  const amazonSet = amazonPicksForMonth(month, Object.values(care.groups).flatMap(g => g.tasks.map(t => t.kind as string)))
   const prev = month === 1 ? 12 : month - 1
   const next = month === 12 ? 1 : month + 1
   const pageUrl = `${SITE_URL}/teire/${month}`
@@ -164,6 +165,9 @@ export default async function TeireMonthPage({ params }: TeireMonthPageProps) {
         </ul>
       </section>
 
+      {/* 今月の作業で使う道具（Amazon）。読み始めてすぐ目に入る位置に、上位3つだけ */}
+      <AmazonInline set={amazonSet} place="teire_amazon_inline" title={`${month}月の作業で使う道具`} className="!mb-0 !mt-6 lg:!mt-8" />
+
       {/* 樹種グループごとの手入れ */}
       <section aria-labelledby="groups" className="mt-10 lg:mt-14">
         <SectionTitle>
@@ -176,6 +180,8 @@ export default async function TeireMonthPage({ params }: TeireMonthPageProps) {
           ))}
         </div>
       </section>
+
+      <AmazonPicks set={amazonSet} place="teire_amazon" className="mt-12 lg:mt-16" />
 
       {/* 見頃の樹種 */}
       {peaks.length > 0 && (
@@ -248,7 +254,6 @@ export default async function TeireMonthPage({ params }: TeireMonthPageProps) {
         </section>
       )}
 
-      <AmazonPicks set={amazonPicksForMonth(month)} place="teire_amazon" className="mt-12 lg:mt-16" />
 
       {/* 関連する記事 */}
       {articles.length > 0 && (
