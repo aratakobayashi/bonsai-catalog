@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { AmazonPicks } from '@/components/catalog/AmazonPicks'
+import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
 import { amazonPicksForShojo } from '@/lib/amazon-picks'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -66,6 +66,7 @@ export default async function ShojoDetailPage({ params }: PageProps) {
     .map(slug => ({ href: `/guides/${slug}`, title: getArticleOverride(slug)?.title ?? '', image: thumbnailPath(slug) }))
     .filter(item => item.title)
   const others = SHOJO.filter(s => s.slug !== shojo.slug)
+  const amazonSet = amazonPicksForShojo(shojo.slug)
   const pageUrl = `${SITE_URL}/shojo/${shojo.slug}`
 
   return (
@@ -104,6 +105,9 @@ export default async function ShojoDetailPage({ params }: PageProps) {
             ))}
           </ol>
         </section>
+
+        {/* 対処に使う道具（Amazon）。「今すぐやること」を読んだ直後に、上位3つだけ */}
+        <AmazonInline set={amazonSet} place="shojo_amazon_inline" title="対処に使う道具" className="!mb-0 !mt-6 lg:!mt-8" />
 
         {/* 絞り込みのヒント */}
         <section className="pt-10 lg:pt-14">
@@ -193,7 +197,7 @@ export default async function ShojoDetailPage({ params }: PageProps) {
           </section>
         )}
 
-        <AmazonPicks set={amazonPicksForShojo(shojo.slug)} place="shojo_amazon" className="mt-10 lg:mt-14" />
+        <AmazonPicks set={amazonSet} place="shojo_amazon" className="mt-10 lg:mt-14" />
 
         {/* ほかの症状 */}
         <section className="pt-10 lg:pt-14">

@@ -257,11 +257,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   // 本文の前半に商品の帯を入れる位置：3つ目の大見出しの前（大見出しが2つなら2つ目の前）
   const h2Positions = [...bodyHtml.matchAll(/<h2[\s>]/g)].map(m => m.index ?? -1).filter(i => i >= 0)
   const stripAt = strip ? (h2Positions.length >= 3 ? h2Positions[2] : h2Positions.length === 2 ? h2Positions[1] : -1) : -1
-  // 記事の途中（2つ目の大見出しの前）に、この記事で使う道具の小さな案内を入れる。商品の帯と同じ位置になるときは入れない
+  // 記事の途中（2つ目の大見出しの前）に、この記事で使う道具の小さな案内を入れる
   const amazonSet = amazonPicksForArticle(article.slug, Boolean(giftSelection), { category: article.category.slug, speciesLabel, isSupply })
-  const inlineAt = amazonSet && h2Positions.length >= 2 && h2Positions[1] !== stripAt ? h2Positions[1] : -1
-  const cuts = [...(inlineAt > 0 ? [{ at: inlineAt, kind: 'amazon' as const }] : []), ...(stripAt > 0 ? [{ at: stripAt, kind: 'strip' as const }] : [])].sort((a, b) => a.at - b.at)
-  const bodySegments = cuts.reduce<{ html: string; after?: 'amazon' | 'strip' }[]>((segs, cut, i) => {
+  // 商品の帯と同じ位置になるときは、ほかの大見出しの前にずらす（4つ目→1つ目の順）。Amazon の成約を増やすため、道具の案内を落とさない
+  const inlineCandidates = [h2Positions[1], h2Positions[3], h2Positions[0]].filter((at): at is number => typeof at === 'number' && at > 0 && at !== stripAt)
+  const inlineAt = amazonSet && inlineCandidates.length > 0 ? inlineCandidates[0] : -1
+  // 長い記事（大見出し6つ以上）は、後半（終わりから2つ目の大見出しの前）にも道具の案内をもう1つ入れる。前半と違う道具を出す（4つ目から）
+  const lateAt = amazonSet && amazonSet.picks.length > 3 && h2Positions.length >= 6 ? h2Positions[h2Positions.length - 2] : -1
+  const lateOk = lateAt > 0 && lateAt !== stripAt && lateAt !== inlineAt
+  const cuts = [...(inlineAt > 0 ? [{ at: inlineAt, kind: 'amazon' as const }] : []), ...(lateOk ? [{ at: lateAt, kind: 'amazon2' as const }] : []), ...(stripAt > 0 ? [{ at: stripAt, kind: 'strip' as const }] : [])].sort((a, b) => a.at - b.at)
+  const bodySegments = cuts.reduce<{ html: string; after?: 'amazon' | 'amazon2' | 'strip' }[]>((segs, cut, i) => {
     const start = i === 0 ? 0 : cuts[i - 1].at
     segs.push({ html: bodyHtml.slice(start, cut.at), after: cut.kind })
     return segs
@@ -423,6 +428,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <div className="article-body" dangerouslySetInnerHTML={{ __html: seg.html }} />
                   {seg.after === 'strip' && strip && <ArticleProductStrip products={strip.products} heading={strip.heading} more={strip.more} place={strip.place} />}
                   {seg.after === 'amazon' && <AmazonInline set={amazonSet} place="article_amazon_inline" />}
+                  {seg.after === 'amazon2' && <AmazonInline set={amazonSet} place="article_amazon_inline_late" title="あわせて使う道具" offset={3} />}
                 </Fragment>
               ))}
             </div>

@@ -175,7 +175,7 @@ const CATEGORY_PICKS: Record<string, AmazonPick[]> = {
   species: [P.scissors, P.okigoe, P.joro, P.soil],
 }
 
-export function amazonPicksForArticle(slug: string, isGift: boolean, context: { category?: string; speciesLabel?: string | null; isSupply?: boolean } = {}): AmazonPickSet | null {
+function amazonPicksForArticleBase(slug: string, isGift: boolean, context: { category?: string; speciesLabel?: string | null; isSupply?: boolean } = {}): AmazonPickSet | null {
   const season = seasonGiftPicks(slug)
   if (season) return season
   const picks = ARTICLE_PICKS[slug]
@@ -186,7 +186,18 @@ export function amazonPicksForArticle(slug: string, isGift: boolean, context: { 
     return { heading: `${name}の盆栽と手入れの道具（Amazon）`, note: DELIVERY_NOTE, picks: [{ label: `${name}の盆栽`, keyword: `${name} 盆栽` }, P.scissors, P.okigoe, P.joro] }
   }
   const byCategory = context.category ? CATEGORY_PICKS[context.category] : undefined
-  return byCategory ? { heading: 'あわせて使う道具・用品（Amazon）', note: DELIVERY_NOTE, picks: byCategory } : null
+  // どれにも当てはまらない記事も、初めての人向けの基本の道具を案内する（Amazon の成約を増やすため、案内のない記事をなくす）
+  return { heading: 'あわせて使う道具・用品（Amazon）', note: DELIVERY_NOTE, picks: byCategory ?? [P.toolSet, P.scissors, P.joro, P.okigoe] }
+}
+
+// 記事の道具の案内は6つまでに広げる（前半の案内に3つ、長い記事の後半の案内に残りの3つを出すため）。足りない分は基本の道具で埋める
+const ARTICLE_FILLERS: AmazonPick[] = [P.scissors, P.joro, P.okigoe, P.soil, P.toolSet, P.tweezers]
+export function amazonPicksForArticle(slug: string, isGift: boolean, context: { category?: string; speciesLabel?: string | null; isSupply?: boolean } = {}): AmazonPickSet | null {
+  const set = amazonPicksForArticleBase(slug, isGift, context)
+  if (!set || seasonGiftPicks(slug)) return set
+  const seen = new Set<string>()
+  const picks = [...set.picks, ...ARTICLE_FILLERS].filter(p => (seen.has(p.keyword) ? false : (seen.add(p.keyword), true))).slice(0, 6)
+  return { ...set, picks }
 }
 
 // 盆栽園のページ：園を探している人は盆栽そのものに関心があるため、道具ではなく盆栽を案内する
