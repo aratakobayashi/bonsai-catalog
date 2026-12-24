@@ -145,7 +145,7 @@ export function CatalogProductCard({ product, priority = false, selected = false
           data-place={`${buyPlace}_amazon`}
           data-product={product.id}
           aria-label={`Amazonで「${amazonKeyword({ type: product.productType, species: product.speciesLabel })}」を探す（新しいタブで開きます）`}
-          className="-mt-1 flex h-9 items-center justify-center gap-1 text-[12px] text-ink-soft underline decoration-line underline-offset-4 hover:text-gold-dark lg:text-[12.5px]"
+          className="mt-1.5 flex h-9 items-center justify-center gap-1 border border-line text-[12px] text-ink hover:border-gold-dark hover:text-gold-dark lg:text-[12.5px]"
         >
           Amazonで探す <span aria-hidden="true">↗</span>
         </a>

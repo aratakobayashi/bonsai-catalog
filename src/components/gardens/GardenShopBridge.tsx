@@ -151,13 +151,12 @@ export function BridgeStrip({ products, title, place, more, className = '' }: { 
           </li>
         ))}
       </ul>
-      {/* 写真が小さい帯なので、Amazon は1つ下にまとめて（Amazon の画像・価格は出さない） */}
+      {/* 写真が小さい帯なので、Amazon は帯の下にボタンで（Amazon の画像・価格は出さない）。
+          Amazon の成約を増やして Creators API の条件（30日で10件）を安定して満たすため、文字のリンクではなく楽天の写真と並ぶ目立ち方にする */}
       {AMAZON_LINKS_ENABLED && (
-        <p className="mt-1.5 text-right">
-          <a href={amazonSearchUrl('盆栽')} target="_blank" rel={AFFILIATE_LINK_REL} data-place={`${place}_amazon`} className="inline-flex min-h-9 items-center gap-1 text-[12px] text-ink-soft underline decoration-line underline-offset-4 hover:text-gold-dark" aria-label="Amazonで盆栽を探す（新しいタブで開きます）">
-            Amazonでも盆栽を探す <span aria-hidden="true">↗</span>
-          </a>
-        </p>
+        <a href={amazonSearchUrl('盆栽')} target="_blank" rel={AFFILIATE_LINK_REL} data-place={`${place}_amazon`} data-aff="amazon" className="mt-2.5 flex min-h-10 w-full items-center justify-center gap-1.5 border border-ink bg-white text-[12.5px] text-ink hover:border-gold-dark hover:text-gold-dark" aria-label="Amazonで盆栽を探す（新しいタブで開きます）">
+          Amazonで盆栽を探す <span aria-hidden="true">↗</span>
+        </a>
       )}
     </section>
   )
