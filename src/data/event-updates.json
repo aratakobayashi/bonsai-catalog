@@ -3783,8 +3783,8 @@
   {
    "title": "新春小品盆栽展（広島市植物公園）",
    "slug": "hiroshima-bot-shinshun-shohin-bonsai-ten-2027",
-   "start_date": "2027-01-04",
-   "end_date": "2027-01-06",
+   "start_date": "2027-01-09",
+   "end_date": "2027-01-11",
    "prefecture": "広島県",
    "venue_name": "広島市植物公園 展示資料館1階展示室",
    "address": "広島県広島市佐伯区倉重3-495",
@@ -3795,11 +3795,11 @@
     "sale",
     "lecture"
    ],
-   "price_type": "free",
-   "price_note": null,
+   "price_type": "paid",
+   "price_note": "植物公園の入園料が必要",
    "organizer_name": "広島市植物公園・広島小品盆栽会（共催）",
-   "official_url": "http://www.hiroshima-bot.jp/shokubutsu/wp-content/uploads/2025/12/20251217_sinsyunsyouhinbonsaiten.pdf",
-   "description": "広島小品盆栽会と共催で、松竹梅など新春らしい小品盆栽約20席を展示し、臨時売店や実演会も行われる。",
+   "official_url": "http://www.hiroshima-bot.jp/info/%e6%96%b0%e6%98%a5%e5%b0%8f%e5%93%81%e7%9b%86%e6%a0%bd%e5%b1%95%ef%bc%882026%e5%b9%b412%e6%9c%8823%e6%97%a5%ef%bc%89/",
+   "description": "広島小品盆栽会と共催で、小品盆栽約20席140点を展示する新春の盆栽展（9時〜16時30分）。臨時売店があり、1月10日には実演会も行われる。",
    "related_product_tags": []
   },
   {
@@ -3860,6 +3860,206 @@
    "organizer_name": "福岡市植物園",
    "official_url": "https://botanical-garden.city.fukuoka.lg.jp/events/detail/1775",
    "description": "手のひら盆栽教室櫻苑主宰の講師が、ミニ盆栽のつくり方と管理方法を教える講座（13時30分〜15時30分）。",
+   "related_product_tags": []
+  },
+  {
+   "title": "新春第4回小品さつき盆栽展（堺市都市緑化センター）",
+   "slug": "sakai-shinshun-shohin-satsuki-ten-2027",
+   "start_date": "2027-01-13",
+   "end_date": "2027-01-17",
+   "prefecture": "大阪府",
+   "venue_name": "堺市都市緑化センター（大仙公園内）",
+   "address": "大阪府堺市堺区東上野芝町1丁4番地3",
+   "lat": 34.563,
+   "lng": 135.487,
+   "types": [
+    "exhibition"
+   ],
+   "price_type": "free",
+   "price_note": "入館無料",
+   "organizer_name": "堺皐月会",
+   "official_url": "https://s-ryokka.jp/event/12918/",
+   "description": "堺皐月会による新春の小品さつき盆栽展（10時〜16時30分、初日は12時から、最終日は15時30分まで）。小さな鉢に仕立てたさつきの作品を5日間展示する。",
+   "related_product_tags": []
+  },
+  {
+   "prefecture": "香川県",
+   "venue_name": "JA香川県 高松盆栽の郷 研修室",
+   "address": "香川県高松市国分寺町",
+   "lat": 34.297,
+   "lng": 133.962,
+   "types": [
+    "workshop"
+   ],
+   "price_type": "paid",
+   "organizer_name": "JA香川県 高松盆栽の郷",
+   "official_url": "https://takamatsu-bonsai.com/notice/entry-100.html",
+   "title": "高松盆栽WEEK 寄せ植えチャレンジ（高松盆栽の郷）",
+   "slug": "takamatsu-bonsai-week-yoseue-2027",
+   "start_date": "2027-01-11",
+   "end_date": "2027-01-11",
+   "price_note": "1,500円（事前予約制・各回20名、10時〜と13時30分〜の2回）",
+   "description": "松盆栽の産地・高松の拠点施設で、寄せ植えをつくる体験。使った樹は持ち帰れる。",
+   "related_product_tags": []
+  },
+  {
+   "prefecture": "香川県",
+   "venue_name": "JA香川県 高松盆栽の郷 研修室",
+   "address": "香川県高松市国分寺町",
+   "lat": 34.297,
+   "lng": 133.962,
+   "types": [
+    "workshop"
+   ],
+   "price_type": "paid",
+   "organizer_name": "JA香川県 高松盆栽の郷",
+   "official_url": "https://takamatsu-bonsai.com/notice/entry-100.html",
+   "title": "高松盆栽WEEK 接木チャレンジ（高松盆栽の郷）",
+   "slug": "takamatsu-bonsai-week-tsugiki-2027",
+   "start_date": "2027-02-13",
+   "end_date": "2027-02-14",
+   "price_note": "500円（事前予約制・各回10名、両日とも10時〜と13時30分〜）",
+   "description": "松盆栽の産地・高松の拠点施設で、接木（つぎき）を体験できる講座。",
+   "related_product_tags": []
+  },
+  {
+   "prefecture": "香川県",
+   "venue_name": "JA香川県 高松盆栽の郷 研修室",
+   "address": "香川県高松市国分寺町",
+   "lat": 34.297,
+   "lng": 133.962,
+   "types": [
+    "workshop"
+   ],
+   "price_type": "paid",
+   "organizer_name": "JA香川県 高松盆栽の郷",
+   "official_url": "https://takamatsu-bonsai.com/notice/entry-100.html",
+   "title": "高松盆栽WEEK 盆栽植え替えチャレンジ（高松盆栽の郷）",
+   "slug": "takamatsu-bonsai-week-uekae-2027",
+   "start_date": "2027-03-20",
+   "end_date": "2027-03-20",
+   "price_note": "500円（事前予約制・各回20名、10時〜と13時30分〜の2回）",
+   "description": "松盆栽の産地・高松の拠点施設で、春の植え替えを体験できる講座。",
+   "related_product_tags": []
+  },
+  {
+   "prefecture": "兵庫県",
+   "venue_name": "上坂部西公園 緑の相談所",
+   "address": "兵庫県尼崎市上坂部",
+   "lat": 34.742,
+   "lng": 135.422,
+   "types": [
+    "lecture"
+   ],
+   "price_type": "free",
+   "organizer_name": "尼崎市（緑の相談所）",
+   "official_url": "https://www.city.amagasaki.hyogo.jp/manabu/flower/1020530/1024116.html",
+   "title": "「皐月盆栽」講習会（尼崎市 緑の相談所）",
+   "slug": "amagasaki-satsuki-bonsai-koshukai-2027",
+   "start_date": "2027-01-10",
+   "end_date": "2027-01-10",
+   "price_note": "無料（定員15人・申込不要）",
+   "description": "はじめての人も歓迎の、サツキ盆栽の整形などを学ぶ市の講習会（13時30分〜15時30分）。",
+   "related_product_tags": []
+  },
+  {
+   "prefecture": "兵庫県",
+   "venue_name": "上坂部西公園 緑の相談所",
+   "address": "兵庫県尼崎市上坂部",
+   "lat": 34.742,
+   "lng": 135.422,
+   "types": [
+    "lecture"
+   ],
+   "price_type": "free",
+   "organizer_name": "尼崎市（緑の相談所）",
+   "official_url": "https://www.city.amagasaki.hyogo.jp/manabu/flower/1020530/1024116.html",
+   "title": "「小品盆栽」講習会（尼崎市 緑の相談所）",
+   "slug": "amagasaki-shohin-bonsai-koshukai-2027",
+   "start_date": "2027-01-16",
+   "end_date": "2027-01-16",
+   "price_note": "無料（定員20人・前日までに電話か窓口で申込）",
+   "description": "松柏盆栽の針金整形と冬の消毒を学ぶ市の講習会（13時30分〜15時30分）。",
+   "related_product_tags": []
+  },
+  {
+   "title": "【桜花亭】盆栽作り（足立区・花畑公園）",
+   "slug": "adachi-oukatei-bonsai-zukuri-2027",
+   "start_date": "2027-02-14",
+   "end_date": "2027-02-14",
+   "prefecture": "東京都",
+   "venue_name": "桜花亭（花畑公園内）",
+   "address": "東京都足立区花畑四丁目40番1号",
+   "lat": 35.797,
+   "lng": 139.81,
+   "types": [
+    "workshop"
+   ],
+   "price_type": "paid",
+   "price_note": "3,800円（各回15人・先着順、1月15日9時から2月4日まで電話かFAXで申込）",
+   "organizer_name": "一般財団法人公園財団（花畑公園・桜花亭）",
+   "official_url": "https://www.city.adachi.tokyo.jp/k-iji/event/oukatei_bonsai.html",
+   "description": "育てやすい御殿場桜で、早春を彩る盆栽をつくって持ち帰る体験（10時〜12時／13時30分〜15時30分）。",
+   "related_product_tags": []
+  },
+  {
+   "prefecture": "埼玉県",
+   "venue_name": "さいたま市大宮盆栽美術館 2階講座室",
+   "address": "埼玉県さいたま市北区土呂町2-24-3",
+   "lat": 35.928982,
+   "lng": 139.633408,
+   "types": [
+    "lecture"
+   ],
+   "price_type": "free",
+   "price_note": "参加費無料（先着順・約30席）",
+   "organizer_name": "さいたま市大宮盆栽美術館",
+   "official_url": "https://www.bonsai-art-museum.jp/ja/event/event-10759/",
+   "title": "盆栽実技（2月・植え替え 雑木盆栽）",
+   "slug": "omiya-bonsai-museum-jitsugi-feb-2027",
+   "start_date": "2027-02-27",
+   "end_date": "2027-02-27",
+   "description": "大宮盆栽村の盆栽職人が、雑木盆栽の植え替えを実演・解説する講座（13時30分〜14時30分）。",
+   "related_product_tags": []
+  },
+  {
+   "prefecture": "埼玉県",
+   "venue_name": "さいたま市大宮盆栽美術館 2階講座室",
+   "address": "埼玉県さいたま市北区土呂町2-24-3",
+   "lat": 35.928982,
+   "lng": 139.633408,
+   "types": [
+    "lecture"
+   ],
+   "price_type": "free",
+   "price_note": "参加費無料（先着順・約30席）",
+   "organizer_name": "さいたま市大宮盆栽美術館",
+   "official_url": "https://www.bonsai-art-museum.jp/ja/event/event-10759/",
+   "title": "盆栽実技（3月・植え替え 松柏盆栽）",
+   "slug": "omiya-bonsai-museum-jitsugi-mar-2027",
+   "start_date": "2027-03-27",
+   "end_date": "2027-03-27",
+   "description": "大宮盆栽村の盆栽職人が、松柏盆栽の植え替えを実演・解説する講座（13時30分〜14時30分）。",
+   "related_product_tags": []
+  },
+  {
+   "title": "GREEN×EXPO 2027 日本盆栽・水石展（春）",
+   "slug": "green-expo-2027-bonsai-suiseki-ten-spring",
+   "start_date": "2027-04-17",
+   "end_date": "2027-04-25",
+   "prefecture": "神奈川県",
+   "venue_name": "GREEN×EXPO 2027 会場 屋内出展施設A棟",
+   "address": "神奈川県横浜市旭区・瀬谷区（旧上瀬谷通信施設）",
+   "lat": 35.49,
+   "lng": 139.5,
+   "types": [
+    "exhibition"
+   ],
+   "price_type": "paid",
+   "price_note": "博覧会の入場券が必要",
+   "organizer_name": "2027年国際園芸博覧会協会",
+   "official_url": "https://expo2027yokohama.or.jp/assets/docs/learn-enjoy/flowergreen-okunai_all_261009.pdf",
+   "description": "横浜で開かれる国際園芸博覧会の屋内出展施設で、9日間開かれる盆栽・水石の展示。9月24〜26日にも開かれる。",
    "related_product_tags": []
   }
  ],
@@ -5420,12 +5620,11 @@
    ]
   },
   "hiroshima-bot-shinshun-shohin-bonsai-ten-2027": {
-   "dateStatus": "tentative",
-   "usualPeriod": "例年1月上旬の3日間（2026年は1月4日〜6日）",
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
    "priceKnown": false,
    "sources": [
-    "http://www.hiroshima-bot.jp/shokubutsu/wp-content/uploads/2025/12/20251217_sinsyunsyouhinbonsaiten.pdf",
-    "https://epo-cg.jp/blog/2601hiroshima-bot/"
+    "http://www.hiroshima-bot.jp/info/%e6%96%b0%e6%98%a5%e5%b0%8f%e5%93%81%e7%9b%86%e6%a0%bd%e5%b1%95%ef%bc%882026%e5%b9%b412%e6%9c%8823%e6%97%a5%ef%bc%89/"
    ]
   },
   "nanrakuen-aki-no-bonsai-ten-2026": {
@@ -5452,6 +5651,86 @@
    "priceKnown": true,
    "sources": [
     "https://botanical-garden.city.fukuoka.lg.jp/events/detail/1775"
+   ]
+  },
+  "sakai-shinshun-shohin-satsuki-ten-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://s-ryokka.jp/event/12918/"
+   ]
+  },
+  "takamatsu-bonsai-week-yoseue-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://takamatsu-bonsai.com/notice/entry-100.html"
+   ]
+  },
+  "takamatsu-bonsai-week-tsugiki-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://takamatsu-bonsai.com/notice/entry-100.html"
+   ]
+  },
+  "takamatsu-bonsai-week-uekae-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://takamatsu-bonsai.com/notice/entry-100.html"
+   ]
+  },
+  "amagasaki-satsuki-bonsai-koshukai-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://www.city.amagasaki.hyogo.jp/manabu/flower/1020530/1024116.html"
+   ]
+  },
+  "amagasaki-shohin-bonsai-koshukai-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://www.city.amagasaki.hyogo.jp/manabu/flower/1020530/1024116.html"
+   ]
+  },
+  "adachi-oukatei-bonsai-zukuri-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://www.city.adachi.tokyo.jp/k-iji/event/oukatei_bonsai.html"
+   ]
+  },
+  "omiya-bonsai-museum-jitsugi-feb-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://www.bonsai-art-museum.jp/ja/event/event-10759/"
+   ]
+  },
+  "omiya-bonsai-museum-jitsugi-mar-2027": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": true,
+   "sources": [
+    "https://www.bonsai-art-museum.jp/ja/event/event-10759/"
+   ]
+  },
+  "green-expo-2027-bonsai-suiseki-ten-spring": {
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
+   "priceKnown": false,
+   "sources": [
+    "https://expo2027yokohama.or.jp/assets/docs/learn-enjoy/flowergreen-okunai_all_261009.pdf"
    ]
   }
  }
