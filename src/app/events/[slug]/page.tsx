@@ -63,6 +63,15 @@ export async function generateStaticParams() {
   return Array.from(new Set(slugs)).map(slug => ({ slug }))
 }
 
+// 大きな展示会の略称（検索でよく使われる呼び方）
+const EVENT_ALIASES: [string, string][] = [
+  ['国風盆栽展', '国風展'],
+  ['日本盆栽大観展', '大観展'],
+  ['日本盆栽作風展', '作風展'],
+  ['全日本小品盆栽協会', '小品展'],
+  ['日本水石名品展', '水石展'],
+]
+
 export async function generateMetadata({ params }: EventDetailPageProps): Promise<Metadata> {
   const data = await getEventDetail(params.slug)
 
@@ -84,7 +93,16 @@ export async function generateMetadata({ params }: EventDetailPageProps): Promis
     : null
 
   const dateRange = isTentativeEvent(event) ? eventPeriodText(event, true) : endDate ? `${startDate} - ${endDate}` : startDate
-  const title = `${event.title} | ${dateRange} | ${event.prefecture}`
+  // 検索では「国風展 2027」「雅風展 2027」のように、略称と年で探されることが多い（2026年12月の検索の記録）。
+  // 名前に年がなければ開催の年を足し、大きな展示会は略称も添える。日付は年を省いて短くし、会場名が短ければ会場、長ければ都道府県を出す
+  const year = event.start_date.slice(0, 4)
+  const md = (iso: string) => `${Number(iso.slice(5, 7))}月${Number(iso.slice(8, 10))}日`
+  const shortRange = isTentativeEvent(event) ? eventPeriodText(event, true) : event.start_date !== event.end_date ? `${md(event.start_date)}〜${md(event.end_date)}` : md(event.start_date)
+  const alias = EVENT_ALIASES.find(([full, short]) => event.title.includes(full) && !event.title.includes(short))?.[1]
+  const place = event.venue_name && event.venue_name.length <= 12 ? event.venue_name : event.prefecture
+  // 名前の終わりに（会場名）などの括弧があれば、年はその前に入れる（例：小品さつき盆栽展 2027（堺市都市緑化センター））
+  const named = /20\d\d/.test(event.title) ? event.title : /（[^（）]*）$/.test(event.title) ? event.title.replace(/（[^（）]*）$/, m => ` ${year}${m}`) : `${event.title} ${year}`
+  const title = `${named}${alias ? `（${alias}）` : ''}｜${shortRange}・${place}`
   const description = `${event.title}が${dateRange}に${event.prefecture}${event.venue_name ? `の${event.venue_name}` : ''}で開催。${event.description || '詳細はこちらをご確認ください。'}`
 
   return {

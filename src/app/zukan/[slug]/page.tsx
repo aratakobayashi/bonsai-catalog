@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { jsonLd } from '@/lib/json-ld'
 import { AmazonSearchLink } from '@/components/catalog/AmazonSearchLink'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -155,6 +156,43 @@ export default async function ZukanEntryPage({ params }: ZukanPageProps) {
             </ul>
           </section>
         </div>
+
+        {/* くわしい説明とよくある質問（検索でよく調べられる項目だけ） */}
+        {entry.guide && entry.guide.length > 0 && (
+          <div className="mt-12 max-w-[760px] lg:mt-16">
+            {entry.guide.map(sec => (
+              <section key={sec.heading} className="mt-8 first:mt-0">
+                <h2 className="border-b border-ink pb-2 font-mincho text-[19px] font-bold tracking-[0.06em] text-ink lg:text-[22px]">{sec.heading}</h2>
+                {sec.body.map(text => (
+                  <p key={text} className="mt-3 text-[14.5px] leading-[1.95] text-ink">{text}</p>
+                ))}
+              </section>
+            ))}
+          </div>
+        )}
+        {entry.faq && entry.faq.length > 0 && (
+          <section aria-labelledby="zukan-faq" className="mt-12 max-w-[760px] lg:mt-16">
+            <h2 id="zukan-faq" className="border-b border-ink pb-2 font-mincho text-[19px] font-bold tracking-[0.06em] text-ink lg:text-[22px]">よくある質問</h2>
+            <dl className="divide-y divide-line">
+              {entry.faq.map(item => (
+                <div key={item.q} className="py-4">
+                  <dt className="text-[14.5px] font-bold text-ink">{item.q}</dt>
+                  <dd className="mt-1.5 text-[14px] leading-[1.9] text-ink-soft">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: jsonLd({
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: entry.faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+                }),
+              }}
+            />
+          </section>
+        )}
 
         {/* 名前の付いた商品 */}
         <section aria-labelledby="zukan-products" className="pt-12 lg:pt-20">
