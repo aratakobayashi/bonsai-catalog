@@ -5,10 +5,13 @@ import { useEffect, useState } from 'react'
 import { AFFILIATE_LINK_REL } from '@/lib/affiliate'
 import { RAKUTEN_SALE_INFO, saleDateLabel, saleStatus, saleUrl } from '@/lib/rakuten-sales'
 
-// 楽天のセールの開催中と、始まる2日前から出す細い帯。日付は見ている人の時計で判断する（作り直しの日に左右されない）
-// セールがない時期は何も出さない
-export function RakutenSaleBar() {
-  const [status, setStatus] = useState<ReturnType<typeof saleStatus>>(null)
+type SaleStatus = ReturnType<typeof saleStatus>
+
+// 楽天のセールの開催中と、始まる2日前から出す細い帯。セールがない時期は何も出さない
+// 最初の表示は、サイトを作った時点（毎日作り直す）の状態を HTML に入れておき、読み込んだあとのずれ（CLS）を出さない。
+// 読み込んだあとに見ている人の時計で確かめ直し、作った日から状態が変わっていたときだけ切り替える
+export function RakutenSaleBar({ initial }: { initial: SaleStatus }) {
+  const [status, setStatus] = useState<SaleStatus>(initial)
   useEffect(() => { setStatus(saleStatus()) }, [])
   if (!status) return null
   const info = RAKUTEN_SALE_INFO[status.sale.kind]

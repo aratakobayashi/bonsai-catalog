@@ -33,7 +33,7 @@ const KURUME = { ...STAY_AREAS.kurume, note: '会場は久留米市の百年公�
 const STAYS: Record<string, EventStay> = {
   'kokufu-bonsai-ten': { ...STAY_AREAS.ueno, note: '会場の東京都美術館は上野公園の中にあります。上野駅の周辺に宿が集まっています。' },
   'zenkoku-shohin-bonsai-meihin-ten': UENO_GREEN_CLUB,
-  'nihon-suiseki-meihin-ten': UENO_GREEN_CLUB,
+  'nihon-suiseki-meihin-ten': { ...STAY_AREAS.ueno, note: '会場の東京都美術館は上野公園の中にあります。上野駅の周辺に宿が集まっています。' },
   'risshun-bonsai-oichi-ueno': UENO_GREEN_CLUB,
   'nagahama-bonbai-ten': { ...STAY_AREAS.nagahama, note: '会場の慶雲館は長浜駅のすぐ近くです。長浜駅・米原駅の周辺のほか、湖北の温泉宿もあります。' },
   'meifu-bonsai-ten': { ...STAY_AREAS.chikusa, note: '会場の吹上ホールは名古屋市千種区にあります。千種・金山のあたりのほか、名古屋駅や栄の周辺にも宿が多くあります。' },
