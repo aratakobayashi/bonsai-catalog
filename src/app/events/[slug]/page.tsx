@@ -1,7 +1,7 @@
 import { jsonLd } from '@/lib/json-ld'
 import { Metadata } from 'next'
 import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
-import { EVENT_AMAZON_PICKS, seasonalInlinePicks } from '@/lib/amazon-picks'
+import { EVENT_AMAZON_PICKS, EVENT_TOOL_PICKS, seasonalInlinePicks } from '@/lib/amazon-picks'
 import { CONTAINER } from '@/components/ui/design'
 import { BridgeStrip, GardenShopBridge, seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { getCatalogProducts } from '@/lib/catalog-data'
@@ -213,6 +213,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         afterInfo={
           <>
             <EventGuide urlSlug={eventUrlSlug(event.slug)} className="mt-10" />
+            <AmazonInline set={EVENT_TOOL_PICKS} title="飾り台・鉢と、始める道具" place="event_tool_inline" className="!mb-0 !mt-10" />
             <EventStayLink urlSlug={eventUrlSlug(event.slug)} title={event.title} className="mt-10" />
             <EventEnthusiastPicks className="mt-10" />
             <ExperienceBookingLinks items={experiencesFor({ prefecture: event.prefecture, limit: 3 })} place="event_booking" title={`${event.prefecture}で予約できる盆栽体験`} className="mt-10" />
@@ -230,6 +231,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       />
       <div className={`${CONTAINER} pb-14 lg:pb-20`}>
         <AmazonPicks set={EVENT_AMAZON_PICKS} place="event_amazon" />
+        <AmazonPicks set={EVENT_TOOL_PICKS} place="event_tool_amazon" className="mt-12 lg:mt-16" />
       </div>
     </>
   )

@@ -323,6 +323,14 @@ export const EVENT_AMAZON_PICKS: AmazonPickSet = {
   picks: [BONSAI_PICKS.goyomatsu, BONSAI_PICKS.shimpaku, BONSAI_PICKS.mini, BONSAI_PICKS.gift],
 }
 
+// 盆栽展のページ：展示を見て「自分でも」と思った人に、飾り台・鉢と、手入れ・樹形づくりの道具を
+// （Amazon の成約を増やして Creators API の条件を満たすため、盆栽そのものの案内に加えて道具の枠を足した。2026年12月）
+export const EVENT_TOOL_PICKS: AmazonPickSet = {
+  heading: '盆栽展を見て、自分でも始めるなら（Amazon）',
+  note: DELIVERY_NOTE,
+  picks: [P.stand, P.toolSet, P.pot, P.scissors, P.wire, P.wireCutter],
+}
+
 // 一覧系のページ
 export const SHOJO_INDEX_AMAZON_PICKS: AmazonPickSet = { heading: 'よく使う手当ての用品（Amazon）', note: DELIVERY_NOTE, picks: [P.insecticide, P.fungicide, P.soil, P.joro] }
 export const ZUKAN_AMAZON_PICKS: AmazonPickSet = { heading: '樹形づくりに使う道具（Amazon）', note: DELIVERY_NOTE, picks: [P.wire, P.wireCutter, P.scissors, P.toolSet] }
