@@ -20,6 +20,7 @@ export const STAY_AREAS = {
   kyobashi: { area: '京橋・淀屋橋・本町', url: 'https://travel.rakuten.co.jp/yado/osaka/C.html' },
   omiya: { area: '大宮・浦和', url: 'https://travel.rakuten.co.jp/yado/saitama/saitama.html' },
   utsunomiya: { area: '宇都宮', url: 'https://travel.rakuten.co.jp/yado/tochigi/utsunomiya.html' },
+  nara: { area: '奈良・大和高原', url: 'https://travel.rakuten.co.jp/yado/nara/nara.html' },
   kurume: { area: '久留米・原鶴温泉', url: 'https://travel.rakuten.co.jp/yado/fukuoka/kurume.html' },
   takamatsu: { area: '高松・さぬき', url: 'https://travel.rakuten.co.jp/yado/kagawa/takamatsu.html' },
 } as const
@@ -67,5 +68,9 @@ export const ARTICLE_STAYS: Record<string, { label: string; area: string; url: s
     { label: '上野の盆栽展', ...STAY_AREAS.ueno },
     { label: '京都の盆栽展（みやこめっせ）', ...STAY_AREAS.higashiyama },
     { label: '長浜盆梅展', ...STAY_AREAS.nagahama },
+  ],
+  'bonbai-ten-guide': [
+    { label: '長浜盆梅展', ...STAY_AREAS.nagahama },
+    { label: '大和郡山・菅原天満宮の盆梅展', ...STAY_AREAS.nara },
   ],
 }

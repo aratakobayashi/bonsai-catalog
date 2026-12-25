@@ -1,5 +1,5 @@
 {
- "verifiedAt": "2026-11-06",
+ "verifiedAt": "2026-12-25",
  "deleteIds": [
   "29b660bd-c83e-4e10-8ea3-efbfbd85633f",
   "40776332-27f1-44ef-b6d7-3c0b899c823f",
@@ -2450,7 +2450,7 @@
     "exhibition"
    ],
    "price_type": "paid",
-   "price_note": "大人1,000円・小中学生500円",
+   "price_note": "大人1,000円・小中学生500円（20名以上の団体は大人800円・小中学生400円）",
    "organizer_name": "公益社団法人長浜観光協会",
    "official_url": "https://kitabiwako.jp/ja/event/event_51298",
    "description": "1952年に始まった日本最大級の盆梅展。明治期建築の慶雲館座敷に、所蔵約300鉢から入れ替えながら約90鉢の梅盆栽を展示する。",
@@ -2499,8 +2499,8 @@
   {
    "title": "盆梅展（菅原天満宮）",
    "slug": "sugawara-tenmangu-bonbai-ten-2027",
-   "start_date": "2027-02-01",
-   "end_date": "2027-03-01",
+   "start_date": "2027-02-07",
+   "end_date": "2027-03-07",
    "prefecture": "奈良県",
    "venue_name": "菅原天満宮",
    "address": "奈良県奈良市菅原東1-15-1",
@@ -2520,7 +2520,7 @@
    "title": "道明寺天満宮 盆梅展",
    "slug": "domyoji-tenmangu-bonbai-ten-2027",
    "start_date": "2027-01-25",
-   "end_date": "2027-03-01",
+   "end_date": "2027-02-28",
    "prefecture": "大阪府",
    "venue_name": "道明寺天満宮",
    "address": "大阪府藤井寺市道明寺1丁目16-40",
@@ -2533,7 +2533,7 @@
    "price_type": "free",
    "price_note": "盆梅展は観覧無料（梅園は有料）",
    "organizer_name": "藤井寺市梅の会（展示）",
-   "official_url": "https://www.walkerplus.com/event/ar0727e577181/",
+   "official_url": "https://www.domyojitenmangu.com/ume.html",
    "description": "藤井寺市梅の会が育てた約80鉢の盆梅を展示し、即売も行う。梅まつりに合わせた恒例行事。",
    "related_product_tags": []
   },
@@ -4840,6 +4840,7 @@
    "usualPeriod": null,
    "priceKnown": true,
    "sources": [
+    "https://bonbai.jp/fee-time/",
     "https://kitabiwako.jp/ja/event/event_51298",
     "https://bonbai.jp/",
     "https://kitabiwako.jp/wp_sys/wp-content/uploads/2026/09/4fd8c420954316d1a2ae8e7c6cb0db6a-2.pdf"
@@ -4863,18 +4864,19 @@
    ]
   },
   "sugawara-tenmangu-bonbai-ten-2027": {
-   "dateStatus": "tentative",
-   "usualPeriod": "毎年2月上旬〜3月上旬（2026年は2月1日〜3月1日）",
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
    "priceKnown": false,
    "sources": [
     "https://narashikanko.or.jp/event/detail_10172.html"
    ]
   },
   "domyoji-tenmangu-bonbai-ten-2027": {
-   "dateStatus": "tentative",
-   "usualPeriod": "例年1月25日〜3月初旬（2026年は1月25日〜3月1日）",
+   "dateStatus": "confirmed",
+   "usualPeriod": null,
    "priceKnown": true,
    "sources": [
+    "https://www.domyojitenmangu.com/ume.html",
     "https://www.walkerplus.com/event/ar0727e577181/",
     "https://tabi-mag.jp/domyojitenmangu-ume/"
    ]
