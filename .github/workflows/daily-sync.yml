@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: '実行する作業（sync：楽天の同期と作り直し／rebuild：作り直しだけ／gardens・events：データの反映と作り直し／furusato：ふるさと納税の返礼品の更新と作り直し）'
+        description: '実行する作業（sync：楽天の同期と作り直し／rebuild：作り直しだけ／gardens・events：データの反映と作り直し／furusato：ふるさと納税の返礼品の更新と作り直し／amazon：Amazon の商品の同期と作り直し／amazon-dry：Amazon の商品を保存せずに確かめるだけ）'
         required: true
         default: sync
         type: choice
-        options: [sync, rebuild, gardens, events, furusato]
+        options: [sync, rebuild, gardens, events, furusato, amazon, amazon-dry]
 
 concurrency:
   group: daily-sync
@@ -49,6 +49,16 @@ jobs:
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+      # Amazon の商品（Creators API）。対象外（過去30日の売上が10件未満）のときは何もせずに進む。サイトに出すかは AMAZON_ENABLED で切り替える
+      - name: Amazon の商品を同期する
+        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.task == 'amazon' || inputs.task == 'amazon-dry') }}
+        run: npx tsx scripts/daily/sync-amazon.ts ${{ inputs.task == 'amazon-dry' && '--dry-run' || '' }}
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          AMAZON_CREATORS_CREDENTIAL_ID: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_ID }}
+          AMAZON_CREATORS_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_SECRET }}
+          AMAZON_CREATORS_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_VERSION }}
       # ふるさと納税の盆栽の返礼品（/furusato）を取り直し、変わっていれば作り直しの前に書き戻す（「[skip ci]」で、書き戻しだけでは作り直さない）
       - name: ふるさと納税の返礼品を更新する
         if: ${{ github.event_name == 'schedule' || inputs.task == 'sync' || inputs.task == 'furusato' }}
@@ -74,6 +84,7 @@ jobs:
       # サイトが読むデータベースの表をファイル（src/data/db）に書き出して書き戻す。作り直しはこの写しを読み、データベースには読みに行かない
       # （作り直しのたびに読むと Supabase の無料枠の通信量を使い切るため。src/lib/supabase-snapshot.ts）。「[skip ci]」で、書き戻しだけでは作り直さない
       - name: データベースの写しを書き出す
+        if: ${{ inputs.task != 'amazon-dry' }}
         run: |
           node scripts/daily/export-db.mjs
           if [ -z "$(git status --porcelain src/data/db)" ]; then echo "写しに変更なし"; exit 0; fi
@@ -87,6 +98,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       - name: サイトを作り直す（Cloudflare Pages のデプロイフック）
+        if: ${{ inputs.task != 'amazon-dry' }}
         id: hook
         run: |
           if [ -z "$HOOK" ]; then echo "CF_PAGES_DEPLOY_HOOK が未登録のため、作り直しを省きます"; exit 0; fi
