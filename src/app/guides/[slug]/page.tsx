@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { ArticleStayLinks } from '@/components/article/ArticleStayLinks'
+import { FurusatoPicks } from '@/components/furusato/FurusatoPicks'
 import { byBuyLikely, seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { LOCAL_ARTICLES } from '@/lib/local-articles'
 import { priceStats } from '@/components/catalog/CategoryPriceGuide'
@@ -106,6 +107,15 @@ function cardImage(slug: string, dbImage?: string | null): string | undefined {
 // ビルド時に、すべての記事のページを作り置きする
 // 贈り物向けの特集（記事の最後に「予算から選ぶ」を出す）
 const GIFT_SELECTIONS = new Set(['bonsai-gift', 'celebration-bonsai', 'choju-bonsai', 'kaiten-bonsai', 'oseibo-bonsai', 'christmas-bonsai', 'new-year-bonsai'])
+
+
+// ふるさと納税の返礼品を出す記事（記事の slug → 返礼品の種類）。検索からよく読まれていて、返礼品と相性のよい記事だけ
+const ARTICLE_FURUSATO: Record<string, string> = {
+  'article-25': 'kokedama',
+  'bonsai-winter-care-failure-prevention': 'bonsai',
+  'kanreki-gift-bonsai': 'bonsai',
+  'opening-gift-bonsai': 'bonsai',
+}
 
 export const dynamicParams = false
 
@@ -434,6 +444,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
 
             <ArticleStayLinks slug={article.slug} className="mt-12" />
+
+            {/* ふるさと納税の返礼品（よく読まれている室内・冬越し・贈り物の記事だけ） */}
+            {ARTICLE_FURUSATO[article.slug] && <FurusatoPicks pickKey={ARTICLE_FURUSATO[article.slug]} place="article" className="mt-12" />}
 
             {/* 贈り物の記事：予算から選ぶ */}
             {giftSelection && <ArticleBudgetPicks bands={budgetPicks} more={{ href: `/selection/${giftSelection.slug}`, label: `「${giftSelection.shortTitle}」の特集を見る` }} />}

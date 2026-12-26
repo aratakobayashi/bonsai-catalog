@@ -8,6 +8,8 @@ import { FurusatoDeadline } from '@/components/furusato/FurusatoDeadline'
 
 const PICKS: Record<string, { kinds: FurusatoKind[]; re?: RegExp; label: string; slug: string }> = {
   kokedama: { kinds: ['kokedama'], label: '苔玉', slug: 'kokedama' },
+  // 盆栽展のページや贈り物の記事など、樹種を決めずに出すとき
+  bonsai: { kinds: ['tree'], label: '盆栽', slug: 'bonsai' },
   sakura: { kinds: ['tree'], re: /桜|さくら/, label: '桜の盆栽', slug: 'bonsai' },
   goyomatsu: { kinds: ['tree'], re: /松/, label: '松の盆栽', slug: 'bonsai' },
   kuromatsu: { kinds: ['tree'], re: /松/, label: '松の盆栽', slug: 'bonsai' },
