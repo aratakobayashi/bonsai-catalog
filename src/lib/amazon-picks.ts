@@ -235,6 +235,9 @@ const MONTH_PICKS: Record<number, AmazonPick[]> = {
 
 // トップに出す月の案内。11〜12月は、手入れの用品に加えて贈り物（道具セット・キット）を前に出す（年末の買い物の時期のため）
 const HOME_MONTH_PICKS: Record<number, AmazonPick[]> = {
+  // 1〜2月：梅の盆栽が出回る時期と、2月末からの植え替えの準備（用土・鉢）
+  1: [{ label: '梅の盆栽', keyword: '梅 盆栽' }, P.soil, P.frost, P.toolSet],
+  2: [{ label: '梅の盆栽', keyword: '梅 盆栽' }, P.soil, P.pot, P.net],
   11: [{ label: 'お歳暮向けの盆栽ギフト', keyword: '盆栽 お歳暮 ギフト' }, P.toolSet, P.kokedamaKit, P.frost],
   12: [{ label: 'クリスマス向けのミニ盆栽', keyword: 'ミニ盆栽 クリスマス プレゼント' }, { label: '正月飾りの盆栽・寄せ植え', keyword: '正月 盆栽 寄せ植え' }, P.toolSet, P.stand],
 }
