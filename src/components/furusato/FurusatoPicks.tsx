@@ -34,7 +34,13 @@ export function FurusatoPicks({ pickKey, place, className = '' }: { pickKey: str
   const list = picksOf(pickKey)
   if (!p || list.length < 2) return null
   const kindPage = FURUSATO_KIND_PAGES.find(k => k.slug === p.slug)
-  const shown = [...list].sort((a, b) => b.reviewCount - a.reviewCount || a.price - b.price).slice(0, 4)
+  // 同じ返礼品の色違い（〈赤鉢〉〈白鉢〉など）は1つにまとめ、ちがう返礼品が並ぶようにする
+  const baseName = (name: string) => name.replace(/[〈<（(【\[][^〉>）)】\]]*[〉>）)】\]]/g, '').replace(/\s+/g, '')
+  const seen = new Set<string>()
+  const shown = [...list]
+    .sort((a, b) => b.reviewCount - a.reviewCount || a.price - b.price)
+    .filter(i => { const k = baseName(i.name); if (seen.has(k)) return false; seen.add(k); return true })
+    .slice(0, 4)
   return (
     <section aria-labelledby={`furusato-picks-${pickKey}`} className={className}>
       <p className="text-[11px] text-ink-muted"><span className="mr-1.5 text-ink-soft">PR</span>楽天ふるさと納税の返礼品へのリンクを含みます</p>
