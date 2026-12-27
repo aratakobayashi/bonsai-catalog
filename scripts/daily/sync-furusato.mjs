@@ -43,9 +43,19 @@ async function main() {
     for (let page = 1; page <= pages; page++) {
       const q = new URLSearchParams({ applicationId, accessKey, format: 'json', formatVersion: '2', keyword, hits: '30', page: String(page), availability: '1', sort: '-reviewCount' })
       if (affiliateId) q.set('affiliateId', affiliateId)
-      const res = await fetch(`${API}?${q}`, { headers: { Referer: `${SITE}/`, Origin: SITE } })
-      const body = await res.json().catch(() => ({}))
-      if (!res.ok || body.errors || body.error) { console.log(redact(`${keyword} p${page}: ${res.status}`)); break }
+      // 楽天の回数制限（429）は、少し待って3回まで取り直す
+      let res, body
+      for (let attempt = 0; attempt < 4; attempt++) {
+        if (attempt > 0) await sleep(5000 * attempt)
+        res = await fetch(`${API}?${q}`, { headers: { Referer: `${SITE}/`, Origin: SITE } })
+        body = await res.json().catch(() => ({}))
+        if (res.status !== 429) break
+      }
+      // 取り直しても取れなかったときは、一部だけのデータで上書きしないよう、前のデータを残して終わる
+      if (!res.ok || body.errors || body.error) {
+        console.log(redact(`${keyword} p${page}: ${res.status}。取得に失敗したため、前のデータを残します`))
+        return
+      }
       for (const it of body.Items || []) {
         const shop = it.itemCode.split(':')[0]
         const kind = isFurusato(shop) ? kindOf(it.itemName) : null
