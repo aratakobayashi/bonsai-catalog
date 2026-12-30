@@ -9,8 +9,7 @@ export interface SpeciesGuide {
 
 export const SPECIES_GUIDES: Record<string, SpeciesGuide[]> = {
   shimpaku: [
-    { slug: 'article-20', label: '真柏の盆栽の育て方' },
-    { slug: 'article-44', label: '糸魚川真柏とは（ほかの真柏との違い）' },
+    { slug: 'article-44', label: '真柏の盆栽とは（糸魚川真柏との違い・育て方）' },
   ],
   goyomatsu: [
     { slug: 'article-6', label: '五葉松の盆栽の育て方' },

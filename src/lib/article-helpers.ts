@@ -124,8 +124,8 @@ export const articleDatabase: ArticleLink[] = [
     tags: ['土', '配合', '樹種別']
   },
   {
-    slug: 'article-20',
-    title: '真柏の盆栽の育て方｜曲げ・剪定・年間管理のコツ【初心者～中級者向け】',
+    slug: 'article-44',
+    title: '真柏の盆栽とは｜糸魚川真柏との違い・値段の目安と育て方',
     category: 'お手入れ・管理',
     tags: ['真柏', '剪定', '曲げ', '管理']
   },

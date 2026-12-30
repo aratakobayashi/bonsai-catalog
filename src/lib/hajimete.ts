@@ -30,7 +30,7 @@ export const KINDS: KindTips[] = [
     place: '日当たりと風通しのよい屋外の棚の上。よく日に当てるほど葉が締まります。五葉松は夏の午後だけ日陰にします。',
     water: '表面がしっかり乾いてから、鉢底から流れるまで与えます。いつも湿った状態を嫌います。冬も葉から水が出ていくので、乾き具合は毎日見ます。',
     care: '葉が硬く、しおれが目に見えにくい樹です。葉の色がくすむ、新芽の先が垂れるといった小さな変化に気をつけます。',
-    articles: ['article-42', 'article-20', 'article-6'],
+    articles: ['article-42', 'article-44', 'article-6'],
     soroeruGroup: 'shohaku',
   },
   {

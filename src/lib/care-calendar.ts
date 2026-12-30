@@ -55,7 +55,7 @@ export interface CareGroup {
 }
 
 export const CARE_GROUPS: CareGroup[] = [
-  { key: 'shohaku', label: '松柏類', examples: '黒松・五葉松・赤松・真柏・杜松など', icon: 'level', productsHref: '/products?type=tree&species=cat-shohaku', guides: ['article-10', 'article-6', 'article-20'] },
+  { key: 'shohaku', label: '松柏類', examples: '黒松・五葉松・赤松・真柏・杜松など', icon: 'level', productsHref: '/products?type=tree&species=cat-shohaku', guides: ['article-10', 'article-6', 'article-44'] },
   { key: 'zouki', label: '雑木類', examples: 'もみじ・欅・ニレケヤキ・イチョウなど', icon: 'outdoor', productsHref: '/products?type=tree&species=cat-zouki', guides: ['article-1', 'keyaki-guide', 'article-48'] },
   { key: 'hana', label: '花もの', examples: '梅・長寿梅・桜・藤・椿・サルスベリなど', icon: 'season', productsHref: '/products?type=tree&species=cat-hana', guides: ['article-13', 'article-39', 'camellia-guide'] },
   { key: 'mi', label: '実もの', examples: '姫りんご・南天・ウメモドキなど', icon: 'fruit', productsHref: '/products?type=tree&species=cat-mi', guides: ['article-2', 'nanten-guide', 'umemodoki-bonsai-guide'] },
@@ -104,7 +104,7 @@ export const SPECIES_GUIDES: Record<string, string> = {
   goyomatsu: 'article-6',
   kuromatsu: 'article-10',
   akamatsu: 'red-pine-guide',
-  shimpaku: 'article-20',
+  shimpaku: 'article-44',
   toshou: 'tosho-juniper-guide',
   chojubai: 'article-3',
   ume: 'article-13',

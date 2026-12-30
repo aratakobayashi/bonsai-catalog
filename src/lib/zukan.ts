@@ -89,7 +89,7 @@ export const ZUKAN_ENTRIES: ZukanEntry[] = [
       '幹や枝の曲がりは針金かけで付けることが多く、樹種ごとに向いた時期があります（真柏は10〜11月と2〜3月）。',
       '太ってきた幹に針金が食い込むと跡が残ります。かけたままにせず、ときどき様子を見て外します。',
     ],
-    articles: ['article-7', 'article-20', 'bonsai-english-terminology-guide'],
+    articles: ['article-7', 'article-44', 'bonsai-english-terminology-guide'],
     terms: ['模様木', '曲付', '曲幹', '曲がり', '曲山'],
     query: '模様木',
     guide: [
@@ -460,7 +460,7 @@ export const ZUKAN_ENTRIES: ZukanEntry[] = [
       '針金かけは10〜11月と2〜3月が向いています。',
       '長寿梅やボケなどと近くに置くと赤星病が出ることがあるので、離して置きます。',
     ],
-    articles: ['article-44', 'article-20', 'bonsai-pest-control-natural-methods'],
+    articles: ['article-44', 'bonsai-pest-control-natural-methods'],
     terms: ['糸魚川'],
     query: '糸魚川',
   },

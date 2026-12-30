@@ -2,3 +2,7 @@
 /shop /products 301
 /shop/:slug /products/category/:slug 301
 /search /products 301
+# 別の記事にまとめた記事（src/lib/retired-articles.ts）
+/guides/article-20 /guides/article-44 301
+/guides/article-20/ /guides/article-44 301
+/guides/article-20.html /guides/article-44 301

@@ -9,6 +9,8 @@
 //   order（複数列・nullsfirst/nullslast）、limit・offset、single・maybeSingle、count=exact、HEAD
 // 対応していない書き方は UnsupportedQuery を投げる（呼び出し側がデータベースに読みに行く）
 
+import { RETIRED_ARTICLES } from './retired-articles'
+
 type Row = Record<string, unknown>
 
 export class UnsupportedQuery extends Error {}
@@ -68,7 +70,9 @@ function loadTable(name: string): Row[] | null {
   if (!tables.has(name)) {
     const file = node().path.join(snapshotDir(), `${name}.json`)
     try {
-      tables.set(name, JSON.parse(node().fs.readFileSync(file, 'utf8')) as Row[])
+      const rows = JSON.parse(node().fs.readFileSync(file, 'utf8')) as Row[]
+      // 別の記事にまとめた記事は、写しから外す（src/lib/retired-articles.ts）
+      tables.set(name, name === 'articles' ? rows.filter(row => !(typeof row.slug === 'string' && row.slug in RETIRED_ARTICLES)) : rows)
     } catch {
       tables.set(name, null)
     }
