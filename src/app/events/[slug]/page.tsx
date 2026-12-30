@@ -1,7 +1,7 @@
 import { jsonLd } from '@/lib/json-ld'
 import { Metadata } from 'next'
 import { AmazonInline, AmazonPicks } from '@/components/catalog/AmazonPicks'
-import { EVENT_AMAZON_PICKS, EVENT_TOOL_PICKS, seasonalInlinePicks } from '@/lib/amazon-picks'
+import { EVENT_AMAZON_PICKS, EVENT_TOOL_PICKS, eventVisitPicks, seasonalInlinePicks } from '@/lib/amazon-picks'
 import { CONTAINER } from '@/components/ui/design'
 import { BridgeStrip, GardenShopBridge, seasonBridge } from '@/components/gardens/GardenShopBridge'
 import { getCatalogProducts } from '@/lib/catalog-data'
@@ -231,6 +231,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         ) : null}
         afterInfo={
           <>
+            {(event.types ?? []).includes('exhibition') && (() => { const visit = eventVisitPicks(event.title); return <AmazonInline set={visit} title={visit.heading} place="event_visit_amazon" className="!mb-0 !mt-8" /> })()}
             <EventGuide urlSlug={eventUrlSlug(event.slug)} className="mt-10" />
             <AmazonInline set={EVENT_TOOL_PICKS} title="飾り台・鉢と、始める道具" place="event_tool_inline" className="!mb-0 !mt-10" />
             <EventStayLink urlSlug={eventUrlSlug(event.slug)} title={event.title} className="mt-10" />

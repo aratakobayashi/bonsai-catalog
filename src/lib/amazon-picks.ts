@@ -72,6 +72,10 @@ export function amazonPicksForShojo(slug: string): AmazonPickSet | null {
 
 // 記事（/guides/[slug]）：話題がはっきりした記事だけ
 const ARTICLE_PICKS: Record<string, AmazonPick[]> = {
+  // 盆栽展・盆栽の旅の記事：見に行く人の持ち物と、見どころがわかる本（2026年12月、Creators API の条件を満たすため）
+  'bonbai-ten-guide': [{ label: '梅の盆栽', keyword: '梅 盆栽' }, { label: '展示を細部まで見る単眼鏡', keyword: '単眼鏡 美術館' }, { label: '梅の盆栽の育て方の本', keyword: '梅 盆栽 育て方 本' }, { label: '盆栽の見方がわかる本', keyword: '盆栽 鑑賞 本' }],
+  'bonsai-trip-guide': [{ label: '展示を細部まで見る単眼鏡', keyword: '単眼鏡 美術館' }, { label: '盆栽の見方がわかる本', keyword: '盆栽 鑑賞 本' }, { label: '近代盆栽（専門誌）', keyword: '近代盆栽' }, { label: '初心者向けのミニ盆栽', keyword: 'ミニ盆栽 初心者' }],
+  'world-bonsai-contest-participation-guide': [{ label: '近代盆栽（専門誌）', keyword: '近代盆栽' }, { label: '盆栽の作品集', keyword: '盆栽 作品集' }, { label: '展示を細部まで見る単眼鏡', keyword: '単眼鏡 美術館' }],
   'article-9': [P.scissors, P.tweezers, P.wire, P.wireCutter, P.tsuchiire, P.joro, P.toolSet],
   'article-11': [P.scissors, P.joro, P.soil, P.okigoe],
   'article-4': [P.scissors, P.tweezers, P.joro, P.soil],
@@ -332,6 +336,22 @@ export const EVENT_TOOL_PICKS: AmazonPickSet = {
   heading: '盆栽展を見て、自分でも始めるなら（Amazon）',
   note: DELIVERY_NOTE,
   picks: [P.stand, P.toolSet, P.pot, P.scissors, P.wire, P.wireCutter],
+}
+
+// 盆栽展のページの開催情報のすぐ下：見に行く人の持ち物と、見どころがわかる本（展示のある盆栽展だけ）
+// 盆梅展は、見に行った人が梅の盆栽を求めやすいので先頭に梅の盆栽を（2026年12月、Creators API の条件を満たすため）
+export function eventVisitPicks(title: string): AmazonPickSet {
+  const ume = /盆梅|梅/.test(title)
+  const base: AmazonPick[] = [
+    { label: '展示を細部まで見る単眼鏡', keyword: '単眼鏡 美術館' },
+    { label: '盆栽の見方がわかる本', keyword: '盆栽 鑑賞 本' },
+    { label: '近代盆栽（専門誌）', keyword: '近代盆栽' },
+  ]
+  return {
+    heading: ume ? '盆梅展を見に行くときに（Amazon）' : '盆栽展を見に行くときに（Amazon）',
+    note: DELIVERY_NOTE,
+    picks: ume ? [{ label: '梅の盆栽', keyword: '梅 盆栽' }, ...base].slice(0, 3) : base,
+  }
 }
 
 // 一覧系のページ
