@@ -27,7 +27,7 @@ export default function EnglishHome() {
         <ul className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
           {[
             { href: '/en/omiya-bonsai-village', tag: 'Saitama · 35 min from Tokyo', title: 'Omiya Bonsai Village', body: 'A quiet neighborhood of bonsai gardens, some over a century old, next to the Omiya Bonsai Art Museum. Garden entry is free.' },
-            { href: '/en#shunka-en', tag: 'Edogawa, Tokyo', title: 'Shunka-en BONSAI Museum', body: 'The garden of master Kunio Kobayashi, with remarkable old trees and bookable hands-on bonsai classes.' },
+            { href: '/en/bonsai-museums-tokyo', tag: 'Tokyo', title: 'Bonsai museums in Tokyo', body: 'Shunkaen in Edogawa, with remarkable old trees and hands-on experiences, and the bonsai garden in Showa Kinen Park.' },
             { href: '/en/exhibitions', tag: 'Kyoto · Tokyo', title: 'Bonsai exhibitions', body: 'Taikan-ten (Kyoto, November), Gafu-ten (Kyoto, January) and Kokufu-ten (Tokyo, February) show the finest bonsai in Japan.' },
           ].map(c => (
             <li key={c.title}>
@@ -46,12 +46,12 @@ export default function EnglishHome() {
         <EnSection id="shunka-en-title" title="Shunka-en BONSAI Museum (Tokyo)" lead="A private bonsai garden and museum in Edogawa, eastern Tokyo, run by bonsai master Kunio Kobayashi.">
           <EnFacts
             rows={[
-              { k: 'Admission', v: '¥2,000 (tax included), cash' },
+              { k: 'Admission', v: '¥2,000 (tax included), cash only. Free for children up to junior high school age with a parent or guardian.' },
               { k: 'Hours', v: '10:00–17:00 (last entry 30 minutes before closing)' },
-              { k: 'Closed', v: 'Mondays (open on national holidays) and over the New Year holidays' },
-              { k: 'Bonsai class', v: 'Tuesday, Thursday and Saturday at 10:00 and 14:00. ¥12,000 plus tax per person (museum admission included). Book at least 4 days ahead.' },
-              { k: 'Access', v: 'From Mizue Station (Toei Shinjuku Line) or Koiwa Station (JR Sobu Line), take Keisei Bus No. 76 to “Keiyō-guchi”, then walk 3 minutes.' },
-              { k: 'Official site', v: <><EnExternal href="https://kunio-kobayashi.com/en/syunkaen.html">kunio-kobayashi.com</EnExternal> (classes: <EnExternal href="https://kunio-kobayashi.com/en/kyoushitsu.html">booking information</EnExternal>)</> },
+              { k: 'Closed', v: 'Mondays (open when Monday is a national holiday) and the year-end holidays (December 29 – January 2; dates may change)' },
+              { k: 'Bonsai experience', v: 'Shared experience: 60 minutes, ¥13,200 per person (tax included), Tuesdays, Thursdays and Saturdays from 10:00 and 14:00. Private experiences by advance booking.' },
+              { k: 'Access', v: 'From Koiwa Station (JR Sobu Line), South Exit bus stop No. 5, Keisei Bus “Ko 76” to Keiyō-guchi, then about 3 minutes’ walk. From Mizue Station (Toei Shinjuku Line), take a bus to Koiwa and get off at Keiyō-guchi.' },
+              { k: 'Official site', v: <><EnExternal href="https://shunkaen-bonsai.com/visit/">shunkaen-bonsai.com</EnExternal> (experiences: <EnExternal href="https://shunkaen-bonsai.com/experiences/">booking information</EnExternal>)</> },
             ]}
           />
         </EnSection>
@@ -87,6 +87,7 @@ export default function EnglishHome() {
         <EnNextLinks
           links={[
             { href: '/en/omiya-bonsai-village', label: 'Omiya Bonsai Village guide', note: 'Getting there, the museum, the six gardens' },
+            { href: '/en/bonsai-museums-tokyo', label: 'Bonsai museums in and near Tokyo', note: 'Omiya, Shunkaen and Showa Kinen Park compared' },
             { href: '/en/exhibitions', label: 'Bonsai exhibitions 2026–2027', note: 'Taikan-ten, Gafu-ten, Kokufu-ten and more' },
           ]}
         />

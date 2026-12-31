@@ -4,6 +4,7 @@ import { LangSwitch } from './LangSwitch'
 // 訪日客向けの英語のページ（/en）のヘッダーとフッター。日本語のページへは「日本語」から戻れる
 const NAV = [
   { href: '/en/omiya-bonsai-village', label: 'Omiya Bonsai Village' },
+  { href: '/en/bonsai-museums-tokyo', label: 'Museums in Tokyo' },
   { href: '/en/exhibitions', label: 'Exhibitions' },
   { href: '/en#before-you-go', label: 'Before you go' },
 ]

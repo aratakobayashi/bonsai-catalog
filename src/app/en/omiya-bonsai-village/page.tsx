@@ -91,7 +91,8 @@ export default function OmiyaPage() {
         <EnNextLinks
           links={[
             { href: '/en/exhibitions', label: 'Bonsai exhibitions 2026–2027', note: 'Taikan-ten, Gafu-ten, Kokufu-ten and more' },
-            { href: '/en', label: 'Where to see bonsai in Japan', note: 'Shunka-en in Tokyo, etiquette, taking bonsai home' },
+            { href: '/en/bonsai-museums-tokyo', label: 'Bonsai museums in and near Tokyo', note: 'Omiya, Shunkaen and Showa Kinen Park compared' },
+            { href: '/en', label: 'Where to see bonsai in Japan', note: 'Etiquette, taking bonsai home' },
           ]}
         />
         <p className="mt-6 text-[12px] leading-[1.8] text-ink-muted">{EN_CHECKED} Sources: Saitama City, omiyabonsai.jp (Omiya Bonsai Village), Japan Tourism Agency.</p>
